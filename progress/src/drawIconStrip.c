@@ -17,33 +17,26 @@ extern f32 m2c_fbits;
 #endif
 
 void blitRectToFramebuffer(void *, u16 *); /* matched callee */
-M2C_UNK func_8008AC94(s16 *);                       /* extern */
+M2C_UNK swapFramebufferRedBlue(s16 *);                       /* extern */
 M2C_UNK emptyFlushHook(M2C_UNK);                     /* extern */
 extern u16 iconPixels;
 
-void func_80086288(s32 arg0, s16 arg1, s16 arg2) {
-    s16 sp10[4];
-    s16 temp_v1;
-    s16 var_a1;
-    s32 temp_a0;
-    s32 temp_a0_2;
+/* Copies 16 pixels into the icon buffer, blits them as a 16x1 strip at (x, y), then swaps red and blue and flushes. */
+void drawIconStrip(s16 *pixels, s16 x, s16 y) {
+    s16 rect[4];
+    s16 i;
 
-    var_a1 = 0;
+    i = 0;
     do {
-        temp_a0 = var_a1 << 0x10;
-        temp_v1 = var_a1 + 1;
-        var_a1 = temp_v1;
-        do {
-        temp_a0_2 = temp_a0 >> 0xF;
-    } while (0);
-        *((s16 *) &iconPixels + (temp_a0 >> 16)) = *((s16 *) arg0 + (temp_a0 >> 16));
-    } while (temp_v1 < 0x10);
+        *((s16 *) &iconPixels + i) = pixels[i];
+        i++;
+    } while (i < 0x10);
     iconPixels = 0;
-    sp10[2] = 0x10;
-    sp10[0] = arg1;
-    sp10[1] = arg2;
-    sp10[3] = 1;
-    blitRectToFramebuffer(sp10, &iconPixels);
-    func_8008AC94(sp10);
+    rect[2] = 0x10;
+    rect[0] = x;
+    rect[1] = y;
+    rect[3] = 1;
+    blitRectToFramebuffer(rect, &iconPixels);
+    swapFramebufferRedBlue(rect);
     emptyFlushHook(0);
 }

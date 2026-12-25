@@ -10,7 +10,7 @@ void updateSaveSlotCursor(void);
 void waitFrame(void);
 void drawSecondsCounter(s32, s32, s32);
 void drawTimerSprites(s32);
-void func_800B3630(void);
+void updateIndicatorSprites(void);
 void drawDifficultySelectScreen(void);
 void endFrame(void);
 void playSoundEffect(s32);
@@ -32,7 +32,7 @@ s32 runTimedPhase(void) {
         waitFrame();
         drawSecondsCounter(0x293 - frame, 0x90, 0xC0);
         drawTimerSprites(0);
-        func_800B3630();
+        updateIndicatorSprites();
         drawDifficultySelectScreen();
         endFrame();
         slotStatus = saveSlotInfo[slotFlags - 1];

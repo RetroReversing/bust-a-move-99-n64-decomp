@@ -12,7 +12,7 @@ extern TileRect imageRect;
 extern TileRect blitRect;
 void parseObjectRecord(u8 *data, ObjectRecord *rec);
 void blitRectToFramebuffer(TileRect *rect, void *data);
-void func_8008AC00(TileRect *rect);
+void swapTexelNibblesInRect(TileRect *rect);
 void convertRectPixels(TileRect *rect);
 void emptyFlushHook(s32);
 
@@ -28,7 +28,7 @@ void loadImageFile(u8 *file, s32 x, s32 y, s32 palX, s32 palY) {
     imageRect.h = record.pix.h;
     blitRectToFramebuffer(&imageRect, record.pixData);
     if (lastObjectFlags == 0) {
-        func_8008AC00(&imageRect);
+        swapTexelNibblesInRect(&imageRect);
     }
     if ((record.flags >> 3) & 1) {
         blitRect.x = (palX == -1) ? record.pal.x : palX;

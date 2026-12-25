@@ -23,7 +23,7 @@ extern u8 D_800D1267;
 extern s16 D_800E3230[];
 extern u16 gPadButtonsPressed;
 
-void func_8008B7E0(void *, u16 *);
+void copyPadButtons(void *, u16 *);
 void waitForVsync(void);
 void scanControllerPaks(void);
 void computeContactFlags(s32 *, s32 *, u8 *, s16);
@@ -44,7 +44,7 @@ void computeContactFlags(s32 *, s32 *, u8 *, s16);
     s32 fifteen;
 
     gPadButtonsPressed = 0;
-    func_8008B7E0(sp10, &gPadButtonsPressed);
+    copyPadButtons(sp10, &gPadButtonsPressed);
     if (D_800FA100 == 3 && !(gPadButtonsPressed & 1)) {
         D_800FA100 = 0;
         D_800AB7EA = 1;

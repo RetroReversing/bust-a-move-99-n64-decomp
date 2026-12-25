@@ -1,5 +1,5 @@
 s16 blendPixel16(s16, s16, s32);
-void func_8008AC94(s16 *);
+void swapFramebufferRedBlue(s16 *);
 void blitRectToFramebuffer(s16 *, s16 *);
 void emptyFlushHook(s32);
 extern s16 iconPixels[];
@@ -21,6 +21,6 @@ void blendRowToSlot(s16 *from, s16 *to, s32 weight, s16 slot) {
     rect[2] = 0x10;
     rect[3] = 1;
     blitRectToFramebuffer(rect, iconPixels);
-    func_8008AC94(rect);
+    swapFramebufferRedBlue(rect);
     emptyFlushHook(0);
 }

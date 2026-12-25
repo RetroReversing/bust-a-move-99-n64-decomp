@@ -15,25 +15,25 @@ typedef s32 M2C_UNK32;
 s32 getCurrentRenderSlot(void);                   /* extern */
 M2C_UNK queueSpriteDraw(void *, s32, s32, s32);       /* extern */
 
-void queueAtlasSprite(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
-    s16 temp_a1;
-    s16 temp_a2;
-    s32 var_v0;
-    s32 temp_v1;
+/* Queues a sprite centred on the 320x240 screen at (x, y); clut picks a 16-colour cell from a 4-wide grid. */ void queueAtlasSprite(void *sprite, s32 x, s32 y, s32 clut, s32 prio, s32 mode) {
+    s16 spriteX;
+    s16 spriteY;
+    s32 rowSource;
+    s32 cellRow;
 
-    arg3 = (s16) arg3;
-    var_v0 = arg3;
-    temp_a1 = arg1 - 0xA0;
-    temp_a2 = arg2 - 0x78;
-    M2C_FIELD(arg0, s16 *, 4) = temp_a1;
-    M2C_FIELD(arg0, s16 *, 6) = temp_a2;
-    if (arg3 < 0) {
+    clut = (s16) clut;
+    rowSource = clut;
+    spriteX = x - 0xA0;
+    spriteY = y - 0x78;
+    M2C_FIELD(sprite, s16 *, 4) = spriteX;
+    M2C_FIELD(sprite, s16 *, 6) = spriteY;
+    if (clut < 0) {
         int temp;
-        temp = arg3 + 3;
-        var_v0 = temp;
+        temp = clut + 3;
+        rowSource = temp;
     }
-    arg1 = var_v0 >> 2;
-    M2C_FIELD(arg0, s16 *, 0x10) = (s16) (((s32) ((arg3 - (arg1 * 4)) << 0x10) >> 0xC) + 0x3C0);
-    M2C_FIELD(arg0, s16 *, 0x12) = (s16) (arg1 + 0x80);
-    queueSpriteDraw(arg0, getCurrentRenderSlot(), arg4, (s16)arg5);
+    x = rowSource >> 2;
+    M2C_FIELD(sprite, s16 *, 0x10) = (s16) (((s32) ((clut - (x * 4)) << 0x10) >> 0xC) + 0x3C0);
+    M2C_FIELD(sprite, s16 *, 0x12) = (s16) (x + 0x80);
+    queueSpriteDraw(sprite, getCurrentRenderSlot(), prio, (s16)mode);
 }

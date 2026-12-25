@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8008A9F0(M2C_UNK, M2C_UNK, M2C_UNK);       /* extern */
+s32 dispatchSeqCommand(M2C_UNK, M2C_UNK, M2C_UNK);       /* extern */
 extern s16 curFileIndex;
 extern s16 fileLoadState;
 
@@ -21,5 +21,5 @@ extern s16 fileLoadState;
     fileLoadState = 0;
     do {
 
-    } while (func_8008A9F0(9, 0, 0) == 0);
+    } while (dispatchSeqCommand(9, 0, 0) == 0);
 }

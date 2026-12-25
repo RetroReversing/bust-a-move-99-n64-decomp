@@ -1,5 +1,5 @@
 typedef struct { u8 pad[0x68]; } OSPfsX;
-void func_8008B85C(s32);
+void refreshPfsFileStates(s32);
 void osPfsFreeBlocks(OSPfsX *, s32 *);
 void readContBlock(OSPfsX *);
 s32 osMotorInit(void *, OSPfsX *, s32);
@@ -36,7 +36,7 @@ extern u8 pakScanCount;
     }
     if (ret == 0) {
         if (pakInitialized[chan] == 0) {
-            func_8008B85C(chan);
+            refreshPfsFileStates(chan);
         }
         *(s32 *)pakInitialized = 0;
         pakSlotActive[chan] = 1;

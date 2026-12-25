@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 extern M2C_UNK curFileEntry;
-extern u16 fileSystemMode;
+extern u16 fileSystemState;
 extern u16 curFileIndex;
 extern u16 D_800BF0C8;
 extern u8 D_800BF0CC[];
@@ -25,7 +25,7 @@ extern u16 selectedFileOption;
 
 /* Copies the current file entry, file system mode, load state, and file index into the saved-state block at D_800BF0CC, and the saved selectedFileOption field into D_800BF0D4. */ void saveFileState(void) {
     __builtin_memcpy((char *) D_800BF0CC, (char *) &curFileEntry, 4);
-    D_800BF0D0 = fileSystemMode;
+    D_800BF0D0 = fileSystemState;
     D_800BF0C8 = fileLoadState;
     D_800BF0D2 = curFileIndex;
     D_800BF0D4 = selectedFileOption;

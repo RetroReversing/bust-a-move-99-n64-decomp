@@ -16,7 +16,7 @@ extern s16 D_800ECD36;
 extern s16 D_800ECD88;
 extern s16 D_800F5674;
 extern s32 emptyCleanupHook;
-void func_80083620(void);
+void initFileSystem(void);
 void waitForDeviceIdle(void);
 void initRandomWeightTable(void);
 void drawAllSpriteFrames(void);
@@ -56,7 +56,7 @@ void gameMain(void) {
     noopSetModeHook(0);
     initRandomWeightTable();
     resetControllerState();
-    func_80083620();
+    initFileSystem();
     initSoundChannels();
     emptyRenderModeHook(3);
     noopSetupHook(0);

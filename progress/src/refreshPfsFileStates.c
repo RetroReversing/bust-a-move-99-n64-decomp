@@ -1,4 +1,3 @@
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -21,14 +20,17 @@ extern s32 slotSkipFlags;
 extern M2C_UNK pfsHandles;
 extern M2C_UNK pfsFileTable;
 
-void func_8008B85C(s32 arg0) {
-    s32 var_s1;
-    s32 temp;
+/* Refreshes the file state of all 16 files on one controller channel. Each channel has a
+ * 0x68-byte handle block and each file has a 32-byte table entry; the result of each query
+ * is stored in slotSkipFlags. */
+void refreshPfsFileStates(s32 channel) {
+    s32 fileIndex;
+    s32 offset;
 
-    { var_s1 = 0;
-    { do {
-        temp = arg0 * 0x68;
-        *(&slotSkipFlags + var_s1) = osPfsFileState(temp + (u8 *)&pfsHandles, var_s1, ((M2C_UNK *)((u8 *)&pfsFileTable + var_s1 * 32)));
-        var_s1 += 1;
-    } while (var_s1 < 0x10); } }
+    fileIndex = 0;
+    do {
+        offset = channel * 0x68;
+        *(&slotSkipFlags + fileIndex) = osPfsFileState(offset + (u8 *)&pfsHandles, fileIndex, ((M2C_UNK *)((u8 *)&pfsFileTable + fileIndex * 32)));
+        fileIndex += 1;
+    } while (fileIndex < 0x10);
 }

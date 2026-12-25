@@ -11,7 +11,7 @@ typedef union { struct { unsigned int w0; unsigned int w1; } words; long long fo
 #endif
 extern Gfx *gDisplayListPtr;
 extern u8 D_800FA750;
-extern s16 D_800FA7F4;
+extern s16 tintEnabled;
 
 /* Sets the RDP color combiner for tinting: a neutral 0x80 color uses the plain combiner, otherwise r/g/b are doubled and clamped to 0xFF and the tint combine mode is queued. */ void setTintCombine(s32 red, s32 green, s32 blue) {
     s32 redScaled;
@@ -22,10 +22,10 @@ extern s16 D_800FA7F4;
     redScaled = red;
     greenScaled = green;
     blueScaled = blue;
-    D_800FA7F4 = 0;
+    tintEnabled = 0;
     if (redScaled == 0x80 && greenScaled == redScaled && blueScaled == greenScaled) {
         if (D_8007997B != 0) {
-            D_800FA7F4 = 1;
+            tintEnabled = 1;
             gRawWords(gDisplayListPtr++, 0xB900031D, 0x504240);
             gRawWords(gDisplayListPtr++, 0xFB000000, D_800FA750);
             gDPSetCombine(gDisplayListPtr++, 0xffd3ff, 0xFFA4FE7F);
@@ -49,7 +49,7 @@ extern s16 D_800FA7F4;
         } else {
             envAlpha = 0xFF;
         }
-        D_800FA7F4 = 1;
+        tintEnabled = 1;
         gRawWords(gDisplayListPtr++, 0xFB000000, (redScaled << 24) | ((greenScaled & 0xFF) << 16) | ((blueScaled & 0xFF) << 8) | envAlpha);
         gDPSetCombine(gDisplayListPtr++, 0x50d2a1, 0xFFA7FFFF);
     }

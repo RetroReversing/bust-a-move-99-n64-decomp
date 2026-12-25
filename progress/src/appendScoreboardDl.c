@@ -6,8 +6,8 @@ extern Gfx *gDisplayListPtr;
 s32 framebufferPixelAddr(s32, s32);
 void appendCursorLoadDl(s32);
 void appendSlotPanelRects(void);
-void func_80091B08(void);
-void func_800917A0(void);
+void drawSlotNumberLabels(void);
+void drawScoreboardValues(void);
 void drawScoreboardRows(void);
 
 /* Appends the RDP display-list commands for the scoreboard panel, using two framebuffer pixel addresses, then runs its helper passes. */ /* Appends the display-list commands for the scoreboard panel: two framebuffer-addressed images, each with its own render mode, then the scoreboard's trailing setup. */ void appendScoreboardDl(void) {
@@ -30,7 +30,7 @@ void drawScoreboardRows(void);
     gRawWords(gDisplayListPtr++, 0xE7000000, 0);
     gRawWords(gDisplayListPtr++, 0xF5401400, 0x00080200);
     gRawWords(gDisplayListPtr++, 0xF2000000, 0x0027C03C);
-    func_80091B08();
-    func_800917A0();
+    drawSlotNumberLabels();
+    drawScoreboardValues();
     drawScoreboardRows();
 }

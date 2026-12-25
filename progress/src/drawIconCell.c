@@ -1,4 +1,4 @@
-void func_8008AC94(s16 *arg0);
+void swapFramebufferRedBlue(s16 *arg0);
 void blitRectToFramebuffer(void *arg0, u16 *arg1);
 void emptyFlushHook();
 extern u16 iconPixels[];
@@ -20,6 +20,6 @@ void drawIconCell(u16 *pixels, s16 cell) {
     rect[2] = 0x10;
     rect[3] = 1;
     blitRectToFramebuffer(rect, iconPixels);
-    func_8008AC94(rect);
+    swapFramebufferRedBlue(rect);
     emptyFlushHook(0);
 }

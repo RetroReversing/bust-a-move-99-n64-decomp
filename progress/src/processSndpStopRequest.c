@@ -10,14 +10,14 @@ void alSndpSetVol(ALSndPlayer *sndp, s16 vol);
 void alSndpStop(ALSndPlayer *sndp);
 
 /* Handles a pending stop request: silences and stops the first active voice that plays the requested sound. */
-void func_800ABD04(void) {
-    s32 voice;
+/* Handles a pending stop request: silences and stops the first active voice that plays the requested sound. */ void processSndpStopRequest(void) {
+    s32 voiceIndex;
 
     if (sndpStopPending != 0) {
         sndpStopPending = 0;
-        for (voice = 0; voice < 8; voice++) {
-            if (sndpSlotActive[voice] != 0 && stopRequestId == sndpSlotSoundIdx[voice]) {
-                sndpSetSoundId(&sndpPlayer, sndpSlotSoundId[voice]);
+        for (voiceIndex = 0; voiceIndex < 8; voiceIndex++) {
+            if (sndpSlotActive[voiceIndex] != 0 && stopRequestId == sndpSlotSoundIdx[voiceIndex]) {
+                sndpSetSoundId(&sndpPlayer, sndpSlotSoundId[voiceIndex]);
                 alSndpSetVol(&sndpPlayer, 0);
                 alSndpStop(&sndpPlayer);
                 break;

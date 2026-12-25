@@ -4,7 +4,7 @@ typedef struct PixelUploadEntry {
     s16 count;
 } PixelUploadEntry;
 
-void func_8008AC94(s16 *);
+void swapFramebufferRedBlue(s16 *);
 void blitRectToFramebuffer(s16 *, s16 *);
 void emptyFlushHook(s32);
 extern s16 iconPixels[];
@@ -28,7 +28,7 @@ void blitPixelEntries(PixelUploadEntry *entries) {
             rect[2] = (u16) entries->count;
             rect[3] = 1;
             blitRectToFramebuffer(rect, iconPixels);
-            func_8008AC94(rect);
+            swapFramebufferRedBlue(rect);
             emptyFlushHook(0);
             entries++;
         } while (entries->src != 0);

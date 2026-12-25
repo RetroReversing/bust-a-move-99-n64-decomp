@@ -152,7 +152,7 @@
 <g><title>func_8008330C: {&#x27;aside&#x27;: 1}</title>
 <rect x="460.000" y="160" width="8.000" height="8" fill="#b54747"/>
 </g>
-<g><title>func_80083620: {&#x27;matched&#x27;: 1}</title>
+<g><title>initFileSystem: {&#x27;matched&#x27;: 1}</title>
 <rect x="470.000" y="160" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>waitForDeviceIdle: {&#x27;matched&#x27;: 1}</title>
@@ -335,7 +335,7 @@
 <g><title>drawIconCell: {&#x27;matched&#x27;: 1}</title>
 <rect x="270.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80086288: {&#x27;matched&#x27;: 1}</title>
+<g><title>drawIconStrip: {&#x27;matched&#x27;: 1}</title>
 <rect x="280.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>copyFramebufferBlock: {&#x27;matched&#x27;: 1}</title>
@@ -365,7 +365,7 @@
 <g><title>drawFontGlyph: {&#x27;matched&#x27;: 1}</title>
 <rect x="370.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800867B4: {&#x27;matched&#x27;: 1}</title>
+<g><title>drawGlyphColumn: {&#x27;matched&#x27;: 1}</title>
 <rect x="380.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>queueSpriteTables: {&#x27;matched&#x27;: 1}</title>
@@ -467,7 +467,7 @@
 <g><title>nextRandom: {&#x27;matched&#x27;: 1}</title>
 <rect x="710.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80088F78: {&#x27;matched&#x27;: 1}</title>
+<g><title>reseedRandomState: {&#x27;matched&#x27;: 1}</title>
 <rect x="720.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>nextSecondaryRandom: {&#x27;matched&#x27;: 1}</title>
@@ -494,7 +494,7 @@
 <g><title>getGridEntry: {&#x27;matched&#x27;: 1}</title>
 <rect x="800.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80089468: {&#x27;matched&#x27;: 1}</title>
+<g><title>posToGridCell: {&#x27;matched&#x27;: 1}</title>
 <rect x="810.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>computeLineStepSigns: {&#x27;matched&#x27;: 1}</title>
@@ -740,7 +740,7 @@
 <g><title>loadModeAssets: {&#x27;matched&#x27;: 1}</title>
 <rect x="20.000" y="190" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8008A9F0: {&#x27;matched&#x27;: 1}</title>
+<g><title>dispatchSeqCommand: {&#x27;matched&#x27;: 1}</title>
 <rect x="30.000" y="190" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>matchFileStem: {&#x27;matched&#x27;: 1}</title>
@@ -764,10 +764,10 @@
 <g><title>swapBytes32: {&#x27;matched&#x27;: 1}</title>
 <rect x="100.000" y="190" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8008AC00: {&#x27;matched&#x27;: 1}</title>
+<g><title>swapTexelNibblesInRect: {&#x27;matched&#x27;: 1}</title>
 <rect x="110.000" y="190" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8008AC94: {&#x27;matched&#x27;: 1}</title>
+<g><title>swapFramebufferRedBlue: {&#x27;matched&#x27;: 1}</title>
 <rect x="120.000" y="190" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>convertRectPixels: {&#x27;matched&#x27;: 1}</title>
@@ -836,10 +836,10 @@
 <g><title>func_8008B7B4: {&#x27;matched&#x27;: 1}</title>
 <rect x="340.000" y="190" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8008B7E0: {&#x27;matched&#x27;: 1}</title>
+<g><title>copyPadButtons: {&#x27;matched&#x27;: 1}</title>
 <rect x="350.000" y="190" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8008B85C: {&#x27;matched&#x27;: 1}</title>
+<g><title>refreshPfsFileStates: {&#x27;matched&#x27;: 1}</title>
 <rect x="360.000" y="190" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>pfsInitChannel: {&#x27;matched&#x27;: 1}</title>
@@ -950,7 +950,7 @@
 <g><title>queueDrawCommand: {&#x27;matched&#x27;: 1}</title>
 <rect x="720.000" y="190" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8008D140: {&#x27;matched&#x27;: 1}</title>
+<g><title>queueTextDrawNode: {&#x27;matched&#x27;: 1}</title>
 <rect x="730.000" y="190" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>queueSpriteCommandType1: {&#x27;matched&#x27;: 1}</title>
@@ -1106,7 +1106,7 @@
 <g><title>drawHexValue: {&#x27;matched&#x27;: 1}</title>
 <rect x="440.000" y="200" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800917A0: {&#x27;matched&#x27;: 1}</title>
+<g><title>drawScoreboardValues: {&#x27;matched&#x27;: 1}</title>
 <rect x="450.000" y="200" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>drawSixDigitValue: {&#x27;matched&#x27;: 1}</title>
@@ -1118,7 +1118,7 @@
 <g><title>drawScoreboardRows: {&#x27;matched&#x27;: 1}</title>
 <rect x="480.000" y="200" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80091B08: {&#x27;matched&#x27;: 1}</title>
+<g><title>drawSlotNumberLabels: {&#x27;matched&#x27;: 1}</title>
 <rect x="490.000" y="200" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>appendSlotPanelRects: {&#x27;matched&#x27;: 1}</title>
@@ -1337,7 +1337,7 @@
 <g><title>decompressAsset: {&#x27;matched&#x27;: 1}</title>
 <rect x="410.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80095B1C: {&#x27;matched&#x27;: 1}</title>
+<g><title>lzInitDecoder: {&#x27;matched&#x27;: 1}</title>
 <rect x="420.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>lzhufReadByte: {&#x27;matched&#x27;: 1}</title>
@@ -2303,7 +2303,7 @@
 <g><title>requestSndpStop: {&#x27;matched&#x27;: 1}</title>
 <rect x="430.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800ABD04: {&#x27;matched&#x27;: 1}</title>
+<g><title>processSndpStopRequest: {&#x27;matched&#x27;: 1}</title>
 <rect x="440.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>playSndpRequest: {&#x27;matched&#x27;: 1}</title>
@@ -2639,7 +2639,7 @@
 <g><title>runCountdownTimer: {&#x27;matched&#x27;: 1}</title>
 <rect x="750.000" y="260" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800B3630: {&#x27;matched&#x27;: 1}</title>
+<g><title>updateIndicatorSprites: {&#x27;matched&#x27;: 1}</title>
 <rect x="760.000" y="260" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>runTimedPhase: {&#x27;matched&#x27;: 1}</title>
@@ -2759,7 +2759,7 @@
 <g><title>initStatusScreen: {&#x27;matched&#x27;: 1}</title>
 <rect x="350.000" y="270" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800B55C4: {&#x27;matched&#x27;: 1}</title>
+<g><title>queuePulsingFadeRect: {&#x27;matched&#x27;: 1}</title>
 <rect x="360.000" y="270" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>drawStatusItem: {&#x27;matched&#x27;: 1}</title>
@@ -2825,7 +2825,7 @@
 <g><title>drawCellOrbitSprites: {&#x27;matched&#x27;: 1}</title>
 <rect x="570.000" y="270" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800B6F60: {&#x27;matched&#x27;: 1}</title>
+<g><title>drawSavePromptCellSprites: {&#x27;matched&#x27;: 1}</title>
 <rect x="580.000" y="270" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>drawSavePromptScreen: {&#x27;matched&#x27;: 1}</title>
@@ -2891,7 +2891,7 @@
 <g><title>copyStateBlocks: {&#x27;matched&#x27;: 1}</title>
 <rect x="790.000" y="270" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800B8204: {&#x27;matched&#x27;: 1}</title>
+<g><title>resetSavePrompt: {&#x27;matched&#x27;: 1}</title>
 <rect x="800.000" y="270" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>runScreenStates: {&#x27;matched&#x27;: 1}</title>

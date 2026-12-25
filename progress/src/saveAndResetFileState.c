@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8008A9F0(M2C_UNK, M2C_UNK, M2C_UNK);   /* extern */
+M2C_UNK dispatchSeqCommand(M2C_UNK, M2C_UNK, M2C_UNK);   /* extern */
 extern u16 curFileIndex;
 extern u16 savedFileIndex;
 extern u16 savedFileLoadState;
@@ -28,5 +28,5 @@ extern u16 fileLoadState;
     fileLoadState = 0;
     savedFileIndex = fileIndex;
     savedFileLoadState = loadState;
-    func_8008A9F0(9, 0, 0);
+    dispatchSeqCommand(9, 0, 0);
 }

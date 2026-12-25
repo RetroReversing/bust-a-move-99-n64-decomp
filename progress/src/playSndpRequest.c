@@ -23,7 +23,7 @@ extern ALBank *sndpBank;
 extern s16 sndpDefaultVolumes[];
 
 extern s32 sndpSlotSoundIdx[];
-void func_800ABD04(void);
+void processSndpStopRequest(void);
 s16 alSndpAllocate(ALSndPlayer *sndp, ALSound *sound);
 void sndpSetSoundId(ALSndPlayer *sndp, s16 id);
 void alSndpSetVol(ALSndPlayer *sndp, s16 vol);
@@ -50,6 +50,6 @@ void playSndpRequest(s32 soundIdx) {
                 }
             }
         }
-        func_800ABD04();
+        processSndpStopRequest();
     }
 }

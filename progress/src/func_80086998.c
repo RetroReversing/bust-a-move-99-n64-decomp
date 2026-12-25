@@ -34,7 +34,7 @@ s32 (*getSavedCallback(void))(void);
 void playSlotSound(void);
 void playSoundEffect1A(void);
 void seqFinishIfPending(void);
-void func_800867B4(void);
+void drawGlyphColumn(void);
 void checkPauseButton(void);
 void initControllerPaks(void);
 s32 queueSpriteTables(void);
@@ -109,7 +109,7 @@ void func_80086998(void) {
             gMenuMode = 4;
         case 4:
             seqFinishIfPending();
-            func_800867B4();
+            drawGlyphColumn();
             pressed = gPadButtonsPressed & gPauseButtonMask;
             if (pressed != 0) {
                 D_800DDC6E = pressed;

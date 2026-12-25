@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8008AC94(s16 *);                       /* extern */
+M2C_UNK swapFramebufferRedBlue(s16 *);                       /* extern */
 M2C_UNK blitRectToFramebuffer(s16 *, M2C_UNK *); /* extern */
 M2C_UNK emptyFlushHook(M2C_UNK);                     /* extern */
 extern u8 iconPixels[];
@@ -45,6 +45,6 @@ extern u8 iconPixels[];
     rect[2] = 0x10;
     rect[3] = 1;
     blitRectToFramebuffer(rect, iconPixels);
-    func_8008AC94(rect);
+    swapFramebufferRedBlue(rect);
     emptyFlushHook(0);
 }

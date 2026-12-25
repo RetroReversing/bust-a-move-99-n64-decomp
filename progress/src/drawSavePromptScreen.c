@@ -19,7 +19,7 @@ M2C_UNK drawCellMarkers();                            /* extern */
 M2C_UNK drawCursorCellSprites();                            /* extern */
 M2C_UNK drawCellSpritePair();                            /* extern */
 M2C_UNK drawCellOrbitSprites();                            /* extern */
-M2C_UNK func_800B6F60();                            /* extern */
+M2C_UNK drawSavePromptCellSprites();                            /* extern */
 extern s16 D_801368C6;
 
 /**
@@ -32,7 +32,7 @@ void drawSavePromptScreen(void) {
     drawCellSpritePair();
     drawCellOrbitSprites();
     drawSavePromptGlyphs();
-    func_800B6F60();
+    drawSavePromptCellSprites();
     drawCellPosSprite();
     drawSavePromptCursor();
 }

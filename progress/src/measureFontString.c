@@ -1,2 +1,30 @@
-s32 charToGlyphIndex(); extern char fontGlyphX[];
-s32 measureFontString(u8 *arg0) { char *p; s32 v,sum,mul; char *base; p=arg0; sum=0; if (*(u8 *)p) do { v=charToGlyphIndex(*(u8 *)p); if(v==0x80) sum+=3; else { v-=0x10; mul=2; base=fontGlyphX; sum+=*(s16 *)(((v+1)*mul)+base)-*(s16 *)((v*2)+base); } p++; } while(*(u8 *)p); return sum; }
+s32 charToGlyphIndex();
+extern char fontGlyphX[];
+
+/* Returns the pixel width of a string in the font. Each glyph advances by the gap between its
+ * fontGlyphX entry and the next one; code 0x80 is a fixed 3-pixel space. */
+s32 measureFontString(u8 *text) {
+    char *p;
+    s32 glyph;
+    s32 width;
+    s32 stride;
+    char *table;
+
+    p = text;
+    width = 0;
+    if (*(u8 *)p) {
+        do {
+            glyph = charToGlyphIndex(*(u8 *)p);
+            if (glyph == 0x80) {
+                width += 3;
+            } else {
+                glyph -= 0x10;
+                stride = 2;
+                table = fontGlyphX;
+                width += *(s16 *)(((glyph + 1) * stride) + table) - *(s16 *)((glyph * 2) + table);
+            }
+            p++;
+        } while (*(u8 *)p);
+    }
+    return width;
+}

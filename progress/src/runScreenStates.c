@@ -25,7 +25,7 @@ M2C_UNK loadSelectMenuFrames();                            /* extern */
 M2C_UNK emptySavePromptHook();                            /* extern */
 M2C_UNK loadSavePromptSlot();                            /* extern */
 M2C_UNK runSavePromptTransition();                            /* extern */
-M2C_UNK func_800B8204();                            /* extern */
+M2C_UNK resetSavePrompt();                            /* extern */
 extern s16 D_800DE196;
 extern s8 D_800E31C3;
 extern s16 D_800E3204;
@@ -53,7 +53,7 @@ s32 runScreenStates(void) {
         (*(u8 *)&D_800E31C3) = 0xFF;
     }
     (*(u16 *)&D_800E347C) = 0xF;
-    func_800B8204();
+    resetSavePrompt();
     setSavedCallback(0);
     runSavePromptTransition();
     do {
