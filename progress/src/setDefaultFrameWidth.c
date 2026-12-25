@@ -1,0 +1,8 @@
+/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
+extern s16 D_800FA7B8;
+extern s32 frameWidth;
+
+/* Sets both frame width variables to the default 160 pixels. */ void setDefaultFrameWidth(void) {
+    D_800FA7B8 = 0xA0;
+    frameWidth = 0xA0;
+}

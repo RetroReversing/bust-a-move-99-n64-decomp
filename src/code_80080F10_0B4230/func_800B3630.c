@@ -1,0 +1,13 @@
+#include "common_local_source_197568496485.h"
+
+typedef struct { s32 flags; s16 v[16]; } MenuSprite;
+s32 setSpriteScreenPos(MenuSprite *, s16, s16, s16, s32, s32);
+extern MenuSprite D_800BA5E4, D_800BA608, D_800BA62C;
+extern s8 D_800ECDD4;
+extern s16 indicatorSlot;
+
+void func_800B3630(void) {
+    if (indicatorSlot == 0) {
+    switch (D_800ECDD4) { case 0: { MenuSprite *p = &D_800BA608; setSpriteScreenPos(p, 0x81, 0x138, 0, 0x14, 0); if (p) { setSpriteScreenPos(&D_800BA62C, 0x70, 0x130, 0, 0x14, 0); } else { setSpriteScreenPos(&D_800BA62C, 0x70, 0x130, 0, 0x14, 0); } } break; case 1: { MenuSprite *p = &D_800BA5E4; setSpriteScreenPos(p, 0x81, 0x138, 0, 0x14, 0); if (p) { setSpriteScreenPos(&D_800BA62C, 0x70, 0x130, 0, 0x14, 0); } else { setSpriteScreenPos(&D_800BA62C, 0x70, 0x130, 0, 0x14, 0); } } break; }
+    }
+}

@@ -1,0 +1,21 @@
+#include "common_local_source_197568496551.h"
+
+extern s32 curPosStepsX;
+extern s32 curPosStepsY;
+extern s16 D_800E31F4;
+extern s16 D_800E31FA;
+
+/* Keeps the current position steps inside the screen box: Y in [-0x20, 0x148], X between the two saved X limits. */ void clampCurPosSteps(void) {
+    if (curPosStepsY >= 0x149) {
+        curPosStepsY = 0x148;
+    }
+    if (curPosStepsY < -0x20) {
+        curPosStepsY = -0x20;
+    }
+    if (curPosStepsX > D_800E31FA) {
+        curPosStepsX = D_800E31FA;
+    }
+    if (curPosStepsX < D_800E31F4) {
+        curPosStepsX = D_800E31F4;
+    }
+}

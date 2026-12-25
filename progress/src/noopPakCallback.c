@@ -1,0 +1,4 @@
+/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
+/* Empty pak-operation callback; used where a completion hook is required but no action is needed. */ void noopPakCallback(void) {
+
+}

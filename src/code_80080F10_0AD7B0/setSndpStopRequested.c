@@ -1,0 +1,8 @@
+#include "common_local_source_197568496397.h"
+
+/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
+extern s8 sndpStopRequested;
+
+/* Sets the sndp stop-request flag without a sound ID; sets sndpStopRequested to 1 and returns. */ void setSndpStopRequested(void) {
+    sndpStopRequested = 1;
+}
