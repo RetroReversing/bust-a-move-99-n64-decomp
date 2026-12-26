@@ -1,12 +1,12 @@
-#include "common.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 s32 measureFontString();
 s32 setTextPosition();
 s32 drawFontText();
 s32 drawFontString();
 extern char pakMenuItemLabels[];
-extern s16 pakMenuPendingAction;
+extern s16 pakMenuPendingScreen;
 extern char D_800FA386[];
 extern s16 pakMenuScreen;
 extern u8 pakFileIndex;
@@ -20,10 +20,10 @@ extern s8 pakProbeDone;
     s32 var_s2;
     s32 var_s3;
 
-    if (pakMenuPendingAction == -1) {
+    if (pakMenuPendingScreen == -1) {
         tableIndex = pakMenuScreen;
     } else {
-        tableIndex = pakMenuPendingAction;
+        tableIndex = pakMenuPendingScreen;
     }
     pakProbeDone = 0;
     row = 0;
@@ -42,3 +42,4 @@ extern s8 pakProbeDone;
         drawFontText((pakFileIndex << 5) + D_800FA386, 0x10, 0xFFFF, 1);
     }
 }
+

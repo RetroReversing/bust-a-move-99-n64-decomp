@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 /* identical to pi_read_word in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
 typedef struct {
     u8 pad00[5];
@@ -63,3 +63,4 @@ void noopAssertHook(void *, void *, s32);
     *outWord = *(volatile s32 *)((dev->addr | offset) | 0xA0000000);
     return 0;
 }
+

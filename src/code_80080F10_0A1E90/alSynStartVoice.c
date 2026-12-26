@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 /* identical to alSynStartVoice in A Bug's Life (local match library) (matched), with its names changed by decompdecomp */
 /* identical to alSynStartVoice in BLUES BROTHERS 2000 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800487B0 in BATTLEZONE (local match library) (matched), with its names changed by decompdecomp */
@@ -39,3 +39,4 @@ void *allocParam();
         }
     }
 }
+

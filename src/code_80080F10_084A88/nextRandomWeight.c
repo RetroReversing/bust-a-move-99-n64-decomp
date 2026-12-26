@@ -1,5 +1,5 @@
-#include "common_local_source_197568495677.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 s32 lcgRand();
 extern s32 randomWalkIndex;
 extern f64 randIndexScale;
@@ -21,3 +21,4 @@ s16 nextRandomWeight(s16 scale) {
     randomWeightTable[randomWalkIndex] = (f64) lcgRand() * randWeightScale;
     return (s16) (s32) (weight * (f64) scale);
 }
+

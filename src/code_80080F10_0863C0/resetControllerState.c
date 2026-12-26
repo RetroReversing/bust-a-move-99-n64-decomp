@@ -1,5 +1,5 @@
-#include "common_local_source_197568495715.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 void emptyControllerResetHook();
 void emptyControllerStateHook();
 void clearPadAndSlotState(void);
@@ -12,3 +12,4 @@ void resetControllerState(void) {
     emptyControllerStateHook();
     clearPadAndSlotState();
 }
+

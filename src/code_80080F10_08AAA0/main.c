@@ -1,5 +1,5 @@
-#include "common_local_source_197568495834.h"
-
+#include "decompdecomp_sync_e631314279c1c2c19aef.h"
+#line 1 "func.c"
 s32 fillWords();
 s32 osInitialize();
 s32 osCreateThread();

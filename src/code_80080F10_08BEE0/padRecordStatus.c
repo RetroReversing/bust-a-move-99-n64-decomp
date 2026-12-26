@@ -1,5 +1,5 @@
-#include "common_local_source_197568495880.h"
-
+#include "decompdecomp_sync_caacacc263d16a99e8c0.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -30,3 +30,4 @@ void padRecordStatus(s32 channel, OSContStatus *status) {
         padConnectedFlags |= 0x100 << channel;
     }
 }
+

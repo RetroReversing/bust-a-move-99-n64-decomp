@@ -1,18 +1,19 @@
-#include "common_local_source_197568496583.h"
-
-extern s32 D_80000EF4;
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
+extern s32 ddEndSessionFlag;
 s32 disableInterrupts(void);
 void restoreInterrupts(s32 mask);
-s32 func_800821BC(s32 command, void *buffer, s32 size, s32 arg);
+s32 sendDdCommand(s32 command, void *buffer, s32 size, s32 arg);
 
 /* Sends the drive the end-of-session command with interrupts off, and returns its answer. */
-s32 func_80082424(void) {
+/* Sets ddEndSessionFlag and sends the drive the end-of-session command with interrupts off, returning the drive's answer. */ s32 func_80082424(void) {
     s32 mask;
     s32 result;
 
     mask = disableInterrupts();
-    D_80000EF4 = 1;
-    result = func_800821BC(0x101, 0, 0, 0);
+    ddEndSessionFlag = 1;
+    result = sendDdCommand(0x101, 0, 0, 0);
     restoreInterrupts(mask);
     return result;
 }
+

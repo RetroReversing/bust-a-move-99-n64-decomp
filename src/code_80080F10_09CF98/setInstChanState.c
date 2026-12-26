@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 /* Stores an instrument's data pointer, key/velocity range bytes and pitch bend value
  * into the player's channel table entry for chan. */
 void setInstChanState(void *player, u8 *inst, s32 chan) {

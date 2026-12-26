@@ -1,5 +1,5 @@
-#include "common_local_source_197568495679.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -17,3 +17,4 @@ typedef s32 M2C_UNK32;
 s32 readU32LE(void *src) {
     return M2C_FIELD(src, u8 *, 0) | (M2C_FIELD(src, u8 *, 1) << 8) | (M2C_FIELD(src, u8 *, 2) << 0x10) | (M2C_FIELD(src, u8 *, 3) << 0x18);
 }
+

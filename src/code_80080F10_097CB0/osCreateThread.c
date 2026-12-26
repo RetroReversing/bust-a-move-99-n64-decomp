@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 /* identical to osCreateThread in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osCreateThread in BLUES BROTHERS 2000 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osCreateThread in BASSMASTERS2000 (local match library) (matched), with its names changed by decompdecomp */
@@ -38,3 +38,4 @@ void restoreSavedInterrupts(u32);
   __osActiveQueue = thread;
   restoreSavedInterrupts(savedInterrupts);
 }
+

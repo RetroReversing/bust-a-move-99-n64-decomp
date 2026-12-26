@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 /* identical to func_80060F50 in BRUNSWICKBOWLING (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80037F50 in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
 /* identical to alFxFillDecay in BLUES BROTHERS 2000 (local match library) (matched), with its names changed by decompdecomp */
@@ -7527,3 +7527,4 @@ void alSaveNew(ALSave *f);
         lp->fcvec.fccoef[i] = (s16) (coefPow * 16384);
     }
 }
+

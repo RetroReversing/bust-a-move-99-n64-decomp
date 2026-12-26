@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 /* identical to sprintf in BLUES BROTHERS 2000 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8004A130 in BATTLEZONE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to sprintf in BASSMASTERS2000 (local match library) (matched), with its names changed by decompdecomp */
@@ -32,3 +32,4 @@ extern s32 proutSprintf;
     }
     return len;
 }
+

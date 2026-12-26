@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 /* identical to __osContAddressCrc in A Bug's Life (local match library) (matched), with its names changed by decompdecomp */
 /* identical to __osContAddressCrc in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
 /* identical to __osContAddressCrc in BLUES BROTHERS 2000 (local match library) (matched), with its names changed by decompdecomp */
@@ -19,3 +19,4 @@
     }
     return crc & 0x1f;
 }
+

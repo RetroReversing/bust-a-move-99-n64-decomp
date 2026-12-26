@@ -1,5 +1,5 @@
-#include "common_local_source_197568496558.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 typedef struct { s16 pad0[3]; s16 x6; s16 pad8[14]; } Rec;
 extern Rec savePromptRows[];
 extern s16 savePromptRowOrder[];
@@ -18,3 +18,4 @@ extern s32 savePromptStepTimer;
     savePromptSpawnTimer = 0x20;
     savePromptStepTimer = 4;
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -17,3 +17,4 @@ typedef s32 M2C_UNK32;
 /* Reads a little-endian 16-bit value from two bytes at bytes[0] (low) and bytes[1] (high). */ s32 readLittleEndianU16(void *bytes) {
     return M2C_FIELD(bytes, u8 *, 0) | (M2C_FIELD(bytes, u8 *, 1) << 8);
 }
+

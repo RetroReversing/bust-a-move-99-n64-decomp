@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 /* identical to _DivS32ByF32 in CAL SPEED (local match library) (matched), with its names changed by decompdecomp */
 /* identical to divS32ByF32 in SCARS (local match library) (matched), with its names changed by decompdecomp */
 /* identical to divS32ByF32 in Waialae Country Club (local match library) (matched), with its names changed by decompdecomp */
@@ -41,3 +41,4 @@ extern f64 D_8007E770;
     }
     return result;
 }
+

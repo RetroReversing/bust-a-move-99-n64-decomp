@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 #define SP_STATUS_REG 0xA4040010
 #define SP_PC_REG 0xA4080000
 
@@ -15,3 +15,4 @@ s32 __osSpSetPc(s32 pc) {
     }
     return result;
 }
+

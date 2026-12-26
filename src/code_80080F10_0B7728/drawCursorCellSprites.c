@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -20,15 +20,15 @@ extern f32 m2c_fbits;
 
 s32 queueFrameSprite();
 extern char D_800BC700[];
-extern char cellPosTable[];
+extern char cellScreenPosTable[];
 extern u16 D_800BCF70[];
 extern u8 savePromptBlinkPhase;
-extern s16 cellPageIndex;
+extern s16 cellBoardPage;
 extern s16 cursorFacing;
 extern u16 cursorCell;
-extern s16 D_800ECFF0;
+extern s16 cursorCellIndex;
 
-extern u16 cellStateTable[][28];
+extern u16 cellBoardStateTable[][28];
 
 /* Draws the sprites for the grid cell under the cursor, picking frames from the cell type and the savePromptBlinkPhase mode flag. */ void drawCursorCellSprites(void) {
     s32 cellY;
@@ -43,12 +43,12 @@ extern u16 cellStateTable[][28];
     u16 frame;
 
     __base_D_800BC700 = D_800BC700;
-    cellIndex = *(u16 *)((( (D_800ECFF0 * 2) + cursorFacing) * 2) + __base_D_800BC700);
+    cellIndex = *(u16 *)((( (cursorCellIndex * 2) + cursorFacing) * 2) + __base_D_800BC700);
     cursorCell = cellIndex;
-    cellType = cellStateTable[cellPageIndex][(s16) cellIndex];
+    cellType = cellBoardStateTable[cellBoardPage][(s16) cellIndex];
     
     frame = D_800BCF70[cellType];
-    __base_D_800BCE00 = cellPosTable;
+    __base_D_800BCE00 = cellScreenPosTable;
     cellY = M2C_FIELD((((s16) cellIndex * 4) + __base_D_800BCE00), u16 *, 2);
     frameArg = frame;
     spriteY = cellY - 0x18;
@@ -64,3 +64,4 @@ extern u16 cellStateTable[][28];
     }
     queueFrameSprite(0x4F, (s16) cellX, spriteY, 0, 0, 0xB6, 0x3FA);
 }
+

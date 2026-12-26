@@ -1,8 +1,8 @@
-#include "common.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 s32 callResetSeqPlayback();
 s32 playSoundEffect();
-extern char saveSlotInfo[];
+extern char padPressedBits[];
 extern s16 saveMenuScreen;
 extern u8 saveMenuOpen;
 
@@ -14,7 +14,7 @@ void updateSaveSlotPanel(s32 slot) {
     s16 panelOpenPos;
     u32 *slotInfo;
 
-    slotBase = saveSlotInfo;
+    slotBase = padPressedBits;
     slotInfo = ((s32) (slot << 0x10) >> 0xE) + slotBase;
     if (((u32) *slotInfo >> 0xF) & 1) {
         panelOpenPos = 0x140;
@@ -32,3 +32,4 @@ void updateSaveSlotPanel(s32 slot) {
         saveMenuScreen = (saveMenuScreen < 9) ? 0 : (u16) saveMenuScreen - 8;
     }
 }
+

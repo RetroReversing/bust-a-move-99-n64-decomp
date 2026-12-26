@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 s32 endFrame();
 s32 drawWipeFrame();
 s32 stepWipe();
@@ -22,11 +22,11 @@ extern s8 statusRedrawFlag;
 extern s8 D_800ECD00;
 extern s8 gStatusLabelOffset;
 extern s8 videoModeDirty;
-extern s8 selectedSlot;
+extern s8 selectedSaveSlot;
 extern s8 statusItemPacked;
 extern u8 statusDoneFlag;
 extern s8 gUseAltStatusValue;
-extern s8 scoreLow;
+extern s8 scoreLowByte;
 extern u8 slotAnimFrame[];
 extern u8 saveSlotState[];
 extern char saveSlotOption[];
@@ -39,7 +39,7 @@ extern char saveSlotOption[];
     seqResetState();
     resetStatusScreenState();
     statusDoneFlag = 0;
-    scoreLow = 3;
+    scoreLowByte = 3;
     gUseAltStatusValue = 0;
     gStatusLabelOffset = 0;
     for (i = 0; i < 4; i++) {
@@ -49,7 +49,7 @@ extern char saveSlotOption[];
     }
     slotAnimFrame[0] = 0;
     saveSlotState[0] = 2;
-    selectedSlot = 0;
+    selectedSaveSlot = 0;
     statusItemPacked = 0;
     loadBack4pScreen();
     videoModeDirty = 1;
@@ -93,3 +93,4 @@ extern char saveSlotOption[];
     D_800ECD00 = 0;
     statusRedrawFlag = 0;
 }
+

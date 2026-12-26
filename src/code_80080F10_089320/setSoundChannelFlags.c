@@ -1,11 +1,11 @@
-#include "common_local_source_197568495753.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 extern s16 soundChannelFlags[];
-void setSoundChannelFlags(s16 arg0, s16 arg1) {
-    if (arg0 == 1) {
-        soundChannelFlags[arg1] = arg0;
-        soundChannelFlags[arg1 + 1] = 8;
+/* Sets a sound channel's state. State 1 also marks the following channel slot with flag 8. */ void setSoundChannelFlags(s16 state, s16 channel) {
+    if (state == 1) {
+        soundChannelFlags[channel] = state;
+        soundChannelFlags[channel + 1] = 8;
     } else {
-        soundChannelFlags[arg1] = arg0;
+        soundChannelFlags[channel] = state;
     }
 }

@@ -1,5 +1,5 @@
-#include "common_local_source_197568496053.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 #define N_CHAR 0x13A
 #define T (N_CHAR * 2 - 1)
 #define R (T - 1)

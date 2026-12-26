@@ -1,9 +1,9 @@
-#include "common_local_source_197568495646.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 /* identical to func_8003DE40 in BATTLEZONE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to sendDriveCommand303 in Asteroids Hyper 64 (local match library) (matched), with its names changed by decompdecomp */
-extern s32 D_80000EF4;
-extern u8 driveRequestQueue[];
+extern s32 ddEndSessionFlag;
+extern u8 driveRequestMesgQueue[];
 extern u8 driveReplyQueue[];
 s32 nameLengthWithNul(void);
 void osSendMesg(void *, void *, s32);
@@ -33,7 +33,7 @@ typedef struct {
     s32 savedMask;
 
     handle = nameLengthWithNul();
-    if (D_80000EF4 == 2) {
+    if (ddEndSessionFlag == 2) {
         msg.src = src;
         msg.handle = handle;
         msg.type = 1;
@@ -42,7 +42,7 @@ typedef struct {
         msg.dst = dst;
         msg.unk18 = 0;
         msg.reply = driveReplyQueue;
-        osSendMesg(driveRequestQueue, &msg, 1);
+        osSendMesg(driveRequestMesgQueue, &msg, 1);
         osRecvMesg(driveReplyQueue, &result, 1);
         if (result & 0x8000) {
             result |= 0xFFFF0000;

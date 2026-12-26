@@ -1,5 +1,5 @@
-#include "common_local_source_197568496578.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 /* identical to tickAndDrawTasks (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -23,18 +23,19 @@ void tickTaskPool(void); /* matched callee */
 M2C_UNK drawTaskRecords(M2C_UNK *, s32);              /* extern */
 extern M2C_UNK taskPool;
 
-/* Ticks the task pool, then draws each live task's records into the given layer. */ void func_800AFE80(s32 layer) {
-    M2C_UNK *task;
-    s32 i;
+/* Ticks the task pool, then draws each live task's records into the given layer. */ /* Ticks the task pool, then draws each live task's records into the given layer. */ void func_800AFE80(s32 layer) {
+    M2C_UNK *taskSlot;
+    s32 slotIndex;
 
     tickTaskPool();
-    i = 0;
-    task = &taskPool;
+    slotIndex = 0;
+    taskSlot = &taskPool;
     do {
-        if ((M2C_FIELD(task, u16 *, 0) != 0) && (M2C_FIELD(task, u16 *, 6) != 0)) {
-            drawTaskRecords(task, layer);
+        if ((M2C_FIELD(taskSlot, u16 *, 0) != 0) && (M2C_FIELD(taskSlot, u16 *, 6) != 0)) {
+            drawTaskRecords(taskSlot, layer);
         }
-        i += 1;
-        task += 12;
-    } while (i < 0x14);
+        slotIndex += 1;
+        taskSlot += 12;
+    } while (slotIndex < 0x14);
 }
+

@@ -1,8 +1,8 @@
-#include "common_local_source_197568495902.h"
-
-extern char slotTimer[];
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
+extern char slotTimers[];
 extern s16 counterTable;
-extern s16 slotCounter;
+extern s16 padSlotCounter;
 extern char padSlotState[];
 
 /**
@@ -19,10 +19,10 @@ void resetSlotState(void) {
 
     slot = 0;
 
-    __base_D_800FA0E0 = slotTimer;
+    __base_D_800FA0E0 = slotTimers;
     __base_D_800FA738 = padSlotState;
     valuePtr = (char *)&counterTable;
-    counterPtr = (char *)&slotCounter;
+    counterPtr = (char *)&padSlotCounter;
     do {
         *(s16 *)counterPtr = 0;
         *(s16 *)valuePtr = 0;
@@ -35,3 +35,4 @@ void resetSlotState(void) {
         *timerPtr = 0;
     } while (slot < 4);
 }
+

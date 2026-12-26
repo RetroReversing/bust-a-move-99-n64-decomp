@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 /* identical to alResampleNew in A Bug's Life (local match library) (matched), with its names changed by decompdecomp */
 /* identical to alResampleNew in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80045944 in BATTLEZONE (local match library) (matched), with its names changed by decompdecomp */
@@ -35,3 +35,4 @@ extern s32 alResampleParam;
     M2C_FIELD(resample, s32 *, 0x2C) = 0;
     M2C_FIELD(resample, f32 *, 0x18) = 1.0f;
 }
+

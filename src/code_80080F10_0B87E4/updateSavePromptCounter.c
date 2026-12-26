@@ -1,5 +1,5 @@
-#include "common_local_source_197568496563.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -24,16 +24,16 @@ M2C_UNK updateIconAnimations();                            /* extern */
 M2C_UNK drawSavePromptCursorItem();                            /* extern */
 M2C_UNK drawTimeDisplay(M2C_UNK);                     /* extern */
 extern u8 savePromptFlagLatched;
-extern u8 savePromptFlag;
-extern u16 savePromptCount;
+extern u8 savePromptActive;
+extern u16 savePromptStep;
 
-/* Advances the save prompt counter by one step per frame. On first use it latches savePromptFlag and runs the setup steps; while the latched flag is set the counter advances by two. */ void updateSavePromptCounter(void) {
+/* Advances the save prompt counter by one step per frame. On first use it latches savePromptActive and runs the setup steps; while the latched flag is set the counter advances by two. */ void updateSavePromptCounter(void) {
     s32 stepDone;
     u16 prevCount;
 
     if (savePromptFlagLatched == 0) {
         checkSavePromptTrigger();
-        savePromptFlagLatched = savePromptFlag;
+        savePromptFlagLatched = savePromptActive;
         stepDone = stepPosTowardCell();
         updateIconAnimations();
         clampCurPosSteps();
@@ -46,10 +46,11 @@ extern u16 savePromptCount;
         stepDone = 1;
     }
     if (stepDone != 0) {
-        prevCount = savePromptCount;
-        savePromptCount = prevCount + 1;
+        prevCount = savePromptStep;
+        savePromptStep = prevCount + 1;
         if (savePromptFlagLatched != 0) {
-            savePromptCount = prevCount + 2;
+            savePromptStep = prevCount + 2;
         }
     }
 }
+

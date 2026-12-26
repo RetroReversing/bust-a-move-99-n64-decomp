@@ -1,5 +1,5 @@
-#include "common_local_source_197568495942.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 typedef struct {
     u32 w0;
     u32 w1;
@@ -92,3 +92,4 @@ void emitTintCombineGfx(void);
     WORDS(D_800F9740++, 0xBA000E02, 0x8000);
     emitTintCombineGfx();
 }
+

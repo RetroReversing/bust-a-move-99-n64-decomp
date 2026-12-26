@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 /* identical to __osPfsRequestOneChannel in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
 /* adapted from similar verified C in __osPfsRequestOneChannel in V-RALLY-PAL (matched), with its names changed by decompdecomp */
 extern s32 D_801013EC;
@@ -47,3 +47,4 @@ typedef struct {
     *pifRam = header;
     ((u8 *)pifRam)[6] = 0xFE;
 }
+

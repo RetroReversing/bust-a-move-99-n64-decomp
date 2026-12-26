@@ -1,5 +1,5 @@
-#include "common_local_source_197568496545.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -15,9 +15,9 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 queueFrameSprite();
-extern char cellPosTable[];
+extern char cellScreenPosTable[];
 extern u8 cursorFacing[];
-extern s16 D_800ECFF0;
+extern s16 cursorCellIndex;
 
 /**
  * Name the cell position locals.
@@ -28,10 +28,11 @@ void drawCellSpritePair(void) {
     s16 spriteX;
     void *cellPos;
 
-    cellPosBase = cellPosTable;
-    cellPos = (D_800ECFF0 * 4) + cellPosBase;
+    cellPosBase = cellScreenPosTable;
+    cellPos = (cursorCellIndex * 4) + cellPosBase;
     spriteX = M2C_FIELD(cellPos, s16 *, 0);
     spriteY = M2C_FIELD(cellPos, u16 *, 2) - 0x20;
     queueFrameSprite(0x50, spriteX, spriteY, 0, (s32) *(s16 *) cursorFacing, 0xB6, 0x3F7);
     queueFrameSprite(0x4A, spriteX, spriteY, 0, (s32) *(s16 *) cursorFacing, 0xB7, 0x3F6);
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 s32 sndpEnqueueRequest();
 extern u8 sndpSoundTable[];
 
@@ -12,3 +12,4 @@ void sndpQueueSound(s32 arg0, s32 slot, s32 arg2) {
     request = *entry - 1;
     sndpEnqueueRequest(request + arg2, entry);
 }
+

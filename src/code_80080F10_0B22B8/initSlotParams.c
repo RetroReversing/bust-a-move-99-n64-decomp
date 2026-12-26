@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -15,13 +15,13 @@ typedef s32 M2C_UNK32;
 #endif
 
 extern u16 slotValueTable[];
-extern u16 slotFlags;
-extern u8 savePromptCursorSlot0;
-extern u8 savePromptCursorSlot1;
+extern u16 slotActiveMask;
+extern u8 savePromptCursor0;
+extern u8 savePromptCursor1;
 extern u8 D_800ECD0A;
 extern u16 slotPickMask;
 extern s16 slotDelay;
-extern M2C_UNK slotPair;
+extern M2C_UNK playerSlotPick;
 extern s32 D_80136828;
 extern u8 slotPickMode;
 
@@ -30,28 +30,29 @@ extern u8 slotPickMode;
     u16 slotAValue;
 
     slotDelay = 7;
-    slotPickMask = slotFlags;
+    slotPickMask = slotActiveMask;
     if (D_80136828 != 0) {
         slotDelay = 0xC;
     }
     slotAValue = 0;
-    if (slotFlags & 1) {
+    if (slotActiveMask & 1) {
         if (!(slotPickMode & 1)) {
-            slotAValue = slotValueTable[savePromptCursorSlot0];
+            slotAValue = slotValueTable[savePromptCursor0];
         }
     }
     if (D_800ECD0A & 1) {
         slotPickMask &= 0xFFFE;
     }
     slotBValue = 7;
-    if (slotFlags & 2) {
+    if (slotActiveMask & 2) {
         if (!(slotPickMode & 2)) {
-            slotBValue = slotValueTable[savePromptCursorSlot1];
+            slotBValue = slotValueTable[savePromptCursor1];
         }
     }
     if (D_800ECD0A & 2) {
         slotPickMask &= 0xFFFD;
     }
-    M2C_FIELD(&slotPair, u16 *, 0) = slotAValue;
-    M2C_FIELD(&slotPair, u16 *, 2) = slotBValue;
+    M2C_FIELD(&playerSlotPick, u16 *, 0) = slotAValue;
+    M2C_FIELD(&playerSlotPick, u16 *, 2) = slotBValue;
 }
+

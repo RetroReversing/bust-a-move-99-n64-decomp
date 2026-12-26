@@ -1,7 +1,7 @@
-#include "common.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 extern u16 pakMenuCursor;
-extern u8 pakMenuItemEnabled[];
+extern u8 gPakMenuItemEnabled[];
 
 /* Moves pakMenuCursor back one item at a time, wrapping from 0 to 12, until it finds an enabled item (at most 13 steps). */ void movePakMenuCursorBack(void) {
     s32 i;
@@ -13,8 +13,9 @@ extern u8 pakMenuItemEnabled[];
             pakMenuCursor = 0xC;
         }
         i++;
-        if (pakMenuItemEnabled[(s16)pakMenuCursor] != 0) {
+        if (gPakMenuItemEnabled[(s16)pakMenuCursor] != 0) {
             break;
         }
     } while (i < 13);
 }
+

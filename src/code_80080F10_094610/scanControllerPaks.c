@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 void renderFrameSlots();
 void setDisplayListBuffer();
 void padStartOrHalt();
@@ -29,7 +29,7 @@ extern u8 D_800FA100;
 extern u8 pakMounted[];
 extern u8 pakConnected[];
 extern u8 pakSlotActive[];
-extern s16 pakSlot;
+extern s16 pakSelectedPort;
 extern s16 pakMenuScreen;
 extern s16 padButtonsPressed;
 extern u8 pakScanFound;
@@ -44,9 +44,9 @@ extern u8 pakScanFound;
     for (i = 0; i < 4; i++) {
         pfsMountChannel(i);
         pakScanFound = 0;
-        pakSlot = i;
+        pakSelectedPort = i;
         pakReportSlot = -1;
-        if (pakConnected[pakSlot] != 0 && pakSlotActive[pakSlot] != 0) {
+        if (pakConnected[pakSelectedPort] != 0 && pakSlotActive[pakSelectedPort] != 0) {
             scanPakSlots();
         }
         showPakSlotError(i);
@@ -55,7 +55,7 @@ extern u8 pakScanFound;
                 continue;
             }
             foundPakSlot = 1;
-            pakSavedSlot = pakSlot;
+            pakSavedSlot = pakSelectedPort;
         }
         if (pakSavedSlot != -1) {
             continue;
@@ -69,7 +69,7 @@ extern u8 pakScanFound;
         }
         scanPakSlots();
         if (pakSlotIsUsable(i) != 0) {
-            pakSavedSlot = pakSlot;
+            pakSavedSlot = pakSelectedPort;
         }
     }
     if (foundPakSlot) {
@@ -92,7 +92,7 @@ extern u8 pakScanFound;
         renderFrameSlots();
         scanControllerPorts(&count, &other);
         if (count != 0 && other == 0) {
-            pakReportSlot = pakSlot;
+            pakReportSlot = pakSelectedPort;
             runPakMenu();
             scanControllerPorts(&count, &other);
             if (count != 0 && other == 0) {
@@ -127,3 +127,4 @@ extern u8 pakScanFound;
     pakReportSlot = -1;
     D_800FA100 |= 2;
 }
+

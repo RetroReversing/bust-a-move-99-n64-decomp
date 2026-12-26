@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 extern s32 D_8000363C;
 extern u8 frameBufferSetFlag;
 
@@ -21,3 +21,4 @@ void queueSpriteDraw(void *, s32, s32, s32);
     }
     queueSpriteDraw(entry, getCurrentRenderSlot(), 0, 0);
 }
+

@@ -1,11 +1,11 @@
-#include "common_local_source_197568495701.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 typedef struct { u32 code; s16 x, y, w, h; u8 r, g, b; } RectPacket;
 typedef struct { u8 pad[0x14]; } RenderSlot;
 extern RectPacket wipePacket;
 extern u8 frameBufferSetFlag;
 extern RenderSlot renderSlotTable[];
-extern s32 currentSlotIndex;
+extern s32 currentRenderSlot;
 void queueRenderPacket(RectPacket *packet, RenderSlot *slot, s32 layer);
 
 /* Queues the full-screen rectangle of a wipe; its colour is the frame count in seconds. */
@@ -26,5 +26,6 @@ void drawWipeFrame(s32 frames) {
         wipePacket.h = 0xF0;
     }
     wipePacket.r = frames / 60;
-    queueRenderPacket(&wipePacket, &renderSlotTable[currentSlotIndex], 0);
+    queueRenderPacket(&wipePacket, &renderSlotTable[currentRenderSlot], 0);
 }
+

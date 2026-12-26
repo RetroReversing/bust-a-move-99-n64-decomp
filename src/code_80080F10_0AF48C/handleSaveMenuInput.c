@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 void playSoundEffect(s32 id);
 void onSaveToggleOn(void);
 void emptySaveToggleOff(void);
@@ -22,7 +22,7 @@ extern s16 D_801367C8;
 extern s16 D_800ECD34;
 extern s16 gSelectedStage;
 extern u8 savePromptMode;
-extern u32 saveSlotInfo[];
+extern u32 padPressedBits[];
 
 /* Handles one frame of input for a save slot: dispatches on the current save-menu step while the save menu is open, otherwise resets the menu to its first step. */ s32 handleSaveMenuInput(s16 slot) {
     s32 result = 0;
@@ -31,7 +31,7 @@ extern u32 saveSlotInfo[];
     if (saveMenuScreen == 0x140) {
         switch (gSaveMenuStep) {
         case 0:
-            if (((saveSlotInfo[slot] >> 8) & 1) || ((saveSlotInfo[slot] >> 9) & 1)) {
+            if (((padPressedBits[slot] >> 8) & 1) || ((padPressedBits[slot] >> 9) & 1)) {
                 D_800ECD34 = D_800ECD34 == 0;
                 playSoundEffect(0x1A);
                 if (D_800ECD34 != 0) {
@@ -52,10 +52,10 @@ extern u32 saveSlotInfo[];
             handleStageSelectInput(slot);
             break;
         case 4:
-            if ((saveSlotInfo[slot] >> 8) & 1) {
+            if ((padPressedBits[slot] >> 8) & 1) {
                 saveMenuRow++;
                 playSoundEffect(0x1A);
-            } else if ((saveSlotInfo[slot] >> 9) & 1) {
+            } else if ((padPressedBits[slot] >> 9) & 1) {
                 saveMenuRow--;
                 playSoundEffect(0x1A);
             }
@@ -69,7 +69,7 @@ extern u32 saveSlotInfo[];
             }
             if (saveMenuRow > 0xE) {
                 saveMenuRow = -1;
-            } else if (((saveSlotInfo[slot] >> 15) & 1) && D_801367BA != saveMenuRow) {
+            } else if (((padPressedBits[slot] >> 15) & 1) && D_801367BA != saveMenuRow) {
                 playSoundEffect(0x16);
 
 if (saveMenuRow == -1 || saveMenuRow == 0) { updateSavePromptSounds(-1, -1);
@@ -113,3 +113,4 @@ if (saveMenuRow == -1 || saveMenuRow == 0) { updateSavePromptSounds(-1, -1);
     }
     return result;
 }
+

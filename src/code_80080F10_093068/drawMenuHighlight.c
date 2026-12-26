@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -57,3 +57,4 @@ extern u8 pakFileIndex;
     drawFontChar(M2C_FIELD(((pakFileIndex << 5) + entryTable), u8 *, 0xA), 0, 0);
     drawPakBlockCount((u32) *(u32 *)((pakFileIndex << 5) + entryTable) >> 8, (u8) pakFileIndex >= 8U, 0);
 }
+

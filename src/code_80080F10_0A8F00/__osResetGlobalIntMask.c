@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 /* identical to __osResetGlobalIntMask in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
 /* identical to __osResetGlobalIntMask in ALL STAR TENNIS '99 (local match library) (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
@@ -27,3 +27,4 @@ extern s32 leoIntrFlags;
     leoIntrFlags &= ~mask | 0x401;
     restoreSavedInterrupts(savedInt);
 }
+

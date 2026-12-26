@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 void patchInstSounds(s32, s32, s32);
 /* Relocates a sound bank's pointers by adding offset: the instrument pointer at +8 (once, guarded by the flag at +2) and each entry from word 3 on. */
 void _bnkfPatchBank(void *bank, s32 offset, s32 arg2)
@@ -36,3 +36,4 @@ do { instPtr = *((s32 *) (((u8 *) bank) + 8)); *(((u8 *) bank) + 2) = 1; if (ins
     }
   }
 }
+

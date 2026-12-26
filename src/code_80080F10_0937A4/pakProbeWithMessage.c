@@ -1,5 +1,5 @@
-#include "common_local_source_197568496007.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -24,7 +24,7 @@ void setTextPosition(s32, s32); /* matched callee */
 M2C_UNK pakProbeSlot(s16);                         /* extern */
 M2C_UNK drawFontString(M2C_UNK *, M2C_UNK);          /* extern */
 extern M2C_UNK D_8007CE44;
-extern s16 pakSlot;
+extern s16 pakSelectedPort;
 extern s8 pakProbeDone;
 
 /* Shows the checking message for two frames, then probes the selected controller pak slot and sets pakProbeDone. */ void pakProbeWithMessage(void) {
@@ -38,6 +38,7 @@ extern s8 pakProbeDone;
         drawFontString(&D_8007CE44, 1);
         presentMenuFrame();
     } while (frame < 2);
-    pakProbeSlot(pakSlot);
+    pakProbeSlot(pakSelectedPort);
     pakProbeDone = 1;
 }
+

@@ -1,8 +1,8 @@
-#include "common_local_source_197568496449.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 extern u8 D_800B9F58[];
-extern u8 savePromptCursorSlot0;
-extern u8 savePromptCursorSlot1;
+extern u8 savePromptCursor0;
+extern u8 savePromptCursor1;
 extern u8 savePromptMode;
 extern s16 savedPlayerSlot0;
 extern s16 savedPlayerSlot1;
@@ -14,10 +14,11 @@ extern s16 savedPlayerSlot1;
     pendingFlags = savePromptMode;
     if (pendingFlags & 1) {
         slotTable = D_800B9F58;
-        savePromptCursorSlot0 = slotTable[savedPlayerSlot0 * 2 + 1];
+        savePromptCursor0 = slotTable[savedPlayerSlot0 * 2 + 1];
     }
     if (pendingFlags & 2) {
         slotTable = D_800B9F58;
-        savePromptCursorSlot1 = slotTable[savedPlayerSlot1 * 2 + 1];
+        savePromptCursor1 = slotTable[savedPlayerSlot1 * 2 + 1];
     }
 }
+

@@ -1,5 +1,5 @@
-#include "common_local_source_197568496002.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -16,7 +16,7 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK resetPakMenuState();                            /* extern */
 M2C_UNK enablePakMenuItems();                            /* extern */
-extern s16 pakMenuPendingAction;
+extern s16 pakMenuPendingScreen;
 extern s16 pakMenuCursor;
 extern s16 pakMenuScreen;
 
@@ -25,5 +25,6 @@ extern s16 pakMenuScreen;
     enablePakMenuItems();
     pakMenuScreen = 8;
     pakMenuCursor = 0;
-    pakMenuPendingAction = -1;
+    pakMenuPendingScreen = -1;
 }
+

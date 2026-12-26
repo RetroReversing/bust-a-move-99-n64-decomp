@@ -1,5 +1,5 @@
-#include "common_local_source_197568495956.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 s32 osGetCount(void);
 extern s32 tickStartCount;
 extern s32 elapsedTicks;
@@ -8,3 +8,4 @@ extern s32 elapsedTicks;
 void updateElapsedTicks(void) {
     elapsedTicks = osGetCount() - tickStartCount;
 }
+

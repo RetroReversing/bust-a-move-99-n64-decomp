@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 /* machine draft (m2c) for sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -20,7 +20,7 @@ extern f32 m2c_fbits;
 
 void checkPakMenuRequest(void); /* matched callee */
 void fillWords(s32 *, s32, s32); /* matched callee */
-void func_8008C824(void); /* matched callee */
+void clearAndInitLargeHeapArena(void); /* matched callee */
 void initMesgQueues(void); /* matched callee */
 void initNibbleSwapTable(void); /* matched callee */
 void osViBlack(s32); /* matched callee */
@@ -33,8 +33,8 @@ M2C_UNK initControllers();                            /* extern */
 M2C_UNK audioSystemInit();                            /* extern */
 extern M2C_UNK D_80079510;
 extern M2C_UNK *audioTask;
-extern M2C_UNK frameBufferSetA;
-extern M2C_UNK frameBufferSetB;
+extern M2C_UNK frameBufferAddrsA;
+extern M2C_UNK frameBufferAddrsB;
 
 /* Game thread entry: initialises message queues, controllers, video mode and audio, fills two regions of RAM with fixed words, sets the two frame buffer sets, then runs gameMain. */ /* Game thread entry: initialises message queues, controllers, video mode and audio, clears the two frame buffer regions, sets the frame buffer addresses, then runs gameMain. */ void gameThreadEntry(void) {
     initProjectionMatrices();
@@ -48,12 +48,13 @@ extern M2C_UNK frameBufferSetB;
     fillWords((s32 *)0x80300000, 0x10001, 0x100000);
     startGameThread();
     audioSystemInit();
-    M2C_FIELD(&frameBufferSetB, s32 *, 0) = 0x80280000;
-    M2C_FIELD(&frameBufferSetB, s32 *, 4) = 0x802A5800;
-    M2C_FIELD(&frameBufferSetA, s32 *, 0) = 0x80190000;
-    M2C_FIELD(&frameBufferSetA, s32 *, 4) = 0x80226000;
-    func_8008C824();
+    M2C_FIELD(&frameBufferAddrsB, s32 *, 0) = 0x80280000;
+    M2C_FIELD(&frameBufferAddrsB, s32 *, 4) = 0x802A5800;
+    M2C_FIELD(&frameBufferAddrsA, s32 *, 0) = 0x80190000;
+    M2C_FIELD(&frameBufferAddrsA, s32 *, 4) = 0x80226000;
+    clearAndInitLargeHeapArena();
     setDefaultFrameWidth();
     checkPakMenuRequest();
     gameMain();
 }
+

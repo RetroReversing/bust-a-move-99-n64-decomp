@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 /* identical to func_8009E9D4 in RAZOR FREESTYLE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80011214 in Donald Duck Goin' Qu (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800AF674 in MarioParty2 (local match library) (matched), with its names changed by decompdecomp */
@@ -30,3 +30,4 @@ extern f32 m2c_fbits;
     M2C_FIELD(seq, u8 **, 8) = (u8 *) (cursor + 1);
     return *cursor;
 }
+

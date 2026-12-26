@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 /* identical to ai_dma_start in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
 /* adapted from similar verified C in startAudioDma in V-RALLY-PAL (matched), with its names changed by decompdecomp */
 /* Audio DMA registers (AI) and the "buffer flip" flag shared with the audio code. */
@@ -38,3 +38,4 @@ extern s32 aiFifoIsFull(void);
   }
   return -1;
 }
+

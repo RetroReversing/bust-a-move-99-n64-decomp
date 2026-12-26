@@ -1,7 +1,7 @@
-#include "common.h"
-
-extern s32 saveSlotInfo[];
-extern s16 slotFlags;
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
+extern s32 padPressedBits[];
+extern s16 slotActiveMask;
 extern s16 D_80136846;
 extern s16 D_80136848;
 extern s16 D_8013684A;
@@ -12,7 +12,7 @@ void updateSaveSlotCursor(void);
 void waitFrame(void);
 void drawSecondsCounter(s32, s32, s32);
 void drawTimerSprites(s32);
-void func_800B3630(void);
+void updateIndicatorSprites(void);
 void drawDifficultySelectScreen(void);
 void endFrame(void);
 void playSoundEffect(s32);
@@ -34,10 +34,10 @@ s32 runTimedPhase(void) {
         waitFrame();
         drawSecondsCounter(0x293 - frame, 0x90, 0xC0);
         drawTimerSprites(0);
-        func_800B3630();
+        updateIndicatorSprites();
         drawDifficultySelectScreen();
         endFrame();
-        slotStatus = saveSlotInfo[slotFlags - 1];
+        slotStatus = padPressedBits[slotActiveMask - 1];
         if ((slotStatus >> 0xF) & 1) {
             break;
         }
@@ -49,3 +49,4 @@ s32 runTimedPhase(void) {
     playSoundEffect(0x14);
     return 0;
 }
+

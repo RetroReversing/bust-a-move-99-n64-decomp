@@ -1,5 +1,5 @@
-#include "common_local_source_197568495709.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 typedef struct { s16 x, y, w, h; } Viewport;
 typedef struct { s32 id; s32 (*run)(s32 prev); } ModeEntry;
 extern ModeEntry gModeTable[];
@@ -8,7 +8,7 @@ extern s32 gNextMode;
 extern s32 gCurrentMode;
 extern u8 D_800015EC[];
 extern Viewport gViewport;
-extern u8 gMainJmpBuf[];
+extern u8 mainJmpBuf[];
 extern s16 menuScrollY;
 extern s16 menuScrollX;
 extern s16 D_800E31FC;
@@ -18,7 +18,7 @@ extern s16 D_800ECD36;
 extern s16 D_800ECD88;
 extern s16 D_800F5674;
 extern s32 emptyCleanupHook;
-void func_80083620(void);
+void initFileSystem(void);
 void waitForDeviceIdle(void);
 void initRandomWeightTable(void);
 void drawAllSpriteFrames(void);
@@ -46,8 +46,8 @@ void emptyRangeHook(s32, s32);
 void emptySceneEndHook(void);
 void loadModeAssets(s32);
 void emptyViewportHook(Viewport *, s32, s32, s32);
-void func_8008C7C4(void);
-void func_8008C824(void);
+void clearAndInitHeapArena(void);
+void clearAndInitLargeHeapArena(void);
 void emptyFlushHook(s32);
 
 /* The game's main loop: initialises every subsystem, runs the mode table until a mode returns an empty entry, then shuts down. */
@@ -58,7 +58,7 @@ void gameMain(void) {
     noopSetModeHook(0);
     initRandomWeightTable();
     resetControllerState();
-    func_80083620();
+    initFileSystem();
     initSoundChannels();
     emptyRenderModeHook(3);
     noopSetupHook(0);
@@ -77,7 +77,7 @@ void gameMain(void) {
     drawAllSpriteFrames();
     blitScreenIcons();
     initGameDefaults();
-    if (setjmp(gMainJmpBuf) != 0) {
+    if (setjmp(mainJmpBuf) != 0) {
         endFrame();
         D_800E31FC = 0;
         D_800ECD88 = 0;
@@ -93,9 +93,9 @@ void gameMain(void) {
         if (gCurrentMode < 0 || gModeTable[gCurrentMode].run == NULL) break;
         emptyScreenHook();
         if (gCurrentMode >= 11) {
-            func_8008C7C4();
+            clearAndInitHeapArena();
         } else {
-            func_8008C824();
+            clearAndInitLargeHeapArena();
         }
         if (gCurrentMode != 1 && gCurrentMode != 2 && gCurrentMode != 3 && gCurrentMode != 7 && gCurrentMode != 11) {
             loadModeAssets(gCurrentMode);
@@ -119,3 +119,4 @@ void gameMain(void) {
     callNoopSceneHook();
     noopSceneExitHook(0);
 }
+

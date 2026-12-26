@@ -1,8 +1,8 @@
-#include "common_local_source_197568495694.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 void queueRenderPacket(s32, s32, s32);
 extern s32 renderSlotTable;
-extern s32 currentSlotIndex;
+extern s32 currentRenderSlot;
 extern s32 wipePacket;
 
 /* Queues a full-screen fade rectangle (320x240 at the origin) with the given alpha into the current render slot. */ void queueScreenFade(s8 alpha) {
@@ -11,7 +11,7 @@ extern s32 wipePacket;
     s32 slot;
 
     packet = (s8 *)&wipePacket;
-    slotIndex = currentSlotIndex;
+    slotIndex = currentRenderSlot;
     slot = (slotIndex * 0x14) + (s32)&renderSlotTable;
     *(s32 *)(packet + 0) = 0x60000000;
     *(s16 *)(packet + 4) = -0xA0;
@@ -21,3 +21,4 @@ extern s32 wipePacket;
     *(s8 *)(packet + 0xC) = alpha;
     queueRenderPacket((s32)packet, slot, 0);
 }
+

@@ -1,5 +1,5 @@
-#include "common_local_source_197568495737.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 typedef struct { u32 flags; s16 x, y; u8 pad8[0x1C]; } Sprite;
 extern s16 gMenuMode;
 extern s16 spriteRecordCount;
@@ -52,3 +52,4 @@ void queueSpriteRecord(Sprite *sprite, s32 slot, u16 layer);
         spriteRecordCount++;
     }
 }
+

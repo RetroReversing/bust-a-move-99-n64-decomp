@@ -1,5 +1,5 @@
-#include "common_local_source_197568495963.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 typedef s32 M2C_UNK;
 s32 framebufferPixelAddr(s16, s16);
 M2C_UNK queueDrawCommand(M2C_UNK, M2C_UNK, M2C_UNK);
@@ -52,3 +52,4 @@ typedef struct {
     ((Rec_temp *)entry)->m9 = ((Rec_arg0 *)spriteDef)->mF;
     insertSpriteEntry(entry);
 }
+

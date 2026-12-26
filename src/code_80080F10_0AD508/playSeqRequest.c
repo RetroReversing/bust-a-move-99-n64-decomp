@@ -1,7 +1,7 @@
-#include "common_local_source_197568496385.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 extern s8 seqState;
-extern u8 gSeqRequestIndex;
+extern u8 seqRequestIndex;
 extern s8 seqCommand;
 extern u8 D_800BF0D9;
 extern u8 D_80136114;
@@ -15,6 +15,6 @@ void playSeqRequest(void *req) {
     }
     seqState = 3;
     seqCommand = 1;
-    gSeqRequestIndex = ((u8 *)req)[3];
+    seqRequestIndex = ((u8 *)req)[3];
     D_80136114 = D_800BF0D9;
 }

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 /* adapted from similar verified C in func_800319F4 in PENNY RACERS (matched), with its names changed by decompdecomp */
 extern char D_8007E690[];
 extern char D_8007E694[];
@@ -54,3 +54,5 @@ inline static char *inline_fn(char *arg0, s32 arg1)
   }
   return NULL;
 }
+
+

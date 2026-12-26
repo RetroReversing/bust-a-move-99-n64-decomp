@@ -1,5 +1,5 @@
-#include "common_local_source_197568495920.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -41,3 +41,4 @@ extern M2C_UNK D_802CF000;
     spriteListHead = 0;
     padStartOrHalt();
 }
+

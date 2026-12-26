@@ -1,11 +1,11 @@
-#include "common_local_source_197568495941.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 typedef struct {
     u32 w0;
     u32 w1;
 } Gfx;
 
-extern Gfx *gDisplayListPtr;
+extern Gfx *gDisplayListWritePtr;
 
 #define SHIFTL(v, s, w) ((u32)(((u32)(v) & ((1 << (w)) - 1)) << (s)))
 #define MAX(a, b) ((a) > (b) ? (a) : (b))
@@ -97,12 +97,12 @@ void drawClutSprite(Img5D *image) {
     texAddr = framebufferPixelAddr(palTexX, palTexY);
     remRows = image->h;
     stripRows = 0x780 / ((((image->s + image->w - 1) - image->s + 1) + 16) & ~15);
-    WORDS(gDisplayListPtr++, 0xFD100000, clutAddr);
-    WORDS(gDisplayListPtr++, 0xE8000000, 0);
-    WORDS(gDisplayListPtr++, 0xF5000100, 0x07000000);
-    WORDS(gDisplayListPtr++, 0xE6000000, 0);
-    WORDS(gDisplayListPtr++, 0xF0000000, 0x073FC000);
-    WORDS(gDisplayListPtr++, 0xE7000000, 0);
+    WORDS(gDisplayListWritePtr++, 0xFD100000, clutAddr);
+    WORDS(gDisplayListWritePtr++, 0xE8000000, 0);
+    WORDS(gDisplayListWritePtr++, 0xF5000100, 0x07000000);
+    WORDS(gDisplayListWritePtr++, 0xE6000000, 0);
+    WORDS(gDisplayListWritePtr++, 0xF0000000, 0x073FC000);
+    WORDS(gDisplayListWritePtr++, 0xE7000000, 0);
     yOffset = 0;
     do {
         if (stripRows < remRows) {
@@ -111,14 +111,14 @@ void drawClutSprite(Img5D *image) {
             stripH = remRows;
             done = 1;
         }
-        WORDS(gDisplayListPtr++, 0xFD4803FF, texAddr);
-        WORDS(gDisplayListPtr++, 0xF5480000 | SHIFTL(((((image->s + image->w - 1) - image->s + 1) + 7) >> 3), 9, 9), 0x07000000);
-        WORDS(gDisplayListPtr++, 0xE6000000, 0);
-        WORDS(gDisplayListPtr++, 0xF4000000 | SHIFTL(image->s << 2, 12, 12) | SHIFTL((image->t + yOffset) << 2, 0, 12),
+        WORDS(gDisplayListWritePtr++, 0xFD4803FF, texAddr);
+        WORDS(gDisplayListWritePtr++, 0xF5480000 | SHIFTL(((((image->s + image->w - 1) - image->s + 1) + 7) >> 3), 9, 9), 0x07000000);
+        WORDS(gDisplayListWritePtr++, 0xE6000000, 0);
+        WORDS(gDisplayListWritePtr++, 0xF4000000 | SHIFTL(image->s << 2, 12, 12) | SHIFTL((image->t + yOffset) << 2, 0, 12),
               0x07000000 | SHIFTL((image->s + image->w - 1) << 2, 12, 12) | SHIFTL((image->t + stripH + yOffset - 1) << 2, 0, 12));
-        WORDS(gDisplayListPtr++, 0xE7000000, 0);
-        WORDS(gDisplayListPtr++, 0xF5480000 | SHIFTL(((((image->s + image->w - 1) - image->s + 1) + 7) >> 3), 9, 9), 0);
-        WORDS(gDisplayListPtr++, 0xF2000000 | SHIFTL(image->s << 2, 12, 12) | SHIFTL((image->t + yOffset) << 2, 0, 12),
+        WORDS(gDisplayListWritePtr++, 0xE7000000, 0);
+        WORDS(gDisplayListWritePtr++, 0xF5480000 | SHIFTL(((((image->s + image->w - 1) - image->s + 1) + 7) >> 3), 9, 9), 0);
+        WORDS(gDisplayListWritePtr++, 0xF2000000 | SHIFTL(image->s << 2, 12, 12) | SHIFTL((image->t + yOffset) << 2, 0, 12),
               SHIFTL((image->s + image->w - 1) << 2, 12, 12) | SHIFTL((image->t + stripH + yOffset - 1) << 2, 0, 12));
         xl = screenX << 2;
         yl = (screenY + yOffset) << 2;
@@ -127,7 +127,7 @@ void drawClutSprite(Img5D *image) {
         ss = image->s << 5;
         tt = (image->t + yOffset) << 5;
         for (i = 0; i < 4; i++, xl += 0x240, xh += 0x240) {
-            TEXRECT(gDisplayListPtr++, xl, yl, xh, yh, 0, ss, tt, 1 << 10, 1 << 10);
+            TEXRECT(gDisplayListWritePtr++, xl, yl, xh, yh, 0, ss, tt, 1 << 10, 1 << 10);
         }
         yOffset += stripRows;
         remRows -= stripH;

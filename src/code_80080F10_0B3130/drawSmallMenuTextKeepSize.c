@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 /* identical to drawNarrowText (matched), with its names changed by decompdecomp */
 /* Draft from identical target drawSmallText, retargeted and judged independently. */
 /* Draft from identical target drawSmallMenuTextKeepSize, retargeted and judged independently. */
@@ -18,7 +18,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK setSpriteScreenPos(M2C_UNK *, s16, s16, s16, s32, s32); /* extern */
-extern u8 fontGlyphTable[];
+extern u8 gFontGlyphTable[];
 extern u8 glyphIndexMap[];
 extern M2C_UNK keepSizeTextSprite;
 
@@ -59,7 +59,7 @@ typedef struct {
             if ((u32) ch < 0x40U) {
                 glyphIndex = *((s16)ch + glyphIndexMap);
                 if (glyphIndex != 0xFF) {
-                    glyph = (void *)((glyphIndex * 8)); glyph = (void *)((char *)glyph + (s32)(fontGlyphTable));
+                    glyph = (void *)((glyphIndex * 8)); glyph = (void *)((char *)glyph + (s32)(gFontGlyphTable));
                     glyphWord0 = (((Rec_func_800AFFF4_temp_v0 *) glyph)->m0);
                     glyphWord1 = (((Rec_func_800AFFF4_temp_v0 *) glyph)->m2);
                     (((Rec_func_800AFFF4_hoist_D_800B9B68 *) (&keepSizeTextSprite))->mC) = (s16) ((s16) (((s32) ((glyphWord1 & 0x100) << 0x10) >> 0x14) | ((u32) (glyphWord0 & 0x3FF) >> 6)));
@@ -74,3 +74,4 @@ typedef struct {
         } while (ch != 0);
     }
 }
+

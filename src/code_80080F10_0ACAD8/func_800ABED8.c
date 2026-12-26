@@ -1,12 +1,12 @@
-#include "common_local_source_197568496378.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 typedef struct SfxVoiceParams { u8 pad[0xE]; u16 mode; } SfxVoiceParams;
 typedef struct SfxRequest { u8 pad[0xC]; SfxVoiceParams *params; } SfxRequest;
 extern u8 sndpSlotActive[];
 extern u16 sndpSoundCount;
 
 /* Copies the request's voice mode into sndpSoundCount and marks all eight sfx voices as free. */
-void func_800ABED8(SfxRequest *req) {
+/* Copies the request's voice mode into sndpSoundCount and marks all eight sfx voices as free. */ void func_800ABED8(SfxRequest *req) {
     s32 i;
 
     sndpSoundCount = req->params->mode;
@@ -14,3 +14,4 @@ void func_800ABED8(SfxRequest *req) {
         sndpSlotActive[i] = 0;
     }
 }
+

@@ -1,18 +1,19 @@
-#include "common_local_source_197568495865.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 typedef struct { s16 x, y, w, h; } TileRect;
 u8 *framebufferPixelAddr(s16 x, s16 y);
 
 /* Swaps the two nibbles of every byte in a w x h block of 16-bit framebuffer texels. */
-void func_8008AC00(TileRect *rect) {
+/* Swaps the two nibbles of every byte in a w x h block of 16-bit framebuffer texels. */ void func_8008AC00(TileRect *rect) {
     s32 row;
-    s32 col;s32 v;
-    u8 *dst = framebufferPixelAddr(rect->x, rect->y);
+    s32 col;s32 highNibble;
+    u8 *rowPixels = framebufferPixelAddr(rect->x, rect->y);
 
     for (row = 0; row < rect->h; row++) {
         for (col = 0; col < rect->w * 2; col++) {
-            v = dst[col] >> 4; dst[col] = (dst[col] << 4) | v;
+            highNibble = rowPixels[col] >> 4; rowPixels[col] = (rowPixels[col] << 4) | highNibble;
         }
-        dst += 0x400;
+        rowPixels += 0x400;
     }
 }
+

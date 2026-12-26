@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 /* adapted from similar verified C in alSynSetPan in Bust A Move '99 (matched), with its names changed by decompdecomp */
 /* identical to alSynSetPan in A Bug's Life (local match library) (matched), with its names changed by decompdecomp */
 /* identical to alSynSetFXMix in BLUES BROTHERS 2000 (local match library) (matched), with its names changed by decompdecomp */

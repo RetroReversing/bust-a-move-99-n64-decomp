@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -25,19 +25,20 @@ M2C_UNK emptyStopAllHookB(M2C_UNK);                     /* extern */
 M2C_UNK noopSoundStopChannelHook();                         /* extern */
 M2C_UNK emptyStopAllHookC();                            /* extern */
 
-void stopAllSounds(void) {
-    s32 var_a0;
-    s32 var_s0;
+/* Stops the sequence and all three sound channels, running the stop hooks before and after. */ void stopAllSounds(void) {
+    s32 channelArg;
+    s32 channel;
 
     requestSeqStop(0);
-    var_s0 = 0;
+    channel = 0;
     emptyStopAllHook();
     emptyStopAllHookB(0);
     do {
-        var_a0 = var_s0 << 0x10;
-        stopSoundChannel(var_a0 >> 0x10);
-        var_s0 += 1;
-    } while (var_s0 < 3);
+        channelArg = channel << 0x10;
+        stopSoundChannel(channelArg >> 0x10);
+        channel += 1;
+    } while (channel < 3);
     noopSoundStopChannelHook();
     emptyStopAllHookC();
 }
+

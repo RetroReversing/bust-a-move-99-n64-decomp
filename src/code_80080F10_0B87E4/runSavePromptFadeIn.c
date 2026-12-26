@@ -1,5 +1,5 @@
-#include "common_local_source_197568496564.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -23,7 +23,7 @@ M2C_UNK clampCurPosSteps();                            /* extern */
 M2C_UNK scrollSavePromptRows();                            /* extern */
 M2C_UNK drawSavePromptCursorItem();                            /* extern */
 M2C_UNK drawTimeDisplay(M2C_UNK);                     /* extern */
-extern u16 savePromptCount;
+extern u16 savePromptStep;
 
 /* Steps the save prompt fade in over 32 frames, then sets full brightness and counts the prompt. */ void runSavePromptFadeIn(void) {
     s16 nextFrame;
@@ -50,5 +50,6 @@ extern u16 savePromptCount;
     } while (nextFrame < 0x20);
     queueScreenFade(0xFF);
     endFrame();
-    savePromptCount += 1;
+    savePromptStep += 1;
 }
+

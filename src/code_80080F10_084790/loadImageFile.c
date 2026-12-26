@@ -1,5 +1,5 @@
-#include "common_local_source_197568495673.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 typedef struct { s16 x, y, w, h; } TileRect;
 typedef struct {
     u32 flags;
@@ -10,11 +10,11 @@ typedef struct {
     void *palData;
 } ObjectRecord;
 extern s16 lastObjectFlags;
-extern TileRect imageRect;
-extern TileRect blitRect;
+extern TileRect loadedImageRect;
+extern TileRect objectBlitRect;
 void parseObjectRecord(u8 *data, ObjectRecord *rec);
 void blitRectToFramebuffer(TileRect *rect, void *data);
-void func_8008AC00(TileRect *rect);
+void swapTexelNibblesInRect(TileRect *rect);
 void convertRectPixels(TileRect *rect);
 void emptyFlushHook(s32);
 
@@ -24,21 +24,21 @@ void loadImageFile(u8 *file, s32 x, s32 y, s32 palX, s32 palY) {
 
     parseObjectRecord(file + 4, &record);
     lastObjectFlags = record.flags & 7;
-    imageRect.x = (x == -1) ? record.pix.x : x;
-    imageRect.y = (y == -1) ? record.pix.y : y;
-    imageRect.w = record.pix.w;
-    imageRect.h = record.pix.h;
-    blitRectToFramebuffer(&imageRect, record.pixData);
+    loadedImageRect.x = (x == -1) ? record.pix.x : x;
+    loadedImageRect.y = (y == -1) ? record.pix.y : y;
+    loadedImageRect.w = record.pix.w;
+    loadedImageRect.h = record.pix.h;
+    blitRectToFramebuffer(&loadedImageRect, record.pixData);
     if (lastObjectFlags == 0) {
-        func_8008AC00(&imageRect);
+        swapTexelNibblesInRect(&loadedImageRect);
     }
     if ((record.flags >> 3) & 1) {
-        blitRect.x = (palX == -1) ? record.pal.x : palX;
-        blitRect.y = (palY == -1) ? record.pal.y : palY;
-        blitRect.w = record.pal.w;
-        blitRect.h = record.pal.h;
-        blitRectToFramebuffer(&blitRect, record.palData);
-        convertRectPixels(&blitRect);
+        objectBlitRect.x = (palX == -1) ? record.pal.x : palX;
+        objectBlitRect.y = (palY == -1) ? record.pal.y : palY;
+        objectBlitRect.w = record.pal.w;
+        objectBlitRect.h = record.pal.h;
+        blitRectToFramebuffer(&objectBlitRect, record.palData);
+        convertRectPixels(&objectBlitRect);
     }
     emptyFlushHook(0);
 }

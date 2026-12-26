@@ -1,9 +1,9 @@
-#include "common_local_source_197568495648.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 /* identical to func_8003E038 in BATTLEZONE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to readFileChunked in Asteroids Hyper 64 (local match library) (matched), with its names changed by decompdecomp */
-extern s32 D_80000EF4;
-extern u8 driveRequestQueue[];
+extern s32 ddEndSessionFlag;
+extern u8 driveRequestMesgQueue[];
 extern u8 driveReplyQueue[];
 void osSendMesg(void *, void *, s32);
 void osRecvMesg(void *, void *, s32);
@@ -25,14 +25,14 @@ typedef struct {
 } IoMsg;
 
 /* Reads size bytes from file handle into buffer, at most 0x8000 per request. Returns the total bytes read. */
-/* Reads size bytes from a file handle into buffer in chunks of at most 0x8000 bytes; uses the IO thread message queue when D_80000EF4 is 2, otherwise reads the ROM directly. Returns the total bytes read. */ s32 readFileChunked(s32 handle, u8 *buffer, u32 size) {
+/* Reads size bytes from a file handle into buffer in chunks of at most 0x8000 bytes; uses the IO thread message queue when ddEndSessionFlag is 2, otherwise reads the ROM directly. Returns the total bytes read. */ s32 readFileChunked(s32 handle, u8 *buffer, u32 size) {
     IoMsg msg;
     s32 bytesRead;
     s32 savedInterruptMask;
     u32 chunkSize;
     s32 totalRead = 0;
 
-    if (D_80000EF4 == 2) {
+    if (ddEndSessionFlag == 2) {
         while (size != 0) {
             chunkSize = size;
             if (size > 0x8000) {
@@ -46,7 +46,7 @@ typedef struct {
             msg.dst = chunkSize;
             msg.unk18 = 0;
             msg.reply = driveReplyQueue;
-            osSendMesg(driveRequestQueue, &msg, 1);
+            osSendMesg(driveRequestMesgQueue, &msg, 1);
             osRecvMesg(driveReplyQueue, &bytesRead, 1);
             if (bytesRead == 0) {
                 break;

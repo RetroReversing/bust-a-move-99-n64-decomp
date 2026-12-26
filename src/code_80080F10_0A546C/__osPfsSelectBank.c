@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 s32 __osContRamWrite(s32, s32, s32, void *, s32);
 
 /* Selects the controller pak's bank: fills a 32-byte buffer with the active bank byte (pfs->activebank, +0x65)

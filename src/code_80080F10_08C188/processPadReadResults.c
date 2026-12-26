@@ -1,12 +1,12 @@
-#include "common_local_source_197568495885.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 typedef struct { u16 button; s8 stick_x; s8 stick_y; u8 errno; } OSContPad;
 void updateControllerSlots(void);
 void osContGetReadData(void *);
 s32 osRecvMesg(void *, void *, s32);
 extern u16 connectedPadCount;
 extern u16 stickCurveTable[];
-extern s32 contMsgQueue;
+extern s32 gContMsgQueue;
 extern s32 contMsgBuf;
 extern u16 connectedPadMask;
 extern u16 rawPadButtons[];
@@ -26,7 +26,7 @@ extern OSContPad contPads[];
         return;
     }
     padReadStarted--;
-    osRecvMesg(&contMsgQueue, &contMsgBuf, 1);
+    osRecvMesg(&gContMsgQueue, &contMsgBuf, 1);
     osContGetReadData(contPads);
     updateControllerSlots();
     connectedPadCount = 0;
@@ -76,3 +76,4 @@ extern OSContPad contPads[];
         }
     }
 }
+

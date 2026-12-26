@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 void queueDrawCommand(s32, s32, s32, s32);
 void queueSpriteEntry(s32, s32, s32, s32);
 extern volatile u8 statusPanelBusy;
@@ -16,3 +16,4 @@ void queueSpriteCommand(s32 spriteId, s32 param1, s32 param2) {
     }
     queueSpriteEntry(spriteId, param2 & 0xFFFF, param2, spriteId);
 }
+

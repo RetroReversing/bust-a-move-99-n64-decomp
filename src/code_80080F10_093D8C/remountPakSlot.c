@@ -1,12 +1,13 @@
-#include "common_local_source_197568496017.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 s32 drainContMsgQueue();
 s32 pfsMountChannel();
 extern char pakInitialized[];
-extern s16 pakSlot;
+extern s16 pakSelectedPort;
 
 /* Marks the current pak slot as uninitialized, remounts it, then drains pending controller messages. */ void remountPakSlot(void) {
-    pakInitialized[pakSlot] = 0;
-    pfsMountChannel(pakSlot);
+    pakInitialized[pakSelectedPort] = 0;
+    pfsMountChannel(pakSelectedPort);
     drainContMsgQueue();
 }
+

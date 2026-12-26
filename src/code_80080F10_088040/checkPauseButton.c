@@ -1,5 +1,5 @@
-#include "common_local_source_197568495735.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 extern u8 padBitToPlayer[];
 extern s16 gMenuMode;
 extern s16 gMenuReturnMode;
@@ -32,3 +32,4 @@ extern u16 gPadButtonsPressed;
         }
     }
 }
+

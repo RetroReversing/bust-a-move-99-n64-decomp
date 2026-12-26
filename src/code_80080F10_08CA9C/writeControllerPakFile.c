@@ -1,12 +1,12 @@
-#include "common.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 typedef struct { u8 pad[0x68]; } OSPfsX;
 s32 osPfsFindFile();
 s32 osPfsInitPak();
 s32 osPfsReadWriteFile();
 s32 osPfsAllocateFile();
 extern char savePakFileName[];
-extern char contMsgQueue[];
+extern char gContMsgQueue[];
 extern OSPfsX pfsHandles[];
 extern s8 pakErrorFlags;
 extern s8 pakRetryFlags;
@@ -18,9 +18,9 @@ s32 writeControllerPakFile(s32 buf, s32 size, s32 offset, s32 chan) {
     s32 ret;
 
     pakErrorFlags = pakRetryFlags = 0;
-    ret = osPfsInitPak(contMsgQueue, &pfsHandles[chan], chan);
+    ret = osPfsInitPak(gContMsgQueue, &pfsHandles[chan], chan);
     if (ret == 2) {
-        ret = osPfsInitPak(contMsgQueue, &pfsHandles[chan], chan);
+        ret = osPfsInitPak(gContMsgQueue, &pfsHandles[chan], chan);
         pakErrorFlags = pakRetryFlags = 2;
     }
     if (ret == 1) {

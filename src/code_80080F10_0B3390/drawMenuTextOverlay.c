@@ -1,8 +1,8 @@
-#include "common.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 typedef struct { u16 m0, m2; } Glyph;
 typedef struct { char pad[12]; s16 mC; s8 mE, mF; s16 m10, m12; } Out;
-extern u8 fontGlyphTable[], glyphIndexMap[];
+extern u8 gFontGlyphTable[], glyphIndexMap[];
 extern s32 textSprite;
 s32 setSpriteScreenPos(s32 *, s16, s16, s16, s32, s32);
 
@@ -17,7 +17,7 @@ void drawMenuTextOverlay(u8 *text, s16 x, s16 y, s16 layer, s32 flags) {
   if((u32)ch<0x40U) {
    glyphIndex=*((s16)ch+glyphIndexMap);
    if(glyphIndex!=0xFF) {
-    glyph=(void*)((glyphIndex+0x52)*8); glyph=(void*)((char*)glyph+(s32)fontGlyphTable);
+    glyph=(void*)((glyphIndex+0x52)*8); glyph=(void*)((char*)glyph+(s32)gFontGlyphTable);
     glyphWord0=((Glyph*)glyph)->m0; glyphWord1=((Glyph*)glyph)->m2;
     ((Out*)&textSprite)->mC=(s16)(((s32)((glyphWord1&0x100)<<16)>>20)|((u32)(glyphWord0&0x3FF)>>6));
     ((Out*)&textSprite)->m10=0x3C0;

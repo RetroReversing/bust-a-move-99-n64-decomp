@@ -1,6 +1,6 @@
-#include "common.h"
-
-extern u8 selectedSlot;
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
+extern u8 selectedSaveSlot;
 extern u8 statusItemPacked;
 extern u8 saveSlotState[];
 
@@ -25,7 +25,7 @@ extern u8 saveSlotState[];
                 statusItemPacked = slot | 4;
                 return;
             case 2:
-                if (slot == selectedSlot) {
+                if (slot == selectedSaveSlot) {
                     goto free;
                 }
                 break;
@@ -33,3 +33,4 @@ extern u8 saveSlotState[];
         }
     }
 }
+

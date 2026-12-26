@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 /* identical to alSynNew in A Bug's Life (local match library) (matched), with its names changed by decompdecomp */
 /* identical to alSynNew in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80044C60 in BATTLEZONE (local match library) (matched), with its names changed by decompdecomp */
@@ -4315,3 +4315,4 @@ s32 _timeToSamples(ALSynth *synth, s32 micros);
 
     synth->heap = heap;
 }
+

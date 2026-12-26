@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 /* identical to leoDiskInterrupt in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
 /* identical to leoDiskInterrupt in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
 /* adapted from similar verified C in gameMainLoop in V-RALLY-PAL (matched), with its names changed by decompdecomp */
@@ -172,3 +172,4 @@ extern void __osLeoResume(void),__osLeoAbnormalResume(void);
     __osLeoAbnormalResume();
     return 1;
 }
+

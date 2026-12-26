@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 s32 noopCallback();
 s32 renderFrameSlots();
 s32 setSavedCallback(void *);
@@ -11,14 +11,14 @@ s32 waitForVsync();
 s32 resetSeqPlayback();
 s32 resetSlotPickState();
 s32 initSlotParams();
-s32 func_800B1C1C();
+s32 tickSlotPickState();
 s32 resetSlotSelectState();
 s32 resetStatusScreenState();
 s32 processSelectCsbgFile();
 s32 loadSelectMenuSprites();
-extern void func_800AFE80();
+extern void tickAndDrawTaskPool();
 extern void drawScrollBackdropLayers();
-extern u8 D_800DE1A8, D_800DFB03, D_800DFB04, D_800E2060, D_800E2080, slotDrawState, slotScreenDone;
+extern u8 D_800DE1A8, D_800DFB03, D_800DFB04, D_800E2060, D_800E2080, slotScreenMode, slotScreenDone;
 extern s32 D_80136818, D_8013681C, D_80136820, D_80136824, D_80136828;
 
 /* Runs the slot select screen until the player leaves it, then returns the next mode code based on the slot draw state. */ s32 runSlotSelectScreen(void) {
@@ -29,7 +29,7 @@ extern s32 D_80136818, D_8013681C, D_80136820, D_80136824, D_80136828;
     loadSelectMenuSprites();
     processSelectCsbgFile();
     D_80136828 = D_800DFB03 != 0 || D_800DE1A8 != 0 || D_800E2080 != 0 || D_800E2060 != 0 || D_800DFB04 != 0;
-    switch (slotDrawState) {
+    switch (slotScreenMode) {
     case 2:
         resetStatusScreenState();
         break;
@@ -46,10 +46,10 @@ extern s32 D_80136818, D_8013681C, D_80136820, D_80136824, D_80136828;
     initSlotParams();
     playSoundFromTable(0x3EB);
     noopCallback();
-    setSavedCallback(func_800AFE80);
+    setSavedCallback(tickAndDrawTaskPool);
     claimFreeTaskSlot(0, 0x14, drawScrollBackdropLayers);
     while (1) {
-        func_800B1C1C();
+        tickSlotPickState();
         if (slotScreenDone != 0) {
             break;
         }
@@ -61,7 +61,7 @@ extern s32 D_80136818, D_8013681C, D_80136820, D_80136824, D_80136828;
         waitForVsync();
     }
     resetSeqPlayback();
-    switch (slotDrawState) {
+    switch (slotScreenMode) {
     case 1:
         return 9;
     case 2:
@@ -71,3 +71,4 @@ extern s32 D_80136818, D_8013681C, D_80136820, D_80136824, D_80136828;
     }
     return 4;
 }
+

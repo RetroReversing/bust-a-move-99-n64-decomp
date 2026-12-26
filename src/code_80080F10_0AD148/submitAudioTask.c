@@ -1,5 +1,5 @@
-#include "common_local_source_197568496381.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 typedef u64 Acmd;
 typedef void *OSMesg;
 typedef struct { u8 data[0x18]; } OSMesgQueue;
@@ -45,7 +45,7 @@ extern u8 audioUcodeBoot[];
 extern u8 audioUcodeBootEnd[];
 extern u8 audioUcode[];
 extern u64 audioUcodeData[];
-extern u64 audioUcodeDataEnd[];
+extern u64 driveThreadStarted[];
 extern u32 audioDmaSamplesLeft;
 extern Acmd *audioCmdBufs[];
 extern Acmd *audioCmdList;
@@ -78,7 +78,7 @@ void alLink(ALLink *ln, ALLink *to);
     task->ucode = (u64 *)audioUcode;
     task->ucode_data = audioUcodeData;
     task->ucode_size = 0x1000;
-    task->ucode_data_size = (audioUcodeDataEnd - audioUcodeData) * sizeof(u64);
+    task->ucode_data_size = (driveThreadStarted - audioUcodeData) * sizeof(u64);
     audioDmaSamplesLeft = *(vu32 *)0xA4500004 >> 2;
     task->data_ptr = audioCmdBufs[audioTaskBank];
     task->data_size = (audioCmdList - audioCmdBufs[audioTaskBank]) * sizeof(Acmd);

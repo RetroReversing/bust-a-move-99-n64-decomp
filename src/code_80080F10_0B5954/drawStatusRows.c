@@ -1,12 +1,12 @@
-#include "common.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 extern u8 gStatusRow0Y;
 extern u8 gStatusRow1Y;
 extern u8 gStatusValueA;
 extern s32 gStatusLabels[];
 extern u8 gStatusLabelOffset;
 extern u8 gUseAltStatusValue;
-extern u8 scoreLow;
+extern u8 scoreLowByte;
 void drawGlyphText(s32, s32, s32, s32, s32);
 void formatTwoDigits(s32, s8 *);
 
@@ -23,7 +23,7 @@ s32 __repair_phase_temp_s0;
         formatTwoDigits(gStatusValueA, (s8 *)&valueText);
         labelIndex = 14;
     } else {
-        formatTwoDigits(scoreLow, (s8 *)&valueText);
+        formatTwoDigits(scoreLowByte, (s8 *)&valueText);
         labelIndex = 12;
     }
     __repair_phase_temp_s0 = gStatusRow1Y + 0x84;

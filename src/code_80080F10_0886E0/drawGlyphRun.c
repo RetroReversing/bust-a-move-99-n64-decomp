@@ -1,5 +1,5 @@
-#include "common_local_source_197568495740.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 s32 drawFontGlyph();
 
 /* Draws a zero-terminated run of u16 font glyphs at (x, y), advancing 8 pixels per glyph. Returns the x after the last glyph. */

@@ -1,5 +1,5 @@
-#include "common_local_source_197568495741.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 extern s16 gMenuMode;
 extern s16 gMenuSelectedPlayer;
 extern char D_80003782[][6];
@@ -92,3 +92,4 @@ void drawMenuPanelPiece(s16 piece, s16 texX, s16 texY, s16 x, s16 y);
         drawMenuPanelPiece(7, texX, texY, 0x56, yOffset + 0x50);
     }
 }
+

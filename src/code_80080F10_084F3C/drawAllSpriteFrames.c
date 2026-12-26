@@ -1,5 +1,5 @@
-#include "common_local_source_197568495685.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -18,9 +18,9 @@ s32 loadImageFile();
 s32 heapAlloc();
 s32 unpackSpriteFrame();
 s32 heapFree();
-extern char fontGlyphTable[];
+extern char gFontGlyphTable[];
 extern char D_8007B3C8[];
-/* Loads the sprite file, unpacks each of its 195 frames in turn, and draws each at its position from the table at fontGlyphTable. */
+/* Loads the sprite file, unpacks each of its 195 frames in turn, and draws each at its position from the table at gFontGlyphTable. */
 void drawAllSpriteFrames(void) {
     s16 nextFrame;
     s16 frame;
@@ -34,7 +34,7 @@ void drawAllSpriteFrames(void) {
     frame = 0;
     do {
         unpackSpriteFrame(fileBuf, frameBuf, frame);
-        entry = (frame * 8) + fontGlyphTable;
+        entry = (frame * 8) + gFontGlyphTable;
         loadImageFile(frameBuf, M2C_FIELD(entry, s16 *, 0), M2C_FIELD(entry, s16 *, 2), 0x3C0, 0xFF);
         nextFrame = frame + 1;
         frame = nextFrame;

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -29,7 +29,7 @@ M2C_UNK osContSetCh(M2C_UNK);                       /* extern */
 extern u16 padConnectedFlags;
 extern s16 connectedPadCount;
 extern s16 D_80079948;
-extern M2C_UNK contMsgQueue;
+extern M2C_UNK gContMsgQueue;
 extern s8 D_800FA100;
 extern s32 contMsgBuf;
 extern M2C_UNK contEventQueue;
@@ -44,11 +44,11 @@ void initControllers(void) {
     s32 count;
     s32 i;
 
-    osCreateMesgQueue(&contMsgQueue, (s32) &contMsgBuf, 8);
-    osSetEventMesg(5, (s32) &contMsgQueue, contMsgBuf);
+    osCreateMesgQueue(&gContMsgQueue, (s32) &contMsgBuf, 8);
+    osSetEventMesg(5, (s32) &gContMsgQueue, contMsgBuf);
     osCreateMesgQueue(&contEventQueue, (s32) &contEventBuf, 1);
     osSetEventMesg(0xE, (s32) &contEventQueue, contEventBuf);
-    osContInit(&contMsgQueue, &connectedMask, padStatus);
+    osContInit(&gContMsgQueue, &connectedMask, padStatus);
     osContSetCh(4);
     count = 0;
     for (i = 0; i < 4; i++) {
@@ -63,7 +63,7 @@ void initControllers(void) {
         D_800FA100 = 1;
     }
     padStartOrHalt();
-    osRecvMesg(&contMsgQueue, &contMsgBuf, 1);
+    osRecvMesg(&gContMsgQueue, &contMsgBuf, 1);
     func_800A2C28(&contPads);
     padReadStarted = 0;
 }

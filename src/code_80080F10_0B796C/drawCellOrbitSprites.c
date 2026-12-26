@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 typedef struct { u16 x, y; } Pos;
 extern s32 menuFrameCounter;
 extern u8 D_800D0F6B;
@@ -9,8 +9,8 @@ extern u16 *cellFrameSeq[];
 extern s16 cellFrameCount[];
 extern s16 cellPal[];
 extern s16 cellKindTable[][28];
-extern Pos cellPosTable[];
-extern s16 cellPageIndex;
+extern Pos cellScreenPosTable[];
+extern s16 cellBoardPage;
 
 /* Draws the animated cell icons for the current page: each occupied cell gets eight sprites orbiting its centre, with the orbit phase driven by the frame counter. */ void drawCellOrbitSprites(void) {
     s16 i;
@@ -26,12 +26,12 @@ extern s16 cellPageIndex;
     s16 y;
 
     for (i = 0; i < 27; i++) {
-        kind = cellKindTable[cellPageIndex][i];
+        kind = cellKindTable[cellBoardPage][i];
         if (kind != -1) {
             phase = menuFrameCounter / 4;
             frame = cellFrameSeq[kind][(phase) % cellFrameCount[kind]];
-            cellX = cellPosTable[i].x;
-            cellY = cellPosTable[i].y;
+            cellX = cellScreenPosTable[i].x;
+            cellY = cellScreenPosTable[i].y;
             pal = cellPal[kind];
             phase = -((u8 *)&menuFrameCounter)[3];
             for (j = 0; j < 8; j++) {
@@ -44,3 +44,4 @@ extern s16 cellPageIndex;
         }
     }
 }
+

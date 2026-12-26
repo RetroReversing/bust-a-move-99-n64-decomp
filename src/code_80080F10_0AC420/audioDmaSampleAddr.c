@@ -1,5 +1,5 @@
-#include "common_local_source_197568496574.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 typedef struct ALLink_s { struct ALLink_s *next; struct ALLink_s *prev; } ALLink;
 typedef struct { ALLink node; s32 startAddr; u32 lastFrame; char *ptr; } AMDMABuffer;
 typedef struct { u8 initialized; AMDMABuffer *firstUsed; AMDMABuffer *firstFree; } AMDMAState;

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 /* identical to queueCenteredSprite (matched), with its names changed by decompdecomp */
 void * getCurrentRenderSlot(void);
 s32 queueSpriteDraw(void *, void *, s32, s16);
@@ -15,3 +15,4 @@ typedef struct {
     ((Rec_func_800AFF90_arg0 *) sprite)->m6 = (s16) (screenY - 0x78);
     queueSpriteDraw(sprite, getCurrentRenderSlot(), arg4, (s16) arg5);
 }
+

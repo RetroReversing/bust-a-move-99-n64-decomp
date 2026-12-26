@@ -1,5 +1,5 @@
-#include "common_local_source_197568495964.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 typedef struct {
     u32 w0;
     u32 w1;
@@ -24,7 +24,7 @@ typedef struct Node {
 } Node;
 
 extern Node *spriteListHead;
-extern Gfx *gDisplayListPtr;
+extern Gfx *gDisplayListWritePtr;
 
 s32 framebufferPixelAddr(s32, s32);
 
@@ -73,30 +73,30 @@ void drawSpriteList(void) {
     for (group = spriteListHead; group != NULL; group = group->group) {
     for (node = group; node != NULL; node = node->next) {
         if (lastTlut != node->tlut) {
-            WORDS(gDisplayListPtr++, 0xFD100000, node->tlut);
-            WORDS(gDisplayListPtr++, 0xE8000000, 0);
-            WORDS(gDisplayListPtr++, 0xF5000100, 0x07000000);
-            WORDS(gDisplayListPtr++, 0xE6000000, 0);
-            WORDS(gDisplayListPtr++, 0xF0000000, 0x0703C000);
-            WORDS(gDisplayListPtr++, 0xE7000000, 0);
+            WORDS(gDisplayListWritePtr++, 0xFD100000, node->tlut);
+            WORDS(gDisplayListWritePtr++, 0xE8000000, 0);
+            WORDS(gDisplayListWritePtr++, 0xF5000100, 0x07000000);
+            WORDS(gDisplayListWritePtr++, 0xE6000000, 0);
+            WORDS(gDisplayListWritePtr++, 0xF0000000, 0x0703C000);
+            WORDS(gDisplayListWritePtr++, 0xE7000000, 0);
             lastTlut = node->tlut;
         }
         if (lastKey != node->u.key) {
             sheetAddr = framebufferPixelAddr((node->u.f.clutSel & 0xF) << 6, (node->u.f.clutSel & 0x10) << 4);
             texS = node->u.f.texS;
             texT = node->u.f.texT;
-            WORDS(gDisplayListPtr++, 0xFD4803FF, sheetAddr);
-            WORDS(gDisplayListPtr++, 0xF5480000 | SHIFTL((((((texS + node->w - 1) - texS + 1) >> 1) + 7) >> 3), 9, 9), 0x07000000);
-            WORDS(gDisplayListPtr++, 0xE6000000, 0);
-            WORDS(gDisplayListPtr++, 0xF4000000 | SHIFTL(texS << 1, 12, 12) | SHIFTL(texT << 2, 0, 12),
+            WORDS(gDisplayListWritePtr++, 0xFD4803FF, sheetAddr);
+            WORDS(gDisplayListWritePtr++, 0xF5480000 | SHIFTL((((((texS + node->w - 1) - texS + 1) >> 1) + 7) >> 3), 9, 9), 0x07000000);
+            WORDS(gDisplayListWritePtr++, 0xE6000000, 0);
+            WORDS(gDisplayListWritePtr++, 0xF4000000 | SHIFTL(texS << 1, 12, 12) | SHIFTL(texT << 2, 0, 12),
                   0x07000000 | SHIFTL((texS + node->w - 1) << 1, 12, 12) | SHIFTL((texT + node->h - 1) << 2, 0, 12));
-            WORDS(gDisplayListPtr++, 0xE7000000, 0);
-            WORDS(gDisplayListPtr++, 0xF5400000 | SHIFTL((((((texS + node->w - 1) - texS + 1) >> 1) + 7) >> 3), 9, 9), 0);
-            WORDS(gDisplayListPtr++, 0xF2000000 | SHIFTL(texS << 2, 12, 12) | SHIFTL(texT << 2, 0, 12),
+            WORDS(gDisplayListWritePtr++, 0xE7000000, 0);
+            WORDS(gDisplayListWritePtr++, 0xF5400000 | SHIFTL((((((texS + node->w - 1) - texS + 1) >> 1) + 7) >> 3), 9, 9), 0);
+            WORDS(gDisplayListWritePtr++, 0xF2000000 | SHIFTL(texS << 2, 12, 12) | SHIFTL(texT << 2, 0, 12),
                   SHIFTL((texS + node->w - 1) << 2, 12, 12) | SHIFTL((texT + node->h - 1) << 2, 0, 12));
             lastKey = node->u.key;
         }
-        TEXRECT(gDisplayListPtr++, node->x << 2, node->y << 2, (node->x + node->w) << 2, (node->y + node->h) << 2, 0, texS << 5,
+        TEXRECT(gDisplayListWritePtr++, node->x << 2, node->y << 2, (node->x + node->w) << 2, (node->y + node->h) << 2, 0, texS << 5,
                 texT << 5, 1 << 10, 1 << 10);
     }
     }

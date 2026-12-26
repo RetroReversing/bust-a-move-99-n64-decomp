@@ -1,5 +1,5 @@
-#include "common_local_source_197568495910.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 extern s32 D_80079960;
 extern const s32 heapSize;
 extern const s32 heapBlockSize;
@@ -59,3 +59,4 @@ retry:
     for (;;) {
     }
 }
+

@@ -1,9 +1,9 @@
-#include "common_local_source_197568495663.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 s32 noopDeviceIdleCheck(s32, s8 *, s32);
 s32 getAssetInfo(void *, s32);
 void updateElapsedTicks(s32);
-extern s16 fileSystemMode;
+extern s16 fileSystemState;
 extern s16 fileLoadState;
 
 /* Returns the size of file fileIndex rounded up to a 2 KB block. If a file-system mode is
@@ -17,13 +17,13 @@ s32 getFileSizeAligned(s32 fileIndex) {
         struct { unsigned char pad[24]; u8 value; } modeFrame;
     } frame;
 
-    if (fileSystemMode != 0) {
+    if (fileSystemState != 0) {
         frame.modeFrame.value = 0x80;
         do {
 
         } while (noopDeviceIdleCheck(0xE, &frame.modeFrame.value, 0) == 0);
         updateElapsedTicks(3);
-        fileSystemMode = 0;
+        fileSystemState = 0;
     }
     fileLoadState = 0;
     do {

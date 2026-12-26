@@ -1,24 +1,24 @@
-#include "common_local_source_197568496442.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 void drawSlotSpriteRow(s16, s32, s32);
-extern s16 slotFlags;
-extern u8 slotDrawState;
-extern s16 slotPair[];
+extern s16 slotActiveMask;
+extern u8 slotScreenMode;
+extern s16 playerSlotPick[];
 extern s16 slotPairAlt;
 
-/* Draws the slot sprites for the current slotFlags at y 0x8C, unless slotDrawState is 1 or 3 (hidden). */ void drawSlotSprites(void) {
+/* Draws the slot sprites for the current slotActiveMask at y 0x8C, unless slotScreenMode is 1 or 3 (hidden). */ void drawSlotSprites(void) {
     s32 slotX;
     s32 slotId;
 
-    if (slotDrawState == 1 || slotDrawState == 3) {
+    if (slotScreenMode == 1 || slotScreenMode == 3) {
         return;
     }
-    if (slotFlags == 3) {
-        drawSlotSpriteRow(slotPair[0], 0x18, 0x8C);
-        slotId = slotPair[1];
+    if (slotActiveMask == 3) {
+        drawSlotSpriteRow(playerSlotPick[0], 0x18, 0x8C);
+        slotId = playerSlotPick[1];
         slotX = 0xB8;
-    } else if (slotFlags == 1) {
-        slotId = slotPair[0];
+    } else if (slotActiveMask == 1) {
+        slotId = playerSlotPick[0];
         slotX = 0x68;
     } else {
         slotId = slotPairAlt;
@@ -26,3 +26,4 @@ extern s16 slotPairAlt;
     }
     drawSlotSpriteRow(slotId, slotX, 0x8C);
 }
+

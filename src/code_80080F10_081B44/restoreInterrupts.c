@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 /* identical to func_8003C774 in BATTLEZONE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_802A6BE4 in Armorines Project S. (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800B5EC4 in AIDYN_CHRONICLES (local match library) (matched), with its names changed by decompdecomp */
@@ -24,3 +24,4 @@ M2C_UNK __osSetSR(s32);                         /* extern */
 /* Re-enables the interrupt bits in savedSr (a status register value from disableInterrupts) by OR-ing them into the CPU status register. */ void restoreInterrupts(s32 savedSr) {
     __osSetSR(__osGetSR() | savedSr);
 }
+

@@ -1,5 +1,5 @@
-#include "common_local_source_197568495637.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 /* identical to func_8003D458 in BATTLEZONE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to loadCartBlockToRam in Asteroids Hyper 64 (local match library) (matched), with its names changed by decompdecomp */
 void storeWord(s32 *arg0, s32 arg1);
@@ -23,3 +23,4 @@ void spinDelay(s32);
     spinDelay(0x7D0);
     storeWord((s32 *)0xB1FFFFF4, 0);
 }
+

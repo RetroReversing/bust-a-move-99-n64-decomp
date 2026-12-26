@@ -1,6 +1,6 @@
-#include "common_local_source_197568495756.h"
-
-extern u8 soundChannelTable[];
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
+extern u8 soundChannelMap[];
 extern s16 soundChannelOwner[];
 void resetFileLoadState(void);
 s32 noopMaskCheck(s32 mask);
@@ -19,11 +19,12 @@ void stopSoundEffect(s16 id) {
     }
     if (id >= 300) {
         id -= 300;
-        channel = soundChannelTable[id] - 1;
+        channel = soundChannelMap[id] - 1;
     } else {
-        channel = soundChannelTable[id];
+        channel = soundChannelMap[id];
     }
     if (soundChannelOwner[channel] == id && noopMaskCheck(1 << channel) != 0) {
         emptyChannelHook(channel);
     }
 }
+

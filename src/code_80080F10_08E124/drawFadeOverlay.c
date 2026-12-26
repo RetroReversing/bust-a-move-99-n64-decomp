@@ -1,11 +1,11 @@
-#include "common.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 typedef struct {
     u32 w0;
     u32 w1;
 } Gfx;
 
-extern Gfx *gDisplayListPtr;
+extern Gfx *gDisplayListWritePtr;
 
 #define SHIFTL(v, s, w) ((u32)(((u32)(v) & ((1 << (w)) - 1)) << (s)))
 #define MAX(a, b) ((a) > (b) ? (a) : (b))
@@ -64,23 +64,24 @@ void drawFadeOverlay(Fade *fade) {
     if (fade->flags == 0x60000000 || fade->flags == 0x50000000 || fade->flags == 1) {
         invAlpha = fade->alpha;
         invAlpha = 0xFF - invAlpha;
-        WORDS(gDisplayListPtr++, 0xB900031D, 0x55F04240);
+        WORDS(gDisplayListWritePtr++, 0xB900031D, 0x55F04240);
         if (fade->flags == 0x50000000) {
-            WORDS(gDisplayListPtr++, 0xF8000000, 0xFFFFFF00 | SHIFTL(invAlpha, 0, 8));
+            WORDS(gDisplayListWritePtr++, 0xF8000000, 0xFFFFFF00 | SHIFTL(invAlpha, 0, 8));
         } else if (fade->flags == 0x60000000) {
-            WORDS(gDisplayListPtr++, 0xF8000000, SHIFTL(invAlpha, 0, 8));
+            WORDS(gDisplayListWritePtr++, 0xF8000000, SHIFTL(invAlpha, 0, 8));
         } else {
-            WORDS(gDisplayListPtr++, 0xF8000000, 0x00FF0000 | SHIFTL(invAlpha, 0, 8));
+            WORDS(gDisplayListWritePtr++, 0xF8000000, 0x00FF0000 | SHIFTL(invAlpha, 0, 8));
         }
-        WORDS(gDisplayListPtr++, 0xFD1001FF, 0x80300800);
-        WORDS(gDisplayListPtr++, 0xF5101000, 0x07040100);
-        WORDS(gDisplayListPtr++, 0xE6000000, 0);
-        WORDS(gDisplayListPtr++, 0xF4000000, 0x0707C0FC);
-        WORDS(gDisplayListPtr++, 0xE7000000, 0);
-        WORDS(gDisplayListPtr++, 0xF5101000, 0x00040100);
-        WORDS(gDisplayListPtr++, 0xF2000000, 0x0007C0FC);
-        TEXRECT(gDisplayListPtr++, left << 2, top << 2, (fade->w + left) << 2, (fade->h + top) << 2, 0, 0, 0, 1 << 10, 1 << 10);
-        WORDS(gDisplayListPtr++, 0xB900031D, 0x0F0A4000);
-        WORDS(gDisplayListPtr++, 0xE7000000, 0);
+        WORDS(gDisplayListWritePtr++, 0xFD1001FF, 0x80300800);
+        WORDS(gDisplayListWritePtr++, 0xF5101000, 0x07040100);
+        WORDS(gDisplayListWritePtr++, 0xE6000000, 0);
+        WORDS(gDisplayListWritePtr++, 0xF4000000, 0x0707C0FC);
+        WORDS(gDisplayListWritePtr++, 0xE7000000, 0);
+        WORDS(gDisplayListWritePtr++, 0xF5101000, 0x00040100);
+        WORDS(gDisplayListWritePtr++, 0xF2000000, 0x0007C0FC);
+        TEXRECT(gDisplayListWritePtr++, left << 2, top << 2, (fade->w + left) << 2, (fade->h + top) << 2, 0, 0, 0, 1 << 10, 1 << 10);
+        WORDS(gDisplayListWritePtr++, 0xB900031D, 0x0F0A4000);
+        WORDS(gDisplayListWritePtr++, 0xE7000000, 0);
     }
 }
+

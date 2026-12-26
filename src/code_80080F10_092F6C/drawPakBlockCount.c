@@ -1,5 +1,5 @@
-#include "common_local_source_197568495996.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 void setTextPosXHalved(s32);
 s32 measureFontString();
 void drawFontString();
@@ -32,3 +32,4 @@ void drawFontString();
     setTextPosXHalved(textX - digit);
     drawFontString(text, color);
 }
+

@@ -1,6 +1,6 @@
-#include "common.h"
-
-s32 func_8008C72C(s32);
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
+s32 isBustAMoveSaveEntry(s32);
 extern s32 slotSkipFlags[];
 extern u8 pakScanCount;
 extern s8 pakScanFound;
@@ -18,7 +18,7 @@ extern s8 pakScanFound;
         if (slotSkipFlags[flagIndex] == 0) {
             do
             { pakScanCount = pakScanCount + 1;
-              probeResult = func_8008C72C(slot);
+              probeResult = isBustAMoveSaveEntry(slot);
             }
             while (0);
             slot++;

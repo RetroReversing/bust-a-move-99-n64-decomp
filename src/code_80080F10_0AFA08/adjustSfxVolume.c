@@ -1,6 +1,6 @@
-#include "common_local_source_197568496423.h"
-
-extern u32 saveSlotInfo[];
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
+extern u32 padPressedBits[];
 extern s16 sfxVolumeLevel;
 s32 playSoundEffect();
 s32 applyVolumeLevels();
@@ -9,7 +9,7 @@ s32 applyVolumeLevels();
     s16 result;
 
     result = 0;
-    if ((saveSlotInfo[slot] >> 8) & 1) {
+    if ((padPressedBits[slot] >> 8) & 1) {
         if (sfxVolumeLevel + 1 < 8) {
             sfxVolumeLevel++;
             playSoundEffect(0x1A);
@@ -17,7 +17,7 @@ s32 applyVolumeLevels();
         }
     }
     
-    if ((saveSlotInfo[slot] >> 9) & 1) {
+    if ((padPressedBits[slot] >> 9) & 1) {
         if (sfxVolumeLevel > 0) {
             sfxVolumeLevel--;
             playSoundEffect(0x1A);
@@ -29,3 +29,4 @@ s32 applyVolumeLevels();
     }
     return result;
 }
+

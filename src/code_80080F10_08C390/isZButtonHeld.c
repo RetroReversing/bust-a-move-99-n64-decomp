@@ -1,5 +1,5 @@
-#include "common_local_source_197568495886.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -19,3 +19,4 @@ extern M2C_UNK contPads;
 /* Returns the Z button bit (0x2000) from the button words of the first two pad entries (6-byte stride), nonzero if either pad has Z set. */ s32 isZButtonHeld(void) {
     return (M2C_FIELD(&contPads, u16 *, 0) | M2C_FIELD(&contPads, u16 *, 6)) & 0x2000;
 }
+

@@ -1,7 +1,7 @@
-#include "common.h"
-
-extern s32 D_80000EF4;
-extern u8 driveRequestQueue[];
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
+extern s32 ddEndSessionFlag;
+extern u8 driveRequestMesgQueue[];
 extern u8 driveReplyQueue[];
 void osSendMesg(void *, void *, s32);
 void osRecvMesg(void *, void *, s32);
@@ -25,14 +25,14 @@ s32 sendCartRequest(s32 requestId) {
     s32 result;
     s32 savedInterrupts;
 
-    if (D_80000EF4 == 2) {
+    if (ddEndSessionFlag == 2) {
         request.handle = 0;
         request.command = 0x80000404;
         request.handle2 = requestId;
         request.dst = 0;
         request.unk18 = 0;
         request.reply = driveReplyQueue;
-        osSendMesg(driveRequestQueue, &request, 1);
+        osSendMesg(driveRequestMesgQueue, &request, 1);
         osRecvMesg(driveReplyQueue, &result, 1);
         if (result & 0x8000) {
             result |= 0xFFFF0000;

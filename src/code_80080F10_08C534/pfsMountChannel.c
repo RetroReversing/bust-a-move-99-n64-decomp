@@ -1,13 +1,13 @@
-#include "common_local_source_197568495892.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 typedef struct { u8 pad[0x68]; } OSPfsX;
-void func_8008B85C(s32);
+void refreshPfsFileStates(s32);
 void osPfsFreeBlocks(OSPfsX *, s32 *);
 void readContBlock(OSPfsX *);
 s32 osMotorInit(void *, OSPfsX *, s32);
 s32 osPfsInitPak(void *, OSPfsX *, s32);
 void osWritebackDCacheAll(void);
-extern u8 contMsgQueue[];
+extern u8 gContMsgQueue[];
 extern u8 D_800FA100;
 extern u8 pakMounted[];
 extern u8 pakInitialized[];
@@ -27,18 +27,18 @@ extern u8 pakScanCount;
     pakSlotActive[chan] = 0;
     pakMounted[chan] = 0;
     pakScanCount = 0;
-    ret = osPfsInitPak(contMsgQueue, &pfsHandles[chan], chan);
+    ret = osPfsInitPak(gContMsgQueue, &pfsHandles[chan], chan);
     while (ret == 4) {
-        ret = osPfsInitPak(contMsgQueue, &pfsHandles[chan], chan);
+        ret = osPfsInitPak(gContMsgQueue, &pfsHandles[chan], chan);
     }
     if (ret == 2) {
-        ret = osPfsInitPak(contMsgQueue, &pfsHandles[chan], chan);
+        ret = osPfsInitPak(gContMsgQueue, &pfsHandles[chan], chan);
         pakMounted[chan] = 1;
         pakInitialized[chan] = 0;
     }
     if (ret == 0) {
         if (pakInitialized[chan] == 0) {
-            func_8008B85C(chan);
+            refreshPfsFileStates(chan);
         }
         *(s32 *)pakInitialized = 0;
         pakSlotActive[chan] = 1;
@@ -46,7 +46,7 @@ extern u8 pakScanCount;
         D_800FA100 = 0;
         osPfsFreeBlocks(&pfsHandles[chan], &pakFreeSpace[chan]);
     }
-    if (osMotorInit(contMsgQueue, &pfsStates[chan], chan) == 0) {
+    if (osMotorInit(gContMsgQueue, &pfsStates[chan], chan) == 0) {
         pakInitPending[chan] = 1;
         ret = 0;
         readContBlock(&pfsStates[chan]);
@@ -55,3 +55,4 @@ extern u8 pakScanCount;
     }
     pakStatusCodes[chan] = ret;
 }
+

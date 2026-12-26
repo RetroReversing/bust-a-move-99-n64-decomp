@@ -1,5 +1,5 @@
-#include "common_local_source_197568496384.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
@@ -16,7 +16,7 @@ extern s16 gSeqVolume;
 extern u8 gSeqVolumePending;
 extern s32 gSeqPlayer;
 extern u8 seqState;
-extern u8 gSeqRequestIndex;
+extern u8 seqRequestIndex;
 extern u8 seqCommand;
 extern s8 seqStartPending;
 extern u8 seqLoop;
@@ -38,7 +38,7 @@ extern s16 fileLoadState;
     case 0:
         command = seqCommand;
         if (command == 1) {
-            loadAndPlaySeq((s32) gSeqRequestIndex);
+            loadAndPlaySeq((s32) seqRequestIndex);
             seqState = 2;
         } else if (command == 2) {
             startPendingSeq();
@@ -57,7 +57,7 @@ extern s16 fileLoadState;
         break;
     case 2:
         if ((seqpIsPlaying((s8 *) gSeqPlayer) == 0) && (seqLoop == 1)) {
-            loadAndPlaySeq((s32) gSeqRequestIndex);
+            loadAndPlaySeq((s32) seqRequestIndex);
             return;
         }
         fileLoadState = 0;
@@ -68,3 +68,4 @@ extern s16 fileLoadState;
         return;
     }
 }
+

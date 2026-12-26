@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 typedef struct DrawNode {
     s32 kind;
     s32 pri;
@@ -40,3 +40,4 @@ void queueDrawCommand(s32 kind, s32 pri, s32 payload) {
     func_8008D004(drawNodeCursor);
     drawNodeCursor++;
 }
+

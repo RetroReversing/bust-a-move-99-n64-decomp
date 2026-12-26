@@ -1,5 +1,5 @@
-#include "common_local_source_197568496434.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 s32 drawSmallMenuText();
 extern s8 timeLabel;
 
@@ -22,3 +22,4 @@ extern s8 timeLabel;
     *digitPtr = (timer / 60 - tens * 10) + 0x30;
     drawSmallMenuText((s8 *)&digits, (s16)(digitX + 8), (s16)(labelY + 0x10), 0, 0xF);
 }
+

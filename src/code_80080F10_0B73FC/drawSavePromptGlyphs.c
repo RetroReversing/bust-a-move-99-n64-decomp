@@ -1,8 +1,8 @@
-#include "common.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 typedef struct { s16 x, y; } CellPos;
 typedef struct { u32 flags; s16 x, y; u16 w, h, pal; u8 s, t; s16 x10, x12; u8 r, g, b; s16 x18, x1A; s32 x20; } Sprite;
-extern CellPos cellPosTable[];
+extern CellPos cellScreenPosTable[];
 extern s16 savePromptGlyphIds[];
 extern Sprite savePromptGlyphSprite;
 extern s32 curPosStepsX;
@@ -19,8 +19,8 @@ void drawSavePromptGlyphs(void) {
     s16 y;
 
     for (i = 26; i >= 0; i--) {
-        x = cellPosTable[i + 1].x;
-        y = cellPosTable[i + 1].y;
+        x = cellScreenPosTable[i + 1].x;
+        y = cellScreenPosTable[i + 1].y;
         if (savePromptGlyphIds[i] == 0x46) {
             queueFrameSprite(0x46, x, y, 0, 0, 0x30, (s16)(y + 0x1F4));
             continue;

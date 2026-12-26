@@ -1,7 +1,7 @@
-#include "common_local_source_197568496523.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
-extern u8 selectedSlot;
+extern u8 selectedSaveSlot;
 extern u8 statusItemPacked;
 extern u8 statusRowIndex;
 
@@ -19,7 +19,8 @@ void updateStatusRowIndex(void) {
     } else {
         statusRowIndex = slotIdx + 4;
     }
-    if ((statusRowIndex == 2) && (slotIdx == selectedSlot)) {
+    if ((statusRowIndex == 2) && (slotIdx == selectedSaveSlot)) {
         statusRowIndex = 0x80;
     }
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -23,13 +23,13 @@ extern s16 D_800DE196;
 extern s32 D_800DE1B0;
 extern s32 D_800DE1F8;
 extern s16 D_800DFB00;
-extern s16 cellPageIndex;
+extern s16 cellBoardPage;
 extern s16 D_800E2140;
 extern s8 D_800E31A8;
 extern s8 D_800E31EE;
-extern s16 D_800E3204;
-extern s8 savePromptCursorSlot0;
-extern s8 savePromptCursorSlot1;
+extern s16 savePromptCounter;
+extern s8 savePromptCursor0;
+extern s8 savePromptCursor1;
 extern s8 D_800E322C;
 extern s8 D_800E322D;
 extern s16 D_800E347C;
@@ -58,7 +58,7 @@ extern s16 D_800ED1C0;
     D_800E31EE = 0;
     D_800DE196 = 0;
     D_800ECFEE = 0;
-    D_800E3204 = -1;
+    savePromptCounter = -1;
     D_800E5A18 = 0;
     D_800ECC6C = 0;
     D_800DFB00 = 0;
@@ -81,14 +81,15 @@ extern s16 D_800ED1C0;
     D_800E3484 = -1;
     D_800E5A14 = -1;
     D_800ECC70 = 3;
-    cellPageIndex = 1;
-    savePromptCursorSlot0 = 0;
-    savePromptCursorSlot1 = 7;
+    cellBoardPage = 1;
+    savePromptCursor0 = 0;
+    savePromptCursor1 = 7;
     savePromptMode = D_800ECDCA;
     D_800ED021 = D_800ECDCA;
     cellMarkList = -1;
     D_800DE196 = 0;
-    D_800E3204 = 0;
+    savePromptCounter = 0;
     D_800E347C = 0x1B;
     }
 }
+

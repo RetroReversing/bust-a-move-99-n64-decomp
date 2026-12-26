@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 typedef struct { s16 pad0[3]; s16 x6; s16 pad8[14]; } Rec;
 extern Rec savePromptRows[];
 extern s16 savePromptRowOrder[];
@@ -31,3 +31,4 @@ void queueSpriteDraw(Rec *, void *, s32, s32);
         queueSpriteDraw(&savePromptRows[savePromptRowOrder[row] * 2 + 1], func_800846F4(), 0x3FF, 0);
     }
 }
+

@@ -1,5 +1,5 @@
-#include "common_local_source_197568495843.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 typedef struct { u32 w0, w1; } Gfx;
 typedef struct {
     u32 type;
@@ -20,7 +20,7 @@ typedef struct {
     u32 yield_data_size;
 } Task;
 
-extern Gfx *gDisplayListPtr;
+extern Gfx *gDisplayListWritePtr;
 extern Gfx *displayListStart[1];
 extern Task *audioTask;
 extern u8 gRspBootUcode[];
@@ -40,12 +40,13 @@ void osSpTaskStartGo(Task *t);
 /* Ends the audio display list, copies it into audioDlBuf, writes it back to RAM, and starts the RSP audio task. */ /* Ends the audio display list, copies it to the DMA buffer, writes it back to RAM, and starts the RSP audio task. */ void finishAudioTaskList(s32 arg0) {
     u32 dataSize;
 
-    gDPWords(gDisplayListPtr++, 0xE9000000, 0);
-    gDPWords(gDisplayListPtr++, 0xB8000000, 0);
-    audioTask->data_size = (gDisplayListPtr - displayListStart[0]) * sizeof(Gfx);
+    gDPWords(gDisplayListWritePtr++, 0xE9000000, 0);
+    gDPWords(gDisplayListWritePtr++, 0xB8000000, 0);
+    audioTask->data_size = (gDisplayListWritePtr - displayListStart[0]) * sizeof(Gfx);
     copyWords(audioDlBuf, displayListStart[0], audioTask->data_size);
-    osWritebackDCache(audioDlBuf, (gDisplayListPtr - displayListStart[0]) * sizeof(Gfx));
+    osWritebackDCache(audioDlBuf, (gDisplayListWritePtr - displayListStart[0]) * sizeof(Gfx));
     setAudioTaskBuffers(arg0);
     osSpTaskLoad(audioTask);
     osSpTaskStartGo(audioTask);
 }
+

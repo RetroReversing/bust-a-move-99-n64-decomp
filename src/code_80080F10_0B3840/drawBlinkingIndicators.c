@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 s32 setSpriteScreenPos();
 extern s32 indicatorSpriteOff;
 extern s32 indicatorSpriteOn;

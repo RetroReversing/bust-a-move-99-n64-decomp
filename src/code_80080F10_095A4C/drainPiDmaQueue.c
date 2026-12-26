@@ -1,5 +1,5 @@
-#include "common_local_source_197568496051.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 /* Partial candidate from function #330712481903 in project #77; rechecked locally. */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -35,3 +35,4 @@ extern s32 piDmaPending;
         } while (remaining > 0);
     }
 }
+

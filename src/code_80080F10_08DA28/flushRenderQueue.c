@@ -1,5 +1,5 @@
-#include "common_local_source_197568495923.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 typedef struct DrawNode { s32 kind; s16 x4; u16 x6; void *data; struct DrawNode *next; } DrawNode;
 extern DrawNode *D_800FBBC8;
 extern s16 D_800FA7D4;
@@ -8,11 +8,11 @@ extern s32 D_80079984;
 extern u16 gPadButtonsPressed;
 extern u8 D_80300000[];
 extern s32 D_800FA7BC;
-extern s16 D_800FA7D6;
+extern s16 spriteStateFlag;
 s32 func_80096E30(void);
 void drawScoreboard(void *);
-void func_8008DB94(void *, s32);
-void func_8008E558(void *, s32);
+void drawSpriteImage(void *, s32);
+void emitSpriteImageGfx(void *, s32);
 void drawClutSprite(void *, s32);
 void drawTintedSprite(void *);
 void drawSpriteList(void);
@@ -40,10 +40,10 @@ void processPadReadResults(void);
             drawScoreboard(D_800FBBC8->data);
             break;
         case 1:
-            func_8008DB94(D_800FBBC8->data, D_800FBBC8->x6);
+            drawSpriteImage(D_800FBBC8->data, D_800FBBC8->x6);
             break;
         case 2:
-            func_8008E558(D_800FBBC8->data, D_800FBBC8->x6);
+            emitSpriteImageGfx(D_800FBBC8->data, D_800FBBC8->x6);
             break;
         case 3:
             drawClutSprite(D_800FBBC8->data, D_800FBBC8->x6);
@@ -70,6 +70,7 @@ void processPadReadResults(void);
     func_80096FD0(D_80300000, 0x100000);
     D_800FA7BC = func_80096E30() - frameStart;
     func_8008CDAC();
-    D_800FA7D6 = 0;
+    spriteStateFlag = 0;
     processPadReadResults();
 }
+

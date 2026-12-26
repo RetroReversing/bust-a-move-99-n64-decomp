@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 /* identical to __nextSampleTime in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
 /* identical to __nextSampleTime in ARMYMEN SARGE 2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to __nextSampleTime in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
@@ -40,3 +40,4 @@ M2C_UNK noopAssertHook(M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
     }
     return M2C_FIELD(*nextEvt, s32 *, 0x10);
 }
+

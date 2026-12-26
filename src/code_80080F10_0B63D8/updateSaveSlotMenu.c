@@ -1,7 +1,7 @@
-#include "common.h"
-
-extern u32 saveSlotInfo[];
-extern u8 selectedSlot;
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
+extern u32 padPressedBits[];
+extern u8 selectedSaveSlot;
 extern u8 statusItemPacked;
 extern u8 slotAnimFrame[];
 extern u8 saveSlotState[];
@@ -12,14 +12,14 @@ extern u8 statusRedrawFlag;
 extern u8 gStatusLabelOffset;
 extern u8 gUseAltStatusValue;
 extern u8 gStatusValueA;
-extern u8 scoreLow;
+extern u8 scoreLowByte;
 void playSoundEffect1A(void);
 void playSlotSound(void);
 void selectNextFreeSlot(s32, s32);
 void stepBoundedByte(u8 *, s32, s32, s32);
 
 /* Runs one frame of the save-slot menu state machine: reads the pressed buttons, moves between slot modes and applies the chosen action. */ void updateSaveSlotMenu(void) {
-    s32 buttons = saveSlotInfo[selectedSlot];
+    s32 buttons = padPressedBits[selectedSaveSlot];
     u32 mode = statusItemPacked >> 2;
     s32 slot = statusItemPacked & 3;
     s32 isOtherSlot;
@@ -48,7 +48,7 @@ void stepBoundedByte(u8 *, s32, s32, s32);
         break;
     case 1:
         if (saveSlotState[slot] != 1) {
-            statusItemPacked = selectedSlot | 8;
+            statusItemPacked = selectedSaveSlot | 8;
             break;
         }
         if (buttons & 0x8000) {
@@ -66,7 +66,7 @@ void stepBoundedByte(u8 *, s32, s32, s32);
         }
         break;
     case 2:
-        isOtherSlot = slot != selectedSlot;
+        isOtherSlot = slot != selectedSaveSlot;
         if (saveSlotState[slot] != 0 && isOtherSlot) {
             statusItemPacked = slot | 4;
             break;
@@ -89,7 +89,7 @@ void stepBoundedByte(u8 *, s32, s32, s32);
         break;
     case 3:
         if (saveSlotState[slot] != 1) {
-            statusItemPacked = selectedSlot | 8;
+            statusItemPacked = selectedSaveSlot | 8;
             break;
         }
         if (buttons & 0x200) {
@@ -136,7 +136,7 @@ void stepBoundedByte(u8 *, s32, s32, s32);
             if (gUseAltStatusValue) {
                 stepBoundedByte(&gStatusValueA, 5, 0x5F, buttons);
             } else {
-                stepBoundedByte(&scoreLow, 1, 0x63, buttons);
+                stepBoundedByte(&scoreLowByte, 1, 0x63, buttons);
             }
             if (buttons & 0x800) {
                 statusItemPacked--;
@@ -158,3 +158,4 @@ void stepBoundedByte(u8 *, s32, s32, s32);
         break;
     }
 }
+

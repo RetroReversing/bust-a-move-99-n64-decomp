@@ -1,11 +1,11 @@
-#include "common.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 s32 drawGlyphString(u8 *, s32, s32);
 s32 drawSixDigitValue(s32, u8 *, s32);
 s32 getSlotScoreHigh(s32);
 extern s16 menuScrollY;
 extern u8 slotActive[];
-extern u8 scoreLow;
+extern u8 scoreLowByte;
 
 /* Draws the scoreboard rows: the low three score digits, then the high value for each active slot, then a trailing label. */
 void drawScoreboardRows(void) {
@@ -20,7 +20,7 @@ void drawScoreboardRows(void) {
     s32 row;
 
     labelX = 0x90;
-    v = scoreLow;
+    v = scoreLowByte;
     hundreds = v / 100;
     tens = (v % 100) / 10;
     ones = (v % 100) % 10;
@@ -41,3 +41,4 @@ void drawScoreboardRows(void) {
     scoreDigits[1] = 0;
     drawGlyphString(scoreDigits, labelX, 0x64);
 }
+

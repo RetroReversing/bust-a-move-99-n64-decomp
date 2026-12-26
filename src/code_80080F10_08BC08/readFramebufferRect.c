@@ -1,5 +1,5 @@
-#include "common_local_source_197568495871.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 u8 *framebufferPixelAddr(s16, s16);
 
 /* Copies a rect of 16-bit framebuffer pixels (rect = x, y, w, h) into buf, one row at a time; rows are 0x400 bytes apart in the framebuffer. */ void readFramebufferRect(s16 *rect, u8 *buf) {

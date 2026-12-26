@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 /* Computes the 8-bit CRC of a controller pak data block (32 data bytes, plus one flush round). */
 s32 __osContDataCrc(u8 *data)
 {

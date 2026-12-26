@@ -1,9 +1,5 @@
-#ifndef DECOMP_MIPS_DEBUG_BREAK_CODES
-#define DECOMP_MIPS_DEBUG_BREAK_CODES
-#define __builtin_mips_debug_break_1() __asm__ volatile("break 1" : : : "memory")
-#endif
-#include "common.h"
-
+#include "decompdecomp_sync_02f1d76df878f1d98d1f.h"
+#line 1 "func.c"
 /* identical to func_80055BFC in BRUNSWICKBOWLING (local match library) (matched), with its names changed by decompdecomp */
 /* Partial candidate from function #1163936138575 in project #271; rechecked locally. */
 #ifndef M2C_DEFINES

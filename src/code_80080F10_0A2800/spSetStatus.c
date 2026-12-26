@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 /* identical to func_800422E0 in CHARLIE BLAST'S (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80091740 in RALLY CHALLENGE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80044FA0 in TARZAN (local match library) (matched), with its names changed by decompdecomp */
@@ -41,3 +41,4 @@
 /* Writes a value to the RSP status register (SP_STATUS, 0xA4040010), which sets or clears RSP control bits. */ void spSetStatus(s32 status) {
     *(volatile s32 *)0xA4040010 = status;
 }
+

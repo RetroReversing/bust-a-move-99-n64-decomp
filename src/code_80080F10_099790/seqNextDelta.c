@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 /* identical to seqNextDelta in BATTLEZONE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to seqNextDelta in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
@@ -47,3 +47,4 @@ if (track < 0x10U) goto __repair_rows;
     *nextDelta = minDelta;
     return 1;
 }
+

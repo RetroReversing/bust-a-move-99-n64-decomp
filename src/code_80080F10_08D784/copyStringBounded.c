@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 /* Copies a NUL-terminated string into dst, writing at most maxLen bytes before the terminating NUL. */ void copyStringBounded(u8 *dst, u8 *src, s32 maxLen) {
     s32 remaining;
@@ -26,3 +26,4 @@ loop_1:
     }
     *out = 0;
 }
+

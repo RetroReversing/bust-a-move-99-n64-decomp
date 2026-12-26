@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 typedef struct { s32 unk0; s16 x; s16 y; s32 unk8; s32 unkC; } Packet;
 extern Packet optionPanelPacket;
 extern u8 **optionTextLineTable[];

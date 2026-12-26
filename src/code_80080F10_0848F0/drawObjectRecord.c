@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 extern s16 lastObjectFlags;
 
 typedef struct {
@@ -8,7 +8,7 @@ typedef struct {
     u16 w;
     u16 h;
 } BlitRect;
-extern BlitRect blitRect;
+extern BlitRect objectBlitRect;
 
 void convertRectPixels(void *);
 void parseObjectRecord(s32, void *);
@@ -32,19 +32,19 @@ void drawObjectRecord(s32 object, s32 x, s32 y) {
     parseObjectRecord(object + 4, &rec);
     lastObjectFlags = rec.header.h[1] & 7;
     if ((rec.header.w >> 3) & 1) {
-        rect = &blitRect;
+        rect = &objectBlitRect;
         if (x != -1) {
             rect->x = x;
         } else {
             rect->x = rec.x;
         }
-        rect = &blitRect;
+        rect = &objectBlitRect;
         if (y != -1) {
             rect->y = y;
         } else {
             rect->y = rec.y;
         }
-        blitTarget = &blitRect;
+        blitTarget = &objectBlitRect;
         blitTarget->w = rec.w;
         blitTarget->h = rec.h;
         blitRectToFramebuffer(blitTarget, rec.pixels);
@@ -52,3 +52,4 @@ void drawObjectRecord(s32 object, s32 x, s32 y) {
     }
     emptyFlushHook(0);
 }
+

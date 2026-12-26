@@ -1,5 +1,5 @@
-#include "common_local_source_197568496035.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern void *gDisplayListPtr;
+extern void *gDisplayListWritePtr;
 
 typedef struct { unsigned int w0; unsigned int w1; } M2CCommandPair;
 /* Appends a G_FILLRECT display-list command that draws a horizontal line of the given width at (x, y) to the display list. */ void drawHLine(s32 x, s32 y, s32 width) {
@@ -24,7 +24,8 @@ typedef struct { unsigned int w0; unsigned int w1; } M2CCommandPair;
 
     halfX = x >> 1;
     
-    cmd = (*(M2CCommandPair **) &gDisplayListPtr)++;
+    cmd = (*(M2CCommandPair **) &gDisplayListWritePtr)++;
     (*(s32 *)((s8 *)cmd + 0)) = (s32) (0xF6000000 | ((halfX + (width >> 1)) & 0x3FF) << 0xE | (u16)((y * 2) & 0xFFC));
     (*(s32 *)((s8 *)cmd + 4)) = (s32) (((halfX & 0x3FF) << 0xE) | ((u16)((y * 2) & 0xFFC)));
 }
+

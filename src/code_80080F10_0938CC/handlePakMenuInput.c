@@ -1,14 +1,14 @@
-#include "common.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 extern s16 pakMenuMode;
-extern s16 pakSlot;
+extern s16 pakSelectedPort;
 extern s16 padButtonsPressed;
 extern s16 pakMenuCursor;
 extern u8 pakFileIndex;
 extern s8 pakInitialized[];
 extern s32 slotSkipFlags[];
-extern s8 pakMenuItemEnabled[];
-extern s16 pakMenuPendingAction;
+extern s8 gPakMenuItemEnabled[];
+extern s16 pakMenuPendingScreen;
 extern u16 pakSavedSlot;
 extern s32 pakPollTimer;
 extern s8 pakMenuDone;
@@ -27,14 +27,14 @@ void returnToPakMenu(void);
 void movePakMenuCursorBack(void);
 void advancePakMenuCursor(void);
 void pakProbeWithMessage(void);
-void func_80092C1C(void);
+void selectFirstFreePakSlot(void);
 void closePakFileSelect(void);
 void resetPakMenuDefaults(void);
 void remountPakSlot(void);
 
 /* Handles one frame of controller-pak menu input: cursor and slot moves, menu actions in mode 0, and file selection in mode 1. */
 void handlePakMenuInput(void) {
-    s32 prevSlot = pakSlot;
+    s32 prevSlot = pakSelectedPort;
     s32 ret;
 
     switch (pakMenuMode) {
@@ -50,35 +50,35 @@ void handlePakMenuInput(void) {
             case 0:
                 break;
             case 1:
-                func_80092C1C();
+                selectFirstFreePakSlot();
                 break;
             case 2:
-                pakSavedSlot = pakSlot;
+                pakSavedSlot = pakSelectedPort;
                 break;
             case 5:
                 pakProbeWithMessage();
                 break;
             case 6:
                 resetPakMenuState();
-                pakMenuItemEnabled[8] = 1;
-                pakMenuItemEnabled[11] = 1;
-                pakMenuPendingAction = 7;
+                gPakMenuItemEnabled[8] = 1;
+                gPakMenuItemEnabled[11] = 1;
+                pakMenuPendingScreen = 7;
                 pakMenuCursor = 8;
                 break;
             case 11:
-                if (repairPfsSlot(pakSlot) == 0) {
+                if (repairPfsSlot(pakSelectedPort) == 0) {
                     showRightAlignedMessage(D_80079BD0);
                 } else {
                     showRightAlignedMessage(D_80079BE4);
                 }
-                pakInitialized[pakSlot] = 0;
+                pakInitialized[pakSelectedPort] = 0;
                 remountPakSlot();
                 resetPakMenuDefaults();
                 returnToPakMenu();
                 break;
             case 7:
-                ret = deletePfsFile(pakFileIndex, pakSlot);
-                pakInitialized[pakSlot] = 0;
+                ret = deletePfsFile(pakFileIndex, pakSelectedPort);
+                pakInitialized[pakSelectedPort] = 0;
                 if (ret == 0) {
                     showRightAlignedMessage(D_80079BF4);
                 } else {
@@ -104,9 +104,9 @@ void handlePakMenuInput(void) {
         }
         if (padButtonsPressed & 0x200) {
             if (pakMenuCursor == 0) {
-                pakSlot--;
-                if (pakSlot < 0) {
-                    pakSlot = 3;
+                pakSelectedPort--;
+                if (pakSelectedPort < 0) {
+                    pakSelectedPort = 3;
                 }
                 resetPakMenuDefaults();
                 resetPakMenuState();
@@ -115,9 +115,9 @@ void handlePakMenuInput(void) {
         }
         if (padButtonsPressed & 0x100) {
             if (pakMenuCursor == 0) {
-                pakSlot++;
-                if (pakSlot >= 4) {
-                    pakSlot = 0;
+                pakSelectedPort++;
+                if (pakSelectedPort >= 4) {
+                    pakSelectedPort = 0;
                 }
                 resetPakMenuDefaults();
                 resetPakMenuState();
@@ -160,7 +160,7 @@ void handlePakMenuInput(void) {
         }
         break;
     }
-    if (prevSlot != pakSlot) {
+    if (prevSlot != pakSelectedPort) {
         remountPakSlot();
     }
 }

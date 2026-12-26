@@ -1,15 +1,18 @@
-#include "common_local_source_197568496549.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 typedef struct { s16 x; s16 y; } Pos;
-extern Pos D_800BCE00[];
-extern s16 D_800ECFF0;
-extern s32 D_800E2130;
-extern s32 D_800E2134;
-extern s16 D_800E31F4;
-extern s16 D_800E31FA;
+extern Pos cellScreenPosTable[];
+extern s16 cursorCellIndex;
+extern s32 curPosStepsX;
+extern s32 curPosStepsY;
+extern s16 cursorLeftX;
+extern s16 cursorRightX;
+
+/* Loads the cursor's position from the table entry for its current cell, and sets the left and right edges 0x60 either side of it. */
 void loadCursorCellPos(void) {
-    D_800E2130 = D_800BCE00[D_800ECFF0].x;
-    D_800E2134 = D_800BCE00[D_800ECFF0].y;
-    D_800E31F4 = D_800E2130 - 0x60;
-    D_800E31FA = D_800E2130 + 0x60;
+    curPosStepsX = cellScreenPosTable[cursorCellIndex].x;
+    curPosStepsY = cellScreenPosTable[cursorCellIndex].y;
+    cursorLeftX = curPosStepsX - 0x60;
+    cursorRightX = curPosStepsX + 0x60;
 }
+

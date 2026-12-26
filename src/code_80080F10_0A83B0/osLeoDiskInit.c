@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 /* identical to osLeoDiskInit in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
 extern u8 D_80102884[];
 extern s32 D_8010288C;
@@ -36,3 +36,4 @@ void restoreSavedInterrupts(s32);
     restoreSavedInterrupts(savedMask);
     return leoBuf - 4;
 }
+

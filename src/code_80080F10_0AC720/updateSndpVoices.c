@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 s32 alSndpDeallocate();
 s32 alSndpGetState();
 s32 alSndpSetVol();
@@ -35,3 +35,4 @@ extern u8 sndpSlotActive[];
     seqStopRequested = 0;
     sndpStopRequested = 0;
 }
+

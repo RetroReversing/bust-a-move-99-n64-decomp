@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 /* identical to func_800422B0 in CHARLIE BLAST'S (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80091710 in RALLY CHALLENGE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80044F70 in TARZAN (local match library) (matched), with its names changed by decompdecomp */
@@ -45,3 +45,4 @@
 /* Returns nonzero while the SP DMA engine is busy or its queue is full (SP_STATUS bits 0x1C). */ s32 spDmaBusy(void) {
     return (*(volatile s32 *)0xA4040010 & 0x1C) != 0;
 }
+

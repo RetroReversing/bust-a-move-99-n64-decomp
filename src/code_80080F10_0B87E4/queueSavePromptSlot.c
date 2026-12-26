@@ -1,10 +1,10 @@
-#include "common.h"
-
-extern s16 D_800E3204;
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
+extern s16 savePromptCounter;
 extern u8 D_800ECD38;
 extern s16 cellMarkList[];
-extern u16 D_800ECFF0;
-extern s16 savePromptCount;
+extern u16 cursorCellIndex;
+extern s16 savePromptStep;
 
 void loadSavePromptSlot(void);
 void loadSavePromptCount(void);
@@ -13,16 +13,17 @@ void loadSavePromptCount(void);
     s16 idx;
 
     loadSavePromptCount();
-    if (D_800E3204 >= 0x14) {
+    if (savePromptCounter >= 0x14) {
         loadSavePromptSlot();
         for (idx = 0; idx < 8; idx++) {
             if (cellMarkList[idx] == -1) {
-                cellMarkList[idx] = D_800ECFF0;
+                cellMarkList[idx] = cursorCellIndex;
                 cellMarkList[idx + 1] = -1;
                 break;
             }
         }
     }
     D_800ECD38 = 0xFF;
-    savePromptCount = -1;
+    savePromptStep = -1;
 }
+

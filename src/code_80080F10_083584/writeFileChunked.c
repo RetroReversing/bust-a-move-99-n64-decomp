@@ -1,9 +1,9 @@
-#include "common.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 /* identical to writeFileChunked in South Park: Chef's L (matched), with its names changed by decompdecomp */
 /* identical to writeFileChunked in Asteroids Hyper 64 (local match library) (matched), with its names changed by decompdecomp */
-extern s32 D_80000EF4;
-extern u8 driveRequestQueue[];
+extern s32 ddEndSessionFlag;
+extern u8 driveRequestMesgQueue[];
 extern u8 driveReplyQueue[];
 void osSendMesg(void *, void *, s32);
 void osRecvMesg(void *, void *, s32);
@@ -25,14 +25,14 @@ typedef struct {
 } IoMsg;
 
 /* Writes size bytes from buffer to file handle, at most 0x8000 per request. Returns the total bytes written. */
-/* Writes size bytes from buffer to a file handle in chunks of at most 0x8000 bytes; uses the IO thread message queue when D_80000EF4 is 2, otherwise writes to the ROM directly. Returns the total bytes written. */ s32 writeFileChunked(s32 handle, u8 *buffer, u32 size) {
+/* Writes size bytes from buffer to a file handle in chunks of at most 0x8000 bytes; uses the IO thread message queue when ddEndSessionFlag is 2, otherwise writes to the ROM directly. Returns the total bytes written. */ s32 writeFileChunked(s32 handle, u8 *buffer, u32 size) {
     IoMsg msg;
     s32 bytesWritten;
     s32 savedInterruptMask;
     u32 chunkSize;
     s32 totalWritten = 0;
 
-    if (D_80000EF4 == 2) {
+    if (ddEndSessionFlag == 2) {
         while (size != 0) {
             chunkSize = size;
             if (size > 0x8000) {
@@ -46,7 +46,7 @@ typedef struct {
             msg.dst = chunkSize;
             msg.unk18 = 0;
             msg.reply = driveReplyQueue;
-            osSendMesg(driveRequestQueue, &msg, 1);
+            osSendMesg(driveRequestMesgQueue, &msg, 1);
             osRecvMesg(driveReplyQueue, &bytesWritten, 1);
             if (bytesWritten == 0) {
                 break;

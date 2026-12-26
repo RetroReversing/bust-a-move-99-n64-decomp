@@ -1,5 +1,5 @@
-#include "common_local_source_197568496379.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 typedef void *OSMesg;
 typedef struct { u8 data[0x18]; } OSMesgQueue;
 typedef struct { u8 data[0x18]; } OSIoMesg;
@@ -109,7 +109,7 @@ void alSndpNew(ALSndPlayer *sndp, ALSndpConfig *c);
 void alBnkfNew(ALBankFile *f, u8 *table);
 void alSeqpSetBank(void *seqp, ALBank *b);
 void initAudioDmaPool(void);
-void func_800ABED8();
+void sndpInitVoices();
 
 /* Sets up the audio system: the message queues and audio heap, loads the sound and instrument banks by DMA, sizes the output buffers for the frame rate, and initialises the synth, sequencer and sound player. */ /* Sets up the audio system: the message queues and audio heap, loads the sound and instrument banks by DMA, sizes the output buffers for the frame rate, and initialises the synth, sequencer and sound player. */ void audioSystemInit(void) {
     f32 fsize;
@@ -171,10 +171,11 @@ void func_800ABED8();
     D_800AB7DC = D_80136108->bankArray[0];
     alBnkfNew(D_8013610C, D_B0593E20);
     sndpBank = D_8013610C->bankArray[0];
-    func_800ABED8(sndpBank);
+    sndpInitVoices(sndpBank);
     alSeqpSetBank(gSeqPlayer, D_800AB7DC);
     D_80136104 = D_801360D4;
     bufferTable[0] = alHeapDBAlloc(audioSourceFileName, 0x1D3, &gAudioHeap, 1, 0xC00);
     bufferTable[1] = alHeapDBAlloc(audioSourceFileName, 0x1D4, &gAudioHeap, 1, 0xC00);
     bufferTable[2] = alHeapDBAlloc(audioSourceFileName, 0x1D5, &gAudioHeap, 1, 0xC00);
 }
+

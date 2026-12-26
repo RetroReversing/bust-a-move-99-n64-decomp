@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 void *getCurrentRenderSlot(void);
 s32 queueSpriteDraw(void *, void *, s32, s32);
 extern s32 D_80136828;

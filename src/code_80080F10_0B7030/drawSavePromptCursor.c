@@ -1,8 +1,8 @@
-#include "common.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 extern u8 savePromptSlot;
-extern u8 savePromptCursorSlot0;
-extern u8 savePromptCursorSlot1;
+extern u8 savePromptCursor0;
+extern u8 savePromptCursor1;
 extern s16 curPosX;
 extern s16 curPosY;
 extern s16 cursorFacing;
@@ -16,9 +16,9 @@ void queueFrameSprite(s16, s16, s16, s16, s16, s16, s16);
     s16 cellIndex;
 
     if (savePromptSlot == 0) {
-        cellIndex = savePromptCursorSlot0;
+        cellIndex = savePromptCursor0;
     } else {
-        cellIndex = savePromptCursorSlot1;
+        cellIndex = savePromptCursor1;
     }
     if (cellIndex == 11) {
         queueFrameSprite(savePromptCellFrame[14], curPosX + savePromptCellX[14][cursorFacing], curPosY - 1, 0, savePromptCellFlip[14] ^ cursorFacing, savePromptCellClut[14], curPosY - 1 + 0x1F4);
@@ -26,3 +26,4 @@ void queueFrameSprite(s16, s16, s16, s16, s16, s16, s16);
     }
     queueFrameSprite(savePromptCellFrame[cellIndex], curPosX + savePromptCellX[cellIndex][cursorFacing], curPosY - 1, 0, savePromptCellFlip[cellIndex] ^ cursorFacing, savePromptCellClut[cellIndex], curPosY - 1 + 0x1F4);
 }
+

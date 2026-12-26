@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 s32 saveAndDisableInterrupts();
 void restoreSavedInterrupts(s32);
 extern void *viCurrControl;
@@ -13,3 +13,4 @@ void osViSwapBuffer(s32 framebuffer) {
     *(u16 *)viCurrControl = (u16)(*(u16 *)viCurrControl | 0x10);
     restoreSavedInterrupts(savedInt);
 }
+

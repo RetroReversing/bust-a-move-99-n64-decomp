@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 /* Sums the 14 halfwords at data into *sum and the sum of their one's complements into *invSum. Returns 0. */
 s32 __osIdCheckSum(u16 *data, u16 *sum, u16 *invSum) {
     char *p;
@@ -18,3 +18,4 @@ s32 __osIdCheckSum(u16 *data, u16 *sum, u16 *invSum) {
     } while ((u32) p < end);
     return 0;
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 s32 resetFileLoadState();
 s32 noopCallback();
 s32 renderFrameSlots();
@@ -22,8 +22,8 @@ s32 fadeScreenOut();
 s32 processSelectGsbgFile();
 s32 loadSelectMenuSprites();
 extern void drawScrollingBackdrop();
-extern s16 D_800DE196, cellPageIndex, slotFlags, D_800E3204;
-extern s8 savePromptCursorSlot0, savePromptCursorSlot1;
+extern s16 D_800DE196, cellBoardPage, slotActiveMask, savePromptCounter;
+extern s8 savePromptCursor0, savePromptCursor1;
 extern s16 D_800E3270, D_800E347C, cellMarkList, D_800ECDCC;
 extern u8 D_800ECDCA;
 extern s8 D_800ECDD4, D_800ECFF4;
@@ -36,7 +36,7 @@ extern u8 func_800B23D4[];
     loadSelectMenuSprites();
     processSelectGsbgFile();
     D_800E3270 = 9;
-    slotFlags = D_800ECDCA;
+    slotActiveMask = D_800ECDCA;
     playSoundFromTable(0x3EB);
     noopCallback();
     D_800ECFF4 = 0;
@@ -67,20 +67,20 @@ extern u8 func_800B23D4[];
     resetTaskPool();
     switch (D_800ECDD4) {
     case 2:
-        savePromptCursorSlot0 = 0;
-        savePromptCursorSlot1 = 7;
+        savePromptCursor0 = 0;
+        savePromptCursor1 = 7;
         break;
     case 1:
-        if (slotFlags == 1) {
-            savePromptCursorSlot0 = 0;
+        if (slotActiveMask == 1) {
+            savePromptCursor0 = 0;
         } else {
-            savePromptCursorSlot1 = 7;
+            savePromptCursor1 = 7;
         }
         break;
     case 0:
-        savePromptCursorSlot0 = 0;
-        savePromptCursorSlot1 = 0;
-        if (cellPageIndex == 0) {
+        savePromptCursor0 = 0;
+        savePromptCursor1 = 0;
+        if (cellBoardPage == 0) {
             resetFileLoadState();
         }
         break;
@@ -89,9 +89,9 @@ extern u8 func_800B23D4[];
     cellMarkList = -1;
     D_800ECDCC = 1;
     if (D_800ECDD4 == 0) {
-        if (cellPageIndex == 0) {
+        if (cellBoardPage == 0) {
             D_800DE196 = 0;
-            D_800E3204++;
+            savePromptCounter++;
             D_800E347C = 0;
             return 4;
         }
@@ -99,3 +99,4 @@ extern u8 func_800B23D4[];
     }
     return 3;
 }
+

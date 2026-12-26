@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 /* identical to func_80034E70 in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
 /* identical to __osContGetInitData in V-RALLY-PAL (matched), with its names changed by decompdecomp */
 typedef struct {
@@ -47,3 +47,4 @@ extern u8 __osMaxControllers;
     }
     *connectedMask = mask;
 }
+

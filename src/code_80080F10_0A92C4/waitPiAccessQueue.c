@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 /* identical to pi_access_wait in V-RALLY-PAL (matched), with its names changed by decompdecomp */
 s32 osCreateMesgQueue();
 s32 osRecvMesg();
@@ -22,3 +22,4 @@ extern char piAccessMesgQueue[];
     }
     osRecvMesg(D_800FB168 + 0x87A8, &msg, 1);
 }
+

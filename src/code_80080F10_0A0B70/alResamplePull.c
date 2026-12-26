@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 /* identical to alResamplePull in A Bug's Life (local match library) (matched), with its names changed by decompdecomp */
 /* identical to alResamplePull in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80047530 in BATTLEZONE (local match library) (matched), with its names changed by decompdecomp */
@@ -7474,3 +7474,4 @@ Acmd *alResamplePull(void *filter, s16 *outp, s32 outCnt, s32 sampleOffset, Acmd
 
     return cmd;
 }
+

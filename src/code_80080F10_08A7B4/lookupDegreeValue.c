@@ -1,5 +1,5 @@
-#include "common_local_source_197568495784.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 extern s16 degreeTable[];
 
 /**
@@ -11,3 +11,4 @@ s32 lookupDegreeValue(s32 degrees) {
     }
     return -degreeTable[-degrees % 360];
 }
+

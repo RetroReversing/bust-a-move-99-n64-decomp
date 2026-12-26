@@ -1,18 +1,18 @@
-#include "common.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 typedef struct PixelUploadEntry {
     u16 *src;
     s16 slot;
     s16 count;
 } PixelUploadEntry;
 
-void func_8008AC94(s16 *);
+void swapFramebufferRedBlue(s16 *);
 void blitRectToFramebuffer(s16 *, s16 *);
 void emptyFlushHook(s32);
-extern s16 iconPixels[];
+extern s16 iconRowBuffer[];
 
 /* Uploads a null-terminated list of pixel rows into framebuffer slots: each row is
- * copied into iconPixels, blitted to its slot, then run through the pixel-format pass. */
+ * copied into iconRowBuffer, blitted to its slot, then run through the pixel-format pass. */
 void blitPixelEntries(PixelUploadEntry *entries) {
     s16 rect[4];
     s16 i;
@@ -21,18 +21,19 @@ void blitPixelEntries(PixelUploadEntry *entries) {
     if (entries->src != 0) {
         do {
             for (i = 0; i < entries->count; i++) {
-                iconPixels[i] = entries->src[i];
+                iconRowBuffer[i] = entries->src[i];
             }
             t = entries->slot;
-            iconPixels[0] = 0;
+            iconRowBuffer[0] = 0;
             rect[0] = ((s32) ((t % 4) << 16) >> 12) + 0x3C0;
             rect[1] = (entries->slot / 4) + 0x80;
             rect[2] = (u16) entries->count;
             rect[3] = 1;
-            blitRectToFramebuffer(rect, iconPixels);
-            func_8008AC94(rect);
+            blitRectToFramebuffer(rect, iconRowBuffer);
+            swapFramebufferRedBlue(rect);
             emptyFlushHook(0);
             entries++;
         } while (entries->src != 0);
     }
 }
+

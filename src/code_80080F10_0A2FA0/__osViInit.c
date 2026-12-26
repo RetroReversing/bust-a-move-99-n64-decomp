@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 /* identical to func_8003B560 in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
 /* identical to initViManagerContexts in TWINE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8003F210 in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
@@ -41,3 +41,4 @@ extern void bzero(void *, s32);
     *(volatile u32 *)0xA4400000 = 0;
     func_800A2730();
 }
+

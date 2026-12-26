@@ -1,10 +1,10 @@
-#include "common.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 typedef struct { s32 flags; s16 x; s16 y; u8 pad[0x14]; s16 scaleX; s16 scaleY; } MenuSprite;
 extern MenuSprite slotMarkSprite;
 s32 setSpritePosition();
-extern s8 *slotIconRowCodes[];
-extern MenuSprite **slotIconTiles[];
+extern s8 *slotIconRowCodeTable[];
+extern MenuSprite **slotIconFrameTables[];
 extern s16 slotIconParam[];
 extern s32 menuFrameCounter;
 
@@ -15,14 +15,14 @@ extern s32 menuFrameCounter;
     s16 iconId;
     s16 markY;
 
-    iconCodes = slotIconRowCodes[frame];
+    iconCodes = slotIconRowCodeTable[frame];
     x = baseX;
     for (i = 0; i < 7; i++) {
         iconId = iconCodes[i];
         if (iconId < 0) {
             iconId = (menuFrameCounter & 0x7FFF) % 7;
         }
-        setSpritePosition(slotIconTiles[iconId][(menuFrameCounter >> 3) & 7], x, baseY, slotIconParam[iconId], 0x2D, 0);
+        setSpritePosition(slotIconFrameTables[iconId][(menuFrameCounter >> 3) & 7], x, baseY, slotIconParam[iconId], 0x2D, 0);
         x += 0x10;
     }
     baseY -= 4;
@@ -48,3 +48,4 @@ extern s32 menuFrameCounter;
         slotMarkSprite.flags &= ~0x400000;
     }
 }
+

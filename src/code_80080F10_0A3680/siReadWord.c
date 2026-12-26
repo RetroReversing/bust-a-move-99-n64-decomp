@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 /* identical to func_8003B680 in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
 /* identical to si_read_word in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
 /* adapted from similar verified C in siReadWord in V-RALLY-PAL (matched), with its names changed by decompdecomp */
@@ -28,3 +28,4 @@ s32 siIsBusy(void);
     *out = word;
     return 0;
 }
+

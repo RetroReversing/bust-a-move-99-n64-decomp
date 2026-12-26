@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 s16 swapHalfwordBytes(s16);
 s32 swapBytes32(s32);
 
@@ -32,3 +32,4 @@ s32 swapBytes32(s32);
     *(s16 *)(dst + 0xA) = swapHalfwordBytes(*(s16 *)(cursor + 0xA));
     *(s8 **)(dst + 0xC) = cursor + 0xC;
 }
+

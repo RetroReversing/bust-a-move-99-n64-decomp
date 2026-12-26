@@ -1,11 +1,11 @@
-#include "common.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 typedef struct {
     u32 w0;
     u32 w1;
 } Gfx;
 
-extern Gfx *gDisplayListPtr;
+extern Gfx *gDisplayListWritePtr;
 
 #define SHIFTL(v, s, w) ((u32)(((u32)(v) & ((1 << (w)) - 1)) << (s)))
 #define MAX(a, b) ((a) > (b) ? (a) : (b))
@@ -40,20 +40,21 @@ extern Gfx *gDisplayListPtr;
 void drawSlotIconPair(s32 texAddr, s32 tlutAddr, s32 x, s32 y) {
     s32 row;
 
-    WORDS(gDisplayListPtr++, 0xFD100000, tlutAddr);
-    WORDS(gDisplayListPtr++, 0xE8000000, 0);
-    WORDS(gDisplayListPtr++, 0xF5000100, 0x07000000);
-    WORDS(gDisplayListPtr++, 0xE6000000, 0);
-    WORDS(gDisplayListPtr++, 0xF0000000, 0x073FC000);
-    WORDS(gDisplayListPtr++, 0xE7000000, 0);
+    WORDS(gDisplayListWritePtr++, 0xFD100000, tlutAddr);
+    WORDS(gDisplayListWritePtr++, 0xE8000000, 0);
+    WORDS(gDisplayListWritePtr++, 0xF5000100, 0x07000000);
+    WORDS(gDisplayListWritePtr++, 0xE6000000, 0);
+    WORDS(gDisplayListWritePtr++, 0xF0000000, 0x073FC000);
+    WORDS(gDisplayListWritePtr++, 0xE7000000, 0);
     for (row = 0; row < 2; row++, y += 0x30, texAddr += 0xC000) {
-        WORDS(gDisplayListPtr++, 0xFD4803FF, texAddr);
-        WORDS(gDisplayListPtr++, 0xF5480800, 0x07000000);
-        WORDS(gDisplayListPtr++, 0xE6000000, 0);
-        WORDS(gDisplayListPtr++, 0xF4000000, 0x0707C0BC);
-        WORDS(gDisplayListPtr++, 0xE7000000, 0);
-        WORDS(gDisplayListPtr++, 0xF5480800, 0);
-        WORDS(gDisplayListPtr++, 0xF2000000, 0x0007C0BC);
-        TEXRECT(gDisplayListPtr++, x << 2, y << 2, (x + 0x20) << 2, (y + 0x30) << 2, 0, 0, 0, 1 << 10, 1 << 10);
+        WORDS(gDisplayListWritePtr++, 0xFD4803FF, texAddr);
+        WORDS(gDisplayListWritePtr++, 0xF5480800, 0x07000000);
+        WORDS(gDisplayListWritePtr++, 0xE6000000, 0);
+        WORDS(gDisplayListWritePtr++, 0xF4000000, 0x0707C0BC);
+        WORDS(gDisplayListWritePtr++, 0xE7000000, 0);
+        WORDS(gDisplayListWritePtr++, 0xF5480800, 0);
+        WORDS(gDisplayListWritePtr++, 0xF2000000, 0x0007C0BC);
+        TEXRECT(gDisplayListWritePtr++, x << 2, y << 2, (x + 0x20) << 2, (y + 0x30) << 2, 0, 0, 0, 1 << 10, 1 << 10);
     }
 }
+

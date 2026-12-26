@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 /* identical to _saveBuffer in Asteroids Hyper 64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to _saveBuffer in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
 /* identical to _saveBuffer in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
@@ -8209,3 +8209,4 @@ f32 updateModOscillator(ALDelay *d, s32 count);
 
     return cmd;
 }
+

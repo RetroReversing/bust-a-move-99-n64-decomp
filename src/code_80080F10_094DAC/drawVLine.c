@@ -1,13 +1,13 @@
-#include "common.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 typedef union { struct { unsigned int w0, w1; } words; long long align; } Gfx;
-extern Gfx *gDisplayListPtr;
-void drawVLine(s32 arg0, s32 arg1, s32 arg2) {
- s32 x = arg0 >> 1;
- s32 y = arg1 >> 1;
- s32 h = arg2 >> 1;
- s32 a = (x & 0x3ff) << 14;
- Gfx *p = gDisplayListPtr++;
- p->words.w0 = 0xF6000000 | a | (((y+h)&0x3ff)<<2);
- p->words.w1 = a | ((y&0x3ff)<<2);
+extern Gfx *gDisplayListWritePtr;
+/* Appends a G_FILLRECT command for a vertical line; coordinates are halved before they are packed into the command words. */ void drawVLine(s32 lineX, s32 lineY, s32 lineLength) {
+ s32 halfX = lineX >> 1;
+ s32 halfY = lineY >> 1;
+ s32 halfLength = lineLength >> 1;
+ s32 xField = (halfX & 0x3ff) << 14;
+ Gfx *cmd = gDisplayListWritePtr++;
+ cmd->words.w0 = 0xF6000000 | xField | (((halfY+halfLength)&0x3ff)<<2);
+ cmd->words.w1 = xField | ((halfY&0x3ff)<<2);
 }

@@ -1,9 +1,9 @@
-#include "common.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 extern u8 D_800AB7EA;
 extern u8 D_800FA100;
 extern s32 D_800D11C0[];
-extern s32 saveSlotInfo[];
+extern s32 padPressedBits[];
 extern s32 padButtons[];
 extern s32 D_800D1248[];
 extern u8 D_800D1258;
@@ -25,7 +25,7 @@ extern u8 D_800D1267;
 extern s16 D_800E3230[];
 extern u16 gPadButtonsPressed;
 
-void func_8008B7E0(void *, u16 *);
+void copyPadButtons(void *, u16 *);
 void waitForVsync(void);
 void scanControllerPaks(void);
 void computeContactFlags(s32 *, s32 *, u8 *, s16);
@@ -46,7 +46,7 @@ void computeContactFlags(s32 *, s32 *, u8 *, s16);
     s32 fifteen;
 
     gPadButtonsPressed = 0;
-    func_8008B7E0(sp10, &gPadButtonsPressed);
+    copyPadButtons(sp10, &gPadButtonsPressed);
     if (D_800FA100 == 3 && !(gPadButtonsPressed & 1)) {
         D_800FA100 = 0;
         D_800AB7EA = 1;
@@ -60,7 +60,7 @@ void computeContactFlags(s32 *, s32 *, u8 *, s16);
     c = D_800D11C0;
     d = D_800D1248;
     e = padButtons;
-    f = saveSlotInfo;
+    f = padPressedBits;
     pt = &sp10[0];
     do {
         old = *e;
@@ -90,19 +90,19 @@ void computeContactFlags(s32 *, s32 *, u8 *, s16);
         i++;
     } while (i < 4);
     D_800D125C = D_800D1264;
-    computeContactFlags(&padButtons[0], &saveSlotInfo[0], &D_800D1264, D_800E3230[0]);
+    computeContactFlags(&padButtons[0], &padPressedBits[0], &D_800D1264, D_800E3230[0]);
     D_800D1260 = D_800D1264 & ~D_800D125C;
     D_800D1258 = D_800D125C & ~D_800D1264;
     D_800D125D = D_800D1265;
-    computeContactFlags(&padButtons[1], &saveSlotInfo[1], &D_800D1265, D_800E3230[1]);
+    computeContactFlags(&padButtons[1], &padPressedBits[1], &D_800D1265, D_800E3230[1]);
     D_800D1261 = D_800D1265 & ~D_800D125D;
     D_800D1259 = D_800D125D & ~D_800D1265;
     D_800D125E = D_800D1266;
-    computeContactFlags(&padButtons[2], &saveSlotInfo[2], &D_800D1266, D_800E3230[2]);
+    computeContactFlags(&padButtons[2], &padPressedBits[2], &D_800D1266, D_800E3230[2]);
     D_800D1262 = D_800D1266 & ~D_800D125E;
     D_800D125A = D_800D125E & ~D_800D1266;
     D_800D125F = D_800D1267;
-    computeContactFlags(&padButtons[3], &saveSlotInfo[3], &D_800D1267, D_800E3230[3]);
+    computeContactFlags(&padButtons[3], &padPressedBits[3], &D_800D1267, D_800E3230[3]);
     D_800D1263 = D_800D1267 & ~D_800D125F;
     D_800D125B = D_800D125F & ~D_800D1267;
 }

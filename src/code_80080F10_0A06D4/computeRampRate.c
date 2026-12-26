@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 extern double D_8007E8B0,D_8007E8B8,D_8007E8C0,D_8007E8C8,D_8007E8D0,D_8007E8D8,D_8007E8E0,D_8007E8E8,D_8007E8F0,D_8007E8F8;
 extern double D_8007E870[8];
 #define FREXP(v, eptr) ({ double value = (v); double absvalue; *(eptr) = 0; if (value != 0.0) { absvalue = (value > 0.0) ? value : -value; for (; absvalue >= D_8007E8C0; absvalue *= D_8007E8C8) ++*(eptr); for (; absvalue < D_8007E8D0; absvalue += absvalue) --*(eptr); value = (value > 0.0) ? absvalue : -absvalue; } value; })

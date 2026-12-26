@@ -1,5 +1,5 @@
-#include "common_local_source_197568495933.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -22,3 +22,4 @@ M2C_UNK queueDrawCommand(M2C_UNK, M2C_UNK, s32);       /* extern */
     packed = ((red << 8) & 0xF800) | ((green * 8) & 0x7C0) | ((blue >> 2) & 0x3E) | 1;
     queueDrawCommand(0, 0x7FFF, packed | (packed << 0x10));
 }
+

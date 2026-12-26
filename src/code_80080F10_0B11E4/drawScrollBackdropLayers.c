@@ -1,12 +1,12 @@
-#include "common.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 extern u8 D_800B83F4[];
 extern u8 D_800B8538[];
 extern u8 D_800B85A4[];
 extern s32 D_800B9BD4;
 extern s32 D_800B9BD8;
-extern s16 slotFlags;
-extern u8 slotDrawState;
+extern s16 slotActiveMask;
+extern u8 slotScreenMode;
 extern s16 D_80136820;
 extern s16 D_80136824;
 extern s32 D_80136828;
@@ -32,13 +32,13 @@ void queueSpriteDraw(void *, s32, s32, s32);
     D_800B9BD8 = (D_800B9BD8 + 0x8000) & 0x3FFFFF;
     camX = D_80136820;
     camY = D_80136824;
-    if (slotDrawState == 1 || slotDrawState == 3) {
+    if (slotScreenMode == 1 || slotScreenMode == 3) {
         if (D_80136828 != 0) {
             queueMenuSprite(D_800B85A4, 0x50 - camX, 0x30 - camY, 0xB7, 0x1E, 0);
         } else {
             queueMenuSprite(D_800B85A4, 0x50 - camX, 0x20 - camY, 0xB7, 0x1E, 0);
         }
-    } else if (slotFlags == 3) {
+    } else if (slotActiveMask == 3) {
         layerY = 0x20 - camY;
         queueMenuSprite(D_800B8538, -camX, layerY, 0xB7, 0x1E, 0);
         queueMenuSprite(D_800B8538, 0xA0 - camX, layerY, 0xB7, 0x1E, 0);

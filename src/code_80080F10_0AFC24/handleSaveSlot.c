@@ -1,5 +1,5 @@
-#include "common_local_source_197568496426.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -18,14 +18,14 @@ M2C_UNK storeSaveRecord(void);                         /* extern */
 M2C_UNK loadSaveRecord(void);                         /* extern */
 s16 stepSaveSlotCursor(s16, M2C_UNK, s16);               /* extern */
 M2C_UNK updateSaveSlotPanel();                    /* extern */
-extern s32 saveSlotInfo[];
+extern s32 padPressedBits[];
 extern s16 saveSlotMode;
 extern s16 saveMenuScreen;
 
 /* Handles a save slot on the save screen: runs the current load, save or erase action when the slot is marked in use, otherwise advances the save-menu mode; always returns 0. */ s32 handleSaveSlot(s16 slot) {
     volatile u64 scratch;
     if (saveMenuScreen == 0x140) {
-        if (((u32) saveSlotInfo[slot] >> 0xF) & 1) {
+        if (((u32) padPressedBits[slot] >> 0xF) & 1) {
             switch (saveSlotMode) {                   /* irregular */
             case 0:
                 loadSaveRecord();
@@ -46,3 +46,4 @@ extern s16 saveMenuScreen;
     }
     return 0;
 }
+

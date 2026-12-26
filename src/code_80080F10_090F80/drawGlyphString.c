@@ -1,11 +1,11 @@
-#include "common_local_source_197568495967.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 typedef struct {
     u32 w0;
     u32 w1;
 } Gfx;
 
-extern Gfx *gDisplayListPtr;
+extern Gfx *gDisplayListWritePtr;
 
 #define SHIFTL(v, s, w) ((u32)(((u32)(v) & ((1 << (w)) - 1)) << (s)))
 #define MAX(a, b) ((a) > (b) ? (a) : (b))
@@ -42,7 +42,7 @@ typedef struct {
     s16 pad4;
     s16 pad6;
 } Cell;
-extern Cell fontGlyphTable[];
+extern Cell gFontGlyphTable[];
 extern u8 slotActive[];
 extern s16 menuScrollY;
 s32 framebufferPixelAddr(s32, s32);
@@ -54,18 +54,19 @@ void drawGlyphString(u8 *str, s32 x, s32 y) {
 
     x += menuScrollY;
     for (; *str != 0; str++, x += 8) {
-        glyphAddr = framebufferPixelAddr(fontGlyphTable[*str - 'A' + 10].x, fontGlyphTable[*str - 'A' + 10].y);
-        WORDS(gDisplayListPtr++, 0xFD4803FF, glyphAddr);
-        WORDS(gDisplayListPtr++, 0xF5480200, 0x07018060);
-        WORDS(gDisplayListPtr++, 0xE6000000, 0);
-        WORDS(gDisplayListPtr++, 0xF4000000, 0x0700E03C);
-        WORDS(gDisplayListPtr++, 0xE7000000, 0);
-        WORDS(gDisplayListPtr++, 0xF5400200, 0x00018060);
-        WORDS(gDisplayListPtr++, 0xF2000000, 0x0001C03C);
+        glyphAddr = framebufferPixelAddr(gFontGlyphTable[*str - 'A' + 10].x, gFontGlyphTable[*str - 'A' + 10].y);
+        WORDS(gDisplayListWritePtr++, 0xFD4803FF, glyphAddr);
+        WORDS(gDisplayListWritePtr++, 0xF5480200, 0x07018060);
+        WORDS(gDisplayListWritePtr++, 0xE6000000, 0);
+        WORDS(gDisplayListWritePtr++, 0xF4000000, 0x0700E03C);
+        WORDS(gDisplayListWritePtr++, 0xE7000000, 0);
+        WORDS(gDisplayListWritePtr++, 0xF5400200, 0x00018060);
+        WORDS(gDisplayListWritePtr++, 0xF2000000, 0x0001C03C);
         for (i = 0; i < 4; i++) {
             if (slotActive[i] != 0) {
-                TEXRECT(gDisplayListPtr++, (x + i * 0x90) << 2, y << 2, (x + i * 0x90 + 8) << 2, (y + 16) << 2, 0, 0, 0, 1 << 10, 1 << 10);
+                TEXRECT(gDisplayListWritePtr++, (x + i * 0x90) << 2, y << 2, (x + i * 0x90 + 8) << 2, (y + 16) << 2, 0, 0, 0, 1 << 10, 1 << 10);
             }
         }
     }
 }
+

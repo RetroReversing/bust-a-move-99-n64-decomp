@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 typedef struct {
     u32 flags;
     s16 x, y;
@@ -12,16 +12,16 @@ typedef struct {
 void queueMenuSprite(void *sprite, s16 x, s16 y, s16 n, s32 param, s32 mode);
 void playSoundEffect(s32 id);
 extern s32 D_80136828;
-extern u8 slotDrawState;
-extern s16 slotFlags;
-extern s16 slotPair[];
-extern u32 saveSlotInfo[];
+extern u8 slotScreenMode;
+extern s16 slotActiveMask;
+extern s16 playerSlotPick[];
+extern u32 padPressedBits[];
 extern u8 *D_800B83C0[];
 
-/* Moves the slot cursor forward or back one step, as allowed by the slot's saveSlotInfo bits, skipping empty entries from 8 on while a pick is pending; plays the cursor sound when it moves. */ s16 stepSlotCursor(s16 slot, s16 cursor, s16 maxCursor) {
+/* Moves the slot cursor forward or back one step, as allowed by the slot's padPressedBits bits, skipping empty entries from 8 on while a pick is pending; plays the cursor sound when it moves. */ s16 stepSlotCursor(s16 slot, s16 cursor, s16 maxCursor) {
     s32 oldCursor = cursor;
 
-    if ((saveSlotInfo[slot] >> 8) & 1) {
+    if ((padPressedBits[slot] >> 8) & 1) {
         do {
             cursor++;
             if (cursor > maxCursor) {
@@ -29,7 +29,7 @@ extern u8 *D_800B83C0[];
             }
         } while (D_80136828 != 0 && cursor >= 8 && *D_800B83C0[cursor] == 0);
     }
-    if ((saveSlotInfo[slot] >> 9) & 1) {
+    if ((padPressedBits[slot] >> 9) & 1) {
         do {
             cursor--;
             if (cursor < 0) {
@@ -42,3 +42,4 @@ extern u8 *D_800B83C0[];
     }
     return cursor;
 }
+

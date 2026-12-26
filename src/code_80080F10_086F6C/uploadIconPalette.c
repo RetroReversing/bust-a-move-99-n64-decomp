@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -18,12 +18,12 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8008AC94(s16 *);                       /* extern */
+M2C_UNK swapFramebufferRedBlue(s16 *);                       /* extern */
 M2C_UNK blitRectToFramebuffer(s16 *, M2C_UNK *); /* extern */
 M2C_UNK emptyFlushHook(M2C_UNK);                     /* extern */
-extern u8 iconPixels[];
+extern u8 iconRowBuffer[];
 
-/* Copies a 16-entry palette row into iconPixels, then uploads it as a 16x1 rect to the palette slot in a 4-wide grid. */ void uploadIconPalette(s32 palette, s16 slot) {
+/* Copies a 16-entry palette row into iconRowBuffer, then uploads it as a 16x1 rect to the palette slot in a 4-wide grid. */ void uploadIconPalette(s32 palette, s16 slot) {
     s32 arg0_copy;
     s16 arg1_copy;
     s16 rect[4];
@@ -40,13 +40,14 @@ extern u8 iconPixels[];
         temp_v1 = i + 1;
         i = temp_v1;
         temp_a0_2 = temp_a0 >> 0xF;
-        *(s16 *)(temp_a0_2 + iconPixels) = *(s16 *)(temp_a0_2 + palette);
+        *(s16 *)(temp_a0_2 + iconRowBuffer) = *(s16 *)(temp_a0_2 + palette);
     } while (temp_v1 < 0x10);
     rect[0] = ((s32) ((arg1_copy % 0x4) << 0x10) >> 0xC) + 0x3C0;
     rect[1] = (arg1_copy / 0x4) + 0x80;
     rect[2] = 0x10;
     rect[3] = 1;
-    blitRectToFramebuffer(rect, iconPixels);
-    func_8008AC94(rect);
+    blitRectToFramebuffer(rect, iconRowBuffer);
+    swapFramebufferRedBlue(rect);
     emptyFlushHook(0);
 }
+

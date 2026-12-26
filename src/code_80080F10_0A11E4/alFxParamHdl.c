@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 /* identical to alFxParamHdl in BRUNSWICKBOWLING (local match library) (matched), with its names changed by decompdecomp */
 /* identical to alFxParamHdl in NIGHTMARE CREATURES (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80091D48 in NUCLEARSTRIKE64 (local match library) (matched), with its names changed by decompdecomp */
@@ -102,3 +102,4 @@ s32 alFxParamHdl(AlFxBank *bank, s32 id, s32 *src) {
     }
     return 0;
 }
+

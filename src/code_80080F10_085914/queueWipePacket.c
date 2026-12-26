@@ -1,5 +1,5 @@
-#include "common_local_source_197568495704.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((u8 *)(expr) + (offset)))
 
 typedef struct Pkt {
@@ -13,7 +13,7 @@ typedef struct Pkt {
 
 void queueRenderPacket(s32, s32, s32);
 extern u8 renderSlotTable;
-extern s32 currentSlotIndex;
+extern s32 currentRenderSlot;
 extern u8 wipePacket;
 
 /* Fills the shared wipe packet with a full 320x240 screen rectangle and queues it on the current render slot. */ void queueWipePacket(s32 frames) {
@@ -24,5 +24,6 @@ extern u8 wipePacket;
     pkt->w = 0x140;
     pkt->h = 0xF0;
     pkt->n = (s8) (frames / 60);
-    queueRenderPacket((s32) pkt, (s32) (&renderSlotTable + currentSlotIndex * 20), 2);
+    queueRenderPacket((s32) pkt, (s32) (&renderSlotTable + currentRenderSlot * 20), 2);
 }
+

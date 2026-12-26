@@ -1,6 +1,6 @@
-#include "common.h"
-
-extern u32 saveSlotInfo[];
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
+extern u32 padPressedBits[];
 extern s16 saveSlotCursor;
 
 extern void playSoundEffect(s32, s32);
@@ -11,15 +11,16 @@ extern void playSoundEffect(s32, s32);
 s32 moveSaveSlotCursor(s16 slot) {
     s32 ret = 0;
 
-    if (((saveSlotInfo[slot] >> 8) & 1) && saveSlotCursor < 3) {
+    if (((padPressedBits[slot] >> 8) & 1) && saveSlotCursor < 3) {
         saveSlotCursor = saveSlotCursor + 1;
         playSoundEffect(0x1A, 0);
         ret = 1;
     }
-    if (((saveSlotInfo[slot] >> 9) & 1) && saveSlotCursor >= 2) {
+    if (((padPressedBits[slot] >> 9) & 1) && saveSlotCursor >= 2) {
         saveSlotCursor = saveSlotCursor - 1;
         playSoundEffect(0x1A, ret);
         ret = 2;
     }
     return ret;
 }
+

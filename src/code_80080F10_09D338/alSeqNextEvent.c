@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 /* identical to func_80043D28 in BATTLEZONE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80037D48 in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
 u8 seqReadByte(void *);
@@ -77,3 +77,4 @@ typedef struct {
         EV->fA = 0;
     }
 }
+

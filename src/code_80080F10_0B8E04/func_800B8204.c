@@ -1,31 +1,34 @@
-#include "common_local_source_197568496569.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 typedef struct { s16 x; s16 y; } Pos;
 extern s32 D_800E0B18;
 extern s32 D_800E2088;
-extern u8 D_800DE158;
+extern u8 savePromptBlinkPhase;
 extern u16 cursorFacing;
 extern Pos D_800BC700[];
-extern Pos D_800BCE00[];
-extern s16 D_800ECFF0;
+extern Pos cellScreenPosTable[];
+extern s16 cursorCellIndex;
 extern s16 D_800ECD50;
-extern s16 D_800E31E2;
-extern s16 D_800E31EC;
-void func_800B8130(void);
+extern s16 curPosX;
+extern s16 curPosY;
+void addCellMark(void);
 void func_800B819C(void);
 void uploadPromptPixels(void);
 void initSavePromptRows(void);
 void func_800B7BC0(void);
+
+/* Resets the save prompt to its starting state: clears the blink phase and cursor facing, and
+ * places the cursor on the cell that cursorCellIndex selects, then uploads the prompt graphics. */
 void func_800B8204(void) {
     D_800E0B18 = 0;
     D_800E2088 = 0;
-    func_800B8130();
+    addCellMark();
     func_800B819C();
-    D_800DE158 = 0;
+    savePromptBlinkPhase = 0;
     cursorFacing = 0;
-    D_800ECD50 = D_800BC700[D_800ECFF0].x;
-    D_800E31E2 = D_800BCE00[D_800ECFF0].x;
-    D_800E31EC = D_800BCE00[D_800ECFF0].y;
+    D_800ECD50 = D_800BC700[cursorCellIndex].x;
+    curPosX = cellScreenPosTable[cursorCellIndex].x;
+    curPosY = cellScreenPosTable[cursorCellIndex].y;
     uploadPromptPixels();
     initSavePromptRows();
     func_800B7BC0();

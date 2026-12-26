@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK ;
@@ -23,7 +23,7 @@ M2C_UNK noopRenderSlotInitHook ( ) ;
 s32 recordTickStart ( ) ;
 extern u8 renderSlotTable [ ] ;
 extern M2C_UNK renderSlotBuf ;
-extern s32 currentSlotIndex;
+extern s32 currentRenderSlot;
 extern s32 D_800C1474 ;
 extern u8 slotDisplayLists [ ] ;
 extern s32 menuFrameCounter ;
@@ -44,11 +44,12 @@ M2C_FIELD ( renderSlotTable , void * * , 0x18 ) = renderSlotBufHalf ;
 M2C_FIELD ( renderSlotTable , s32 * , 0x28 ) = 0xA ;
 M2C_FIELD ( renderSlotTable , void * * , 0x2C ) = renderSlotBufHalf ;
 newSlot = recordTickStart ( ) ;
-currentSlotIndex = newSlot ;
+currentRenderSlot = newSlot ;
 setDisplayListBuffer ( ( newSlot * 0x7D00 ) + slotDisplayLists ) ;
-resetRenderState ( 0 , 0 , ( currentSlotIndex * 0x14 ) + renderSlotTable ) ;
+resetRenderState ( 0 , 0 , ( currentRenderSlot * 0x14 ) + renderSlotTable ) ;
 emptySlotSetupHook ( ) ;
 noopRenderSlotInitHook ( ) ;
 menuFrameCounter = 0 ;
 D_800C1474 = 0 ;
 }
+

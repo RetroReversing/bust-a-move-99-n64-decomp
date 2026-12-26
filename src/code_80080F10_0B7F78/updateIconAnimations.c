@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 typedef struct { s16 period; s16 timer; s16 count; s16 idx; s16 x8; s16 padA[3]; } Anim;
 extern Anim iconAnims[];
 extern s32 iconFramesA[];

@@ -1,5 +1,5 @@
-#include "common_local_source_197568496000.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -16,13 +16,14 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK _memset(M2C_UNK *, M2C_UNK, M2C_UNK); /* extern */
 extern s32 D_80079D94;
-extern s32 D_80079D98;
-extern M2C_UNK pakMenuItemEnabled;
+extern s32 savedPakMenuStrings;
+extern M2C_UNK gPakMenuItemEnabled;
 
 /* Clears the pak menu item-enabled flags, and when a pending value is set, copies it into D_80079D94 first. */
 void resetPakMenuState(void) {
-    if (D_80079D98 != 0) {
-        D_80079D94 = D_80079D98;
+    if (savedPakMenuStrings != 0) {
+        D_80079D94 = savedPakMenuStrings;
     }
-    _memset(&pakMenuItemEnabled, 0, 0xD);
+    _memset(&gPakMenuItemEnabled, 0, 0xD);
 }
+

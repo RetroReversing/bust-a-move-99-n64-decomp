@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 void endFrame(void);
 void queueOptionSprite(s32);
 void drawOptionPanel(s32);
@@ -18,7 +18,7 @@ typedef struct {
     u32 b3 : 1; u32 b2 : 1; u32 b1 : 1; u32 b0 : 1;
 } PadBits;
 extern PadBits padButtons[];
-extern PadBits saveSlotInfo[];
+extern PadBits padPressedBits[];
 extern u8 D_800AF42C[];
 extern u8 softResetArmed;
 extern u8 D_800E31E0;
@@ -36,7 +36,7 @@ extern u8 D_800ECFF2;
 extern u8 D_800ED000;
 extern s16 menuScrollX;
 extern s16 menuScrollY;
-extern u8 slotDrawState;
+extern u8 slotScreenMode;
 extern u8 saveSlotCursor[];
 
 /* Runs the option menu loop until a choice or idle timeout: moves the cursor on the pad's input, plays sounds, then returns the chosen result code. */ s32 runOptionMenu(void) {
@@ -57,7 +57,7 @@ extern u8 saveSlotCursor[];
     helpVisible = 0;
     menuScrollY = 0;
     menuScrollX = 0;
-    slotDrawState = 0;
+    slotScreenMode = 0;
     D_800ED000 = 0x63;
     D_800E5A17 = 1;
     padSlot = D_800ECDCA - 1;
@@ -71,12 +71,12 @@ extern u8 saveSlotCursor[];
             drawOptionPanel(cursor);
         }
         endFrame();
-        if (saveSlotInfo[padSlot].b13) {
+        if (padPressedBits[padSlot].b13) {
             helpVisible ^= 1;
         }
-        if (saveSlotInfo[padSlot].b12 && padButtons[padSlot].b5 && padButtons[padSlot].b4) {
+        if (padPressedBits[padSlot].b12 && padButtons[padSlot].b5 && padButtons[padSlot].b4) {
             idleTimer = 0x708;
-        } else if (saveSlotInfo[padSlot].b15) {
+        } else if (padPressedBits[padSlot].b15) {
             if (cursor != 5) {
                 playSoundEffect(0x40);
             }
@@ -114,12 +114,12 @@ extern u8 saveSlotCursor[];
             }
             break;
         } else {
-            if (saveSlotInfo[padSlot].b11) {
+            if (padPressedBits[padSlot].b11) {
                 playSoundEffect(0x1A);
                 cursor--;
                 idleTimer = 0;
             }
-            if (saveSlotInfo[padSlot].b10) {
+            if (padPressedBits[padSlot].b10) {
                 playSoundEffect(0x1A);
                 cursor++;
                 idleTimer = 0;
@@ -140,7 +140,7 @@ extern u8 saveSlotCursor[];
             break;
         }
     }
-    slotDrawState = D_800AF42C[cursor];
+    slotScreenMode = D_800AF42C[cursor];
     if (softResetArmed != 0 && cursor != 5) {
         do {
             drawMenuString(0x37, 0x2C, 0xB, 0x80);
@@ -150,9 +150,10 @@ extern u8 saveSlotCursor[];
             drawMenuString(0x3B, 0x30, 0xF, 0x80);
             setOverlayShade(0x40);
             endFrame();
-        } while (!saveSlotInfo[padSlot].b15);
+        } while (!padPressedBits[padSlot].b15);
         playSoundEffect(0x40);
         initPadSlots();
     }
     return result;
 }
+

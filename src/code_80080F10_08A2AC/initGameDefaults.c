@@ -1,5 +1,5 @@
-#include "common_local_source_197568495777.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 extern u8 saveTrailerData[][8];
 extern u8 saveMainData[][0x100];
 extern s16 D_800ECFB8[];
@@ -82,3 +82,4 @@ void setScaledLevel(s32, s32, s32);
     D_800E31E0 = menuCursor;
     D_800E5A09 = saveSlotCursor;
 }
+

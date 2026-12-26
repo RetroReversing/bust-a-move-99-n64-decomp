@@ -1,5 +1,5 @@
-#include "common_local_source_197568495976.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 typedef struct {
     u32 w0;
     u32 w1;
@@ -25,7 +25,7 @@ extern u8 D_800FA7F6;
 extern u8 D_80136885;
 extern s16 D_800DDC76;
 void func_8008A3B8(void);
-void func_800911EC(s32);
+void appendCursorSetupDl(s32);
 void func_8009125C(s32);
 s32 framebufferPixelAddr(s32, s32);
 void drawGlyphString(char *, s32, s32);
@@ -40,7 +40,7 @@ void appendScoreboardDl(void);
 
     func_8008A3B8();
     if (D_800ECD00 != 0) {
-        func_800911EC(0xA0);
+        appendCursorSetupDl(0xA0);
     }
     if (D_800E31A9 != 0) {
         func_8009125C(0xA0);
@@ -49,7 +49,7 @@ void appendScoreboardDl(void);
         SCISSOR(D_800F9740++, 0, 0, 0, 640, 480);
         WORDS(D_800F9740++, 0xE7000000, 0);
         if (D_800FA7F6 != 0) {
-            func_800911EC(0);
+            appendCursorSetupDl(0);
             palAddr = framebufferPixelAddr(0x3E0, 0x89);
             WORDS(D_800F9740++, 0xFD100000, palAddr);
             WORDS(D_800F9740++, 0xE8000000, 0);
@@ -81,3 +81,4 @@ void appendScoreboardDl(void);
         WORDS(D_800F9740++, 0xE7000000, 0);
     }
 }
+

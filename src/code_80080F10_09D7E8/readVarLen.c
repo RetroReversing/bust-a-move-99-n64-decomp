@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 /* identical to func_800441D8 in BATTLEZONE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800381F8 in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80032230 (matched), with its names changed by decompdecomp */
@@ -24,3 +24,4 @@
     }
     return value;
 }
+

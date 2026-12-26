@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 /* identical to func_80040FE0 in BATTLEZONE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to alSeqpSetVol in Armorines Project S. (local match library) (matched), with its names changed by decompdecomp */
 /* identical to alSeqpSetVol in All Star Baseball 99 (local match library) (matched), with its names changed by decompdecomp */
@@ -20,3 +20,4 @@ typedef struct {
     ev.type = 0xA;
     alEvtqPostEvent(seqp + 0x48, &ev, 0);
 }
+

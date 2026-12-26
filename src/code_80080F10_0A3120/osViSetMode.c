@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 /* identical to osViSetMode in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osViSetMode in TWINE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osViSetMode in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
@@ -26,3 +26,4 @@ extern void *viCurrControl;
   *((s32 *) (viCtx + 0xC)) = (s32) (*((s32 *) (((char *) (*modeField)) + 4)));
   restoreSavedInterrupts(savedInt, currentMode);
 }
+

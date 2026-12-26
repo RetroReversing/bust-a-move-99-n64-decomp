@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 #endif
 typedef struct { char pad[12]; s16 glyphX; s8 texU; s8 texV; s16 width; s16 height; } SmallGlyphSprite;
 M2C_UNK queueAtlasSprite(M2C_UNK *, s16, s16, s16, s32, s32);
-extern u8 fontGlyphTable[];
+extern u8 gFontGlyphTable[];
 extern u8 smallFontCharMap[];
 extern M2C_UNK smallGlyphSprite;
 
@@ -50,7 +50,7 @@ void drawSmallText(u8 *text, s16 x, s16 y, s16 arg3, s32 spriteParam) {
             if ((u32) ch < 0x40U) {
                 glyphIndex = *((s16)ch + smallFontCharMap);
                 if (glyphIndex != 0xFF) {
-                    glyph = (void *)((glyphIndex * 8)); glyph = (void *)((char *)glyph + (s32)(fontGlyphTable));
+                    glyph = (void *)((glyphIndex * 8)); glyph = (void *)((char *)glyph + (s32)(gFontGlyphTable));
                     word0 = (((FontGlyph *) glyph)->word0);
                     word1 = (((FontGlyph *) glyph)->word1);
                     (((SmallGlyphSprite *) (&smallGlyphSprite))->glyphX) = (s16) ((s16) (((s32) ((word1 & 0x100) << 0x10) >> 0x14) | ((u32) (word0 & 0x3FF) >> 6)));
@@ -65,3 +65,4 @@ void drawSmallText(u8 *text, s16 x, s16 y, s16 arg3, s32 spriteParam) {
         } while (ch != 0);
     }
 }
+

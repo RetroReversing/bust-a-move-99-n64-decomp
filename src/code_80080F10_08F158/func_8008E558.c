@@ -1,5 +1,5 @@
-#include "common_local_source_197568495940.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 typedef struct {
     u32 w0;
     u32 w1;
@@ -62,8 +62,8 @@ extern s32 D_800FB804;
 void emitTintCombineGfx(void);
 extern s32 D_800FA758;
 extern s32 D_800FA75C;
-extern u8 D_8007997B;
-extern u8 D_800FA750;
+extern u8 tintPending;
+extern u8 tintEnvAlpha;
 extern s16 D_800FA7D4;
 extern s32 D_800FA7D0;
 extern s32 D_800FBBC4;
@@ -76,7 +76,7 @@ void drawFramedPanel(s32, s32, s32, s32, Img5D *);
 void emitSpriteStripGfx(Img5D *, s32, s32);
 void func_8008FA04(Img5D *, s32, s32);
 
-/* Draws one sprite image as N64 display-list commands: clips it to the screen, picks the texture and palette, then emits either a tiled texture rectangle or a strip of rectangles. */ void func_8008E558(Img5D *img) {
+/* Draws one sprite image as N64 display-list commands: clips it to the screen, picks the texture and palette, then emits either a tiled texture rectangle or a strip of rectangles. */ /* Draws one sprite image as N64 display-list commands: clips it to the screen, picks the texture and palette, then emits either a tiled texture rectangle or a strip of rectangles. */ void func_8008E558(Img5D *img) {
     s32 tlut;
     u16 pal;
     s32 tx;
@@ -120,9 +120,9 @@ void func_8008FA04(Img5D *, s32, s32);
     x = img->x + D_800FB800;
     y0 = y = img->y + D_800FB804;
     if (img->flags & 0x40000000) {
-        D_800FA750 = (img->flags >> 22) & 0xC0;
-        if (D_800FA750 != 0) {
-            D_8007997B = 1;
+        tintEnvAlpha = (img->flags >> 22) & 0xC0;
+        if (tintEnvAlpha != 0) {
+            tintPending = 1;
         }
     }
     flips = img->flags & 0x800000;
@@ -262,3 +262,4 @@ void func_8008FA04(Img5D *, s32, s32);
     }
     emitTintCombineGfx();
 }
+

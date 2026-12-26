@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 /* identical to alSynAllocFX in A Bug's Life (local match library) (matched), with its names changed by decompdecomp */
 /* identical to alSynAllocFX in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80048BE0 in BATTLEZONE (local match library) (matched), with its names changed by decompdecomp */
@@ -34,3 +34,4 @@ M2C_UNK setFxFieldIfMode1(s32, M2C_UNK, s32);           /* extern */
     writeBusParam(M2C_FIELD(synth, s32 *, 0x30), 2, M2C_FIELD(synth, s32 *, 0x34) + fxOffset + 0x20);
     return M2C_FIELD(synth, s32 *, 0x34) + fxOffset + 0x20;
 }
+

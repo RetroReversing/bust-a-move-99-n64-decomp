@@ -1,8 +1,8 @@
-#include "common_local_source_197568496005.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 extern u16 pakMenuCursor;
-extern char pakMenuItemEnabled[];
+extern char gPakMenuItemEnabled[];
 
 /**
  * Name cursor advance locals
@@ -23,10 +23,11 @@ for (;;)
         (*__base_D_800FBBD8) = 0;
     }
     tries += 1;
-    __base_D_800FBBE8 = pakMenuItemEnabled;
+    __base_D_800FBBE8 = gPakMenuItemEnabled;
     if ((*((s16) (*__base_D_800FBBD8) + __base_D_800FBBE8) == 0)) { if ((tries < 0xD)) {
         continue;
     } }
 break;
 }
 }
+

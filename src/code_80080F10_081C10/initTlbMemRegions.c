@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 /* identical to initTlbMemRegions in South Park: Chef's L (matched), with its names changed by decompdecomp */
 /* identical to initTlbMemRegions in Asteroids Hyper 64 (local match library) (matched), with its names changed by decompdecomp */
 typedef struct { u32 start; u32 end; s32 flags; } MemRegion;

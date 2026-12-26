@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 /* identical to __cosf in BLUES BROTHERS 2000 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to __cosf in BASSMASTERS2000 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to __cosf in TWINE (local match library) (matched), with its names changed by decompdecomp */
@@ -3511,3 +3511,4 @@ int	exponentBits;
 
 	return ( zero.f );
 }
+

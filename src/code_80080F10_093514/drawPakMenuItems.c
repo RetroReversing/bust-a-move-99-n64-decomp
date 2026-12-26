@@ -1,11 +1,11 @@
-#include "common.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 extern void *pakMenuStrings[];
 extern s16 pakSavedSlot;
-extern s16 pakSlot;
+extern s16 pakSelectedPort;
 extern u8 D_800FBBD5;
 extern s16 pakMenuCursor;
-extern u8 pakMenuItemEnabled[];
+extern u8 gPakMenuItemEnabled[];
 extern u8 pakMenuItemCount;
 void setMenuFillColor(s32);
 void drawFillBar(s32, s32, s32);
@@ -26,7 +26,7 @@ void drawPakMenuItems(void)
 
   setMenuFillColor(0x03010301);
   firstLabel = pakMenuStrings[0];
-  if (pakSlot == pakSavedSlot)
+  if (pakSelectedPort == pakSavedSlot)
   {
     firstLabel[0xC] = 0x2A;
   }
@@ -35,11 +35,11 @@ void drawPakMenuItems(void)
     firstLabel[0xC] = 0;
   }
   ((u8 *) pakMenuStrings[0])[0xB] = D_800FBBD5 + 0x31;
-  if (pakMenuItemEnabled[pakMenuCursor] == 0)
+  if (gPakMenuItemEnabled[pakMenuCursor] == 0)
   {
     for (i = 0; i < 13; i++)
     {
-      if (pakMenuItemEnabled[i] != 0)
+      if (gPakMenuItemEnabled[i] != 0)
       {
         pakMenuCursor = i;
       }
@@ -50,7 +50,7 @@ void drawPakMenuItems(void)
   row = 0;
   for (i = 0; i < 13; i++)
   {
-    if (pakMenuItemEnabled[i] != 0)
+    if (gPakMenuItemEnabled[i] != 0)
     {
       textWidth = measureFontString(pakMenuStrings[i]);
       rowX = 0x140 - textWidth;

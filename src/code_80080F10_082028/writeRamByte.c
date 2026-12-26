@@ -1,5 +1,5 @@
-#include "common_local_source_197568495628.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 /* Partial candidate from function #137438953699 in project #32; rechecked locally. */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -23,3 +23,4 @@ typedef s32 M2C_UNK32;
     wordAddr = address & ~3;
     *(s32 *)wordAddr = (s32) ((*(s32 *)wordAddr & ~(0xFF << shift)) | ((value & 0xFF) << shift));
 }
+

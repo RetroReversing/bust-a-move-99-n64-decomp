@@ -1,5 +1,5 @@
-#include "common_local_source_197568495841.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 typedef struct {
     u32 type;
     u32 flags;
@@ -23,19 +23,20 @@ extern Task *audioTask;
 extern u8 audioUcodeBoot[];
 extern u8 audioUcodeBootEnd[];
 extern u8 data_8007ED20[];
-extern u8 D_80000430[];
-extern u8 D_802FF000[];
+extern u8 audioUcodeDataBase[];
+extern u8 audioOutputBuf[];
 extern u8 audioDlBuf[];
 
 /* Points the RSP task at the boot and main microcode, the ucode data, the output buffer (64-byte aligned) and the display list. */
-void setAudioTaskBuffers(void) {
-    Task *task = audioTask;
+/* Points the RSP task at the boot and main microcode, the ucode data, the output buffer (64-byte aligned) and the display list. */ void setAudioTaskBuffers(void) {
+    Task *rspTask = audioTask;
 
-    task->ucode_boot = (u64 *)audioUcodeBoot;
-    task->ucode_boot_size = data_8007ED20 - audioUcodeBoot;
-    task->ucode = (u64 *)audioUcodeBootEnd;
-    task->ucode_data = (u64 *)D_80000430;
-    task->output_buff = (u64 *)D_802FF000;
-    task->output_buff_size = (u64 *)(D_802FF000 + 0x1000);
-    task->data_ptr = (u64 *)audioDlBuf;
+    rspTask->ucode_boot = (u64 *)audioUcodeBoot;
+    rspTask->ucode_boot_size = data_8007ED20 - audioUcodeBoot;
+    rspTask->ucode = (u64 *)audioUcodeBootEnd;
+    rspTask->ucode_data = (u64 *)audioUcodeDataBase;
+    rspTask->output_buff = (u64 *)audioOutputBuf;
+    rspTask->output_buff_size = (u64 *)(audioOutputBuf + 0x1000);
+    rspTask->data_ptr = (u64 *)audioDlBuf;
 }
+

@@ -1,6 +1,6 @@
-#include "common.h"
-
-extern u8 D_8007997B;
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
+extern u8 tintPending;
 typedef union { struct { unsigned int w0; unsigned int w1; } words; long long force_structure_alignment; } Gfx;
 #ifndef _SHIFTL
 #define _SHIFTL(v, s, w) ((unsigned int)(((unsigned int)(v) & ((0x01 << (w)) - 1)) << (s)))
@@ -11,9 +11,9 @@ typedef union { struct { unsigned int w0; unsigned int w1; } words; long long fo
 #ifndef gRawWords
 #define gRawWords(pkt, a, b) { Gfx *_g = (Gfx *)(pkt); _g->words.w0 = (a); _g->words.w1 = (b); }
 #endif
-extern Gfx *gDisplayListPtr;
-extern u8 D_800FA750;
-extern s16 D_800FA7F4;
+extern Gfx *gDisplayListWritePtr;
+extern u8 tintEnvAlpha;
+extern s16 tintEnabled;
 
 /* Sets the RDP color combiner for tinting: a neutral 0x80 color uses the plain combiner, otherwise r/g/b are doubled and clamped to 0xFF and the tint combine mode is queued. */ void setTintCombine(s32 red, s32 green, s32 blue) {
     s32 redScaled;
@@ -24,13 +24,13 @@ extern s16 D_800FA7F4;
     redScaled = red;
     greenScaled = green;
     blueScaled = blue;
-    D_800FA7F4 = 0;
+    tintEnabled = 0;
     if (redScaled == 0x80 && greenScaled == redScaled && blueScaled == greenScaled) {
-        if (D_8007997B != 0) {
-            D_800FA7F4 = 1;
-            gRawWords(gDisplayListPtr++, 0xB900031D, 0x504240);
-            gRawWords(gDisplayListPtr++, 0xFB000000, D_800FA750);
-            gDPSetCombine(gDisplayListPtr++, 0xffd3ff, 0xFFA4FE7F);
+        if (tintPending != 0) {
+            tintEnabled = 1;
+            gRawWords(gDisplayListWritePtr++, 0xB900031D, 0x504240);
+            gRawWords(gDisplayListWritePtr++, 0xFB000000, tintEnvAlpha);
+            gDPSetCombine(gDisplayListWritePtr++, 0xffd3ff, 0xFFA4FE7F);
         }
     } else {
         redScaled = redScaled * 2;
@@ -45,14 +45,14 @@ extern s16 D_800FA7F4;
         if (blueScaled >= 0x100) {
             blueScaled = 0xFF;
         }
-        if (D_8007997B != 0) {
-            envAlpha = D_800FA750;
-            gRawWords(gDisplayListPtr++, 0xB900031D, 0x504240);
+        if (tintPending != 0) {
+            envAlpha = tintEnvAlpha;
+            gRawWords(gDisplayListWritePtr++, 0xB900031D, 0x504240);
         } else {
             envAlpha = 0xFF;
         }
-        D_800FA7F4 = 1;
-        gRawWords(gDisplayListPtr++, 0xFB000000, (redScaled << 24) | ((greenScaled & 0xFF) << 16) | ((blueScaled & 0xFF) << 8) | envAlpha);
-        gDPSetCombine(gDisplayListPtr++, 0x50d2a1, 0xFFA7FFFF);
+        tintEnabled = 1;
+        gRawWords(gDisplayListWritePtr++, 0xFB000000, (redScaled << 24) | ((greenScaled & 0xFF) << 16) | ((blueScaled & 0xFF) << 8) | envAlpha);
+        gDPSetCombine(gDisplayListWritePtr++, 0x50d2a1, 0xFFA7FFFF);
     }
 }

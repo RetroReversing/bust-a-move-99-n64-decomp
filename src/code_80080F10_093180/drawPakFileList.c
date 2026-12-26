@@ -1,5 +1,5 @@
-#include "common_local_source_197568495998.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 typedef struct { u32 file_size; u32 game_code; u16 company_code; u8 ext_name[4]; u8 game_name[16]; } OSPfsState;
 s32 isNB3ETag(u32);
 void drawPakNumberLabel(s32, s32, s32);
@@ -17,7 +17,7 @@ extern u8 D_8007CE1C[];
 extern s32 slotSkipFlags[];
 extern s32 pakFreeSpace[];
 extern OSPfsState pfsFileTable[];
-extern s16 pakSlot;
+extern s16 pakSelectedPort;
 extern u8 pakMenuFlag;
 extern u8 D_800FBC04;
 
@@ -63,7 +63,7 @@ extern u8 D_800FBC04;
         }
     }
     setTextPosition(0x40, 0x19A);
-    sprintf(freeSpaceText, D_8007CE1C, pakFreeSpace[pakSlot] >> 8, 0x40);
+    sprintf(freeSpaceText, D_8007CE1C, pakFreeSpace[pakSelectedPort] >> 8, 0x40);
     drawFontString(freeSpaceText, 0);
     if (D_800FBC04 == 0x10) {
         pakMenuFlag = 0;
@@ -71,3 +71,4 @@ extern u8 D_800FBC04;
         pakMenuFlag = 1;
     }
 }
+

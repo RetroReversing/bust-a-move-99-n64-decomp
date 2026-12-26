@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 typedef struct {
     u32 flags;
     s16 x, y;
@@ -12,9 +12,9 @@ typedef struct {
 void queueMenuSprite(void *sprite, s16 x, s16 y, s16 n, s32 param, s32 mode);
 void playSoundEffect(s32 id);
 extern s32 D_80136828;
-extern u8 slotDrawState;
-extern s16 slotFlags;
-extern s16 slotPair[];
+extern u8 slotScreenMode;
+extern s16 slotActiveMask;
+extern s16 playerSlotPick[];
 extern MenuSprite D_800B870C;
 extern MenuSprite *D_800B9ED4[];
 extern s16 D_800B9F08[];
@@ -27,7 +27,7 @@ void drawSlotMarks(s16 mask) {
     s16 y;
     s16 n;
 
-    if ((slotDrawState == 1 || slotDrawState == 3) && D_80136828 == 0) {
+    if ((slotScreenMode == 1 || slotScreenMode == 3) && D_80136828 == 0) {
         y = 0xA4;
     } else {
         y = 0xB4;
@@ -61,3 +61,4 @@ void drawSlotMarks(s16 mask) {
         }
     }
 }
+

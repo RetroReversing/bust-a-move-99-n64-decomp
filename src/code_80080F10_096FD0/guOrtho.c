@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 /* identical to guOrtho in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800495F0 in BATTLEZONE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to guOrtho in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
@@ -29,3 +29,4 @@ void guOrtho(void *m, float left, float right, float bottom, float top, float ne
     }
     guMtxF2L(projection, m);
 }
+

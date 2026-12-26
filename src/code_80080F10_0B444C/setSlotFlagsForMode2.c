@@ -1,11 +1,12 @@
-#include "common_local_source_197568496488.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
-extern s16 slotFlags;
+extern s16 slotActiveMask;
 extern s8 D_800ECDD4;
 
-/* Sets slotFlags to 3 when the slot mode global equals 2; otherwise leaves it unchanged. */ void setSlotFlagsForMode2(void) {
+/* Sets slotActiveMask to 3 when the slot mode global equals 2; otherwise leaves it unchanged. */ void setSlotFlagsForMode2(void) {
     if (D_800ECDD4 == 2) {
-        slotFlags = 3;
+        slotActiveMask = 3;
     }
 }
+

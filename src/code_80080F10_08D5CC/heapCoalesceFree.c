@@ -1,5 +1,5 @@
-#include "common_local_source_197568495911.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 extern const s32 heapSize;
 extern const s32 heapBlockSize;
 extern char *heapBase;
@@ -43,3 +43,4 @@ extern s32 heapFreeBytes;
         } while (walked < heapSize);
     }
 }
+

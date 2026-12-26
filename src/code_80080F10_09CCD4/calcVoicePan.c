@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 /* identical to func_800436C4 in BATTLEZONE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to calcVoicePan in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
 /* Computes a voice's stereo pan as 0..127 from its per-voice pan offset and the table entry's pan base; negative values clamp to 0 and values of 128 or more to 127. */ s32 calcVoicePan(void *voice, void *synth) {
@@ -14,3 +14,4 @@
     }
     return pan & 0xFF;
 }
+

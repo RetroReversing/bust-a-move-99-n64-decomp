@@ -1,5 +1,5 @@
-#include "common_local_source_197568495684.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 u32 readU32LE(void *p);
 u16 readLittleEndianU16(void *p);
 s32 getOffsetTableDelta(s32 *file, s16 index);

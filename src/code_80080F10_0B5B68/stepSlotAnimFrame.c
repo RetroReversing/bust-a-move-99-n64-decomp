@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 #endif
 
 void playSoundEffect1A(void); /* matched callee */
-extern u8 saveSlotInfo[];
+extern u8 padPressedBits[];
 extern M2C_UNK slotAnimFrame;
 
 /* Steps the animation frame of one save slot: bit 9 of its slot info counts the frame down (wrapping 0 to 7), and bit 8 counts it up (wrapping 7 to 0). */ void stepSlotAnimFrame(s32 slot) {
@@ -28,7 +28,7 @@ extern M2C_UNK slotAnimFrame;
     u8 decFrame;
     u8 incFrame;
 
-    if (((u32) *(s32 *)((slot * 4) + saveSlotInfo) >> 9) & 1) {
+    if (((u32) *(s32 *)((slot * 4) + padPressedBits) >> 9) & 1) {
         playSoundEffect1A();
         frameDec = (void *)(slot); frameDec = (void *)((char *)frameDec + (s32)(&slotAnimFrame));
         decFrame = *frameDec - 1;
@@ -37,7 +37,7 @@ extern M2C_UNK slotAnimFrame;
             *frameDec = 7;
         }
     }
-    if (((u32) *(s32 *)((slot * 4) + saveSlotInfo) >> 8) & 1) {
+    if (((u32) *(s32 *)((slot * 4) + padPressedBits) >> 8) & 1) {
         playSoundEffect1A();
         frameInc = (void *)(slot); frameInc = (void *)((char *)frameInc + (s32)(&slotAnimFrame));
         incFrame = *frameInc + 1;
@@ -47,3 +47,4 @@ extern M2C_UNK slotAnimFrame;
         }
     }
 }
+

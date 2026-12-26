@@ -1,8 +1,8 @@
-#include "common_local_source_197568495755.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 extern u8 soundTableA[];
 extern u8 soundTableB[];
-extern u8 soundChannelTable[];
+extern u8 soundChannelMap[];
 extern s8 *soundLists[];
 extern s16 soundChannelFlags[];
 extern s16 soundChannelOwner[];
@@ -24,9 +24,9 @@ void playSoundEffect(s16 id) {
     }
     if (id >= 300) {
         id -= 300;
-        channel = soundChannelTable[id] - 1;
+        channel = soundChannelMap[id] - 1;
     } else {
-        channel = soundChannelTable[id];
+        channel = soundChannelMap[id];
     }
     list = soundLists[id];
     if (list == NULL) {

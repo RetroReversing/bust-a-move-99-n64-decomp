@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 s32 __readVarLen(void *, u32);
 void __alCSeqGetTrackEvent(void *, u32, void *);
 /* Picks the active track whose next event comes soonest, fetches that event into event, and reads the delta to the track's following event. */

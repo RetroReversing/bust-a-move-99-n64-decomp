@@ -1,16 +1,16 @@
-#include "common_local_source_197568495700.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 typedef struct { u8 data[0x14]; } RenderSlot;
 typedef struct { u8 data[0x7D00]; } SlotDisplayList;
 extern void (*savedCallback)(RenderSlot *);
 extern u8 D_80001564[];
 extern s16 gPauseButtonMask;
 extern RenderSlot renderSlotTable[];
-extern s32 currentSlotIndex;
+extern s32 currentRenderSlot;
 extern SlotDisplayList slotDisplayLists[];
 extern s32 menuFrameCounter;
 extern u8 softResetArmed;
-extern u8 gMainJmpBuf[];
+extern u8 mainJmpBuf[];
 extern u8 D_800ECC68;
 extern u8 D_800ECC6A;
 extern u8 D_800ECC6F;
@@ -27,7 +27,7 @@ void flushRenderQueue(RenderSlot *);
 s32 recordTickStart(void);
 void setDisplayListBuffer(SlotDisplayList *);
 void resetRenderState(s32, s32, RenderSlot *);
-void func_80086998(void);
+void runPauseMenuFrame(void);
 void setSavedCallback(s32);
 void renderFrameSlots(void);
 void callResetSeqPlayback(void);
@@ -38,7 +38,7 @@ void noopResetState(void *, s32) __attribute__((noreturn));
     u8 padIndex;
 
     if (savedCallback != NULL) {
-        savedCallback(&renderSlotTable[currentSlotIndex]);
+        savedCallback(&renderSlotTable[currentRenderSlot]);
     }
     emptyFlushHook(0);
     menuFrameCounter++;
@@ -51,12 +51,12 @@ void noopResetState(void *, s32) __attribute__((noreturn));
     emptyFrameStepHook();
     emptyBufferHook(D_80001564);
     setScreenSize(0xA0, 0x7C);
-    setFillColor(0, 0, 0, &renderSlotTable[currentSlotIndex]);
-    flushRenderQueue(&renderSlotTable[currentSlotIndex]);
-    currentSlotIndex = recordTickStart();
-    setDisplayListBuffer(&slotDisplayLists[currentSlotIndex]);
-    resetRenderState(0, 0, &renderSlotTable[currentSlotIndex]);
-    func_80086998();
+    setFillColor(0, 0, 0, &renderSlotTable[currentRenderSlot]);
+    flushRenderQueue(&renderSlotTable[currentRenderSlot]);
+    currentRenderSlot = recordTickStart();
+    setDisplayListBuffer(&slotDisplayLists[currentRenderSlot]);
+    resetRenderState(0, 0, &renderSlotTable[currentRenderSlot]);
+    runPauseMenuFrame();
     if (softResetArmed != 0) {
         for (padIndex = 0; padIndex < 2; padIndex++) {
             if (((padButtons[padIndex] >> 5) & 1) && ((padButtons[padIndex] >> 4) & 1) && ((padButtons[padIndex] >> 13) & 1) && ((padButtons[padIndex] >> 12) & 1)) {
@@ -65,8 +65,9 @@ void noopResetState(void *, s32) __attribute__((noreturn));
                 softResetArmed = 0;
                 renderFrameSlots();
                 callResetSeqPlayback();
-                noopResetState(gMainJmpBuf, 1);
+                noopResetState(mainJmpBuf, 1);
             }
         }
     }
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 /* identical to osSetEventMesg in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
 s32 saveAndDisableInterrupts();
 void restoreSavedInterrupts(s32);
@@ -19,3 +19,4 @@ void osSetEventMesg(s32 event, s32 msg0, s32 msg1)
   *((s32 *) (((char *) eventEntry) + 4)) = msg1;
   restoreSavedInterrupts(savedIntMask);
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 /* identical to altRandNext (matched), with its names changed by decompdecomp */
 /* Draft from identical target nextRandom, retargeted and judged independently. */
 /* Draft from identical target nextSecondaryRandom, retargeted and judged independently. */
@@ -15,3 +15,4 @@ extern u32 randomSeed;
     randomSeed = storedSeed;
     return (storedSeed >> 0x10) | (nextSeed << 0x10);
 }
+

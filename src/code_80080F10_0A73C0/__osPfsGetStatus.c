@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 /* identical to __osPfsGetStatus in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
 extern s8 D_800A3B34;
 extern u8 __osContPifRamQuery[];
@@ -30,3 +30,4 @@ s32 osRecvMesg(s32, void *, s32);
     }
     return dmaResult;
 }
+

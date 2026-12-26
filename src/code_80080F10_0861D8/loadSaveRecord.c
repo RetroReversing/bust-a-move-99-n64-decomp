@@ -1,6 +1,6 @@
-#include "common.h"
-
-extern u8 saveHeader[];
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
+extern u8 gSaveHeader[];
 extern u8 D_800D1030[];
 extern u16 movingLayerOffsetY;
 extern u16 showMovingLayer;
@@ -30,15 +30,15 @@ u8 *memcpy(u8 *, u8 *, s32);
 /* Loads the save record from two checksummed blocks: returns 1 if none exists, 0 on success, -1 on read error, -2 on checksum mismatch. */ s32 loadSaveRecord(void) {
     s32 storedChecksum;
 
-    if (readSaveRecord((s32) saveHeader, 0x80, 0) != 0) {
+    if (readSaveRecord((s32) gSaveHeader, 0x80, 0) != 0) {
         return -1;
     }
-    storedChecksum = *(s32 *)(saveHeader + 0x7C);
-    *(s32 *)(saveHeader + 0x7C) = 0;
-    if (storedChecksum != crc32(saveHeader, 0x80)) {
+    storedChecksum = *(s32 *)(gSaveHeader + 0x7C);
+    *(s32 *)(gSaveHeader + 0x7C) = 0;
+    if (storedChecksum != crc32(gSaveHeader, 0x80)) {
         return -2;
     }
-    if (saveHeader[0] == 0) {
+    if (gSaveHeader[0] == 0) {
         return 1;
     }
     if (readSaveRecord((s32) D_800D1030, 0x180, 0x80) != 0) {
@@ -72,3 +72,4 @@ u8 *memcpy(u8 *, u8 *, s32);
     D_800DFB04 = *(u8 *)(D_800D1030 + 0x15E);
     return 0;
 }
+

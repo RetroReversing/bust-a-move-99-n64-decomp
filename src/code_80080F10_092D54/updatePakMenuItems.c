@@ -1,5 +1,5 @@
-#include "common_local_source_197568495994.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 void scanPakSlots(void);
 extern void *pakMenuItemLabels[];
 extern u8 D_80079A80[];
@@ -10,13 +10,13 @@ extern u8 D_80079B00[];
 extern u8 D_80079B28[];
 extern s32 pakFreeSpace[];
 extern u8 pakScanCount;
-extern s16 pakSlot;
+extern s16 pakSelectedPort;
 extern s16 pakMenuScreen;
-extern u8 pakMenuItemEnabled[];
+extern u8 gPakMenuItemEnabled[];
 extern u8 pakScanFound;
 
 /* Resets the pak menu to its first screen and sets the labels and enable flag for the menu's three extra options, depending on whether the pak is full or nearly full. */ void updatePakMenuItems(void) {
-    u8 *enabled = pakMenuItemEnabled;
+    u8 *enabled = gPakMenuItemEnabled;
 
     enabled[2] = 0;
     pakMenuItemLabels[2] = pakMenuItemLabels[3] = pakMenuItemLabels[4] = NULL;
@@ -29,7 +29,7 @@ extern u8 pakScanFound;
             pakMenuItemLabels[4] = D_80079ACC;
             return;
         }
-        if ((pakFreeSpace[pakSlot] >> 8) < 0x40) {
+        if ((pakFreeSpace[pakSelectedPort] >> 8) < 0x40) {
             pakMenuItemLabels[2] = D_80079AE4;
             pakMenuItemLabels[3] = D_80079B00;
             pakMenuItemLabels[4] = D_80079B28;
@@ -38,3 +38,4 @@ extern u8 pakScanFound;
     }
     enabled[2] = 1;
 }
+

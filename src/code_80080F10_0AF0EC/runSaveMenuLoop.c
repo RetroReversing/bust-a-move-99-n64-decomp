@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 void resetFileLoadState(void);
 s32 endFrame();
 s32 setOverlayShade(s32);
@@ -10,7 +10,7 @@ s32 drawSaveMenuCursor(s16);
 s32 onSaveSlotDraw(s16);
 s16 stepSaveSlotCursor(s16, s16, s32);
 extern s16 (*saveMenuHandlers[])(s32);
-extern u32 saveSlotInfo[];
+extern u32 padPressedBits[];
 extern u8 D_800DE16B, D_800E31E0, D_800E5A09, D_800ECD81, D_800ECDCA;
 extern s16 D_800E5BCA, saveMenuCursorCol, saveMenuRow, D_801367BA, saveMenuScreen, D_801367C2, D_801367C4, D_801367C8, saveMenuItem;
 typedef struct { s8 m0; s8 m1; } BytePair;
@@ -51,7 +51,7 @@ void runSaveMenuLoop(void) {
         if (saveMenuScreen != 0) {
             continue;
         }
-        if ((saveSlotInfo[lastSlot] >> 14) & 1) {
+        if ((padPressedBits[lastSlot] >> 14) & 1) {
             break;
         }
         cursor = stepSaveSlotCursor(cursor, 5, lastSlot);

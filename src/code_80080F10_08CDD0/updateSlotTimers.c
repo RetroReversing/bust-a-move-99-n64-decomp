@@ -1,5 +1,5 @@
-#include "common_local_source_197568495901.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -19,8 +19,8 @@ extern f32 m2c_fbits;
 
 extern u8 gStatusLabelOffset;
 extern u8 D_800F9FCC;
-extern u8 slotTimer[];
-extern u16 slotCounter[];
+extern u8 slotTimers[];
+extern u16 padSlotCounter[];
 extern u8 padSlotState[];
 extern u8 pakInitPending[];
 extern u8 slotActive[];
@@ -42,11 +42,12 @@ block_4:
             state = padSlotState[slot];
             do { if ((state == 0) || (state == 5)) {
                 if (countEnabled != 0) {
-                    *(u16 *)(&slotCounter[slot]) += counterStep;
+                    *(u16 *)(&padSlotCounter[slot]) += counterStep;
                 }
             } else {
-                slotTimer[slot] += timerStep;
+                slotTimers[slot] += timerStep;
             } } while (0);
         }
     }
 }
+

@@ -1,5 +1,5 @@
-#include "common_local_source_197568495894.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -18,7 +18,7 @@ M2C_UNK waitForVsync();                            /* extern */
 M2C_UNK readContBlock(void *);                      /* extern */
 M2C_UNK readControllerPakBlock(void *);                      /* extern */
 M2C_UNK osMotorInit(M2C_UNK *, void *, s32);        /* extern */
-extern M2C_UNK contMsgQueue;
+extern M2C_UNK gContMsgQueue;
 extern M2C_UNK pfsStates;
 
 /* Probes controller pak slot `slot`: reads 0x78 blocks from the slot's first 26-byte record with a vsync wait after each, then reads three blocks from its 104-byte record. */
@@ -27,7 +27,7 @@ void pakProbeSlot(s32 slot) {
     s32 var_s2;
     void *temp_s0_2;
 
-    osMotorInit(&contMsgQueue, (temp_s0 = slot * 26) + &pfsStates, slot);
+    osMotorInit(&gContMsgQueue, (temp_s0 = slot * 26) + &pfsStates, slot);
     var_s2 = 0;
     do {
         readControllerPakBlock(temp_s0 + &pfsStates);
@@ -36,9 +36,9 @@ void pakProbeSlot(s32 slot) {
     } while (var_s2 < 0x78);
     { waitForVsync(); }
     temp_s0_2 = (void *)((slot * 0x68)); temp_s0_2 = (void *)((char *)temp_s0_2 + (s32)(&pfsStates));
-    osMotorInit(&contMsgQueue, temp_s0_2, slot);
+    osMotorInit(&gContMsgQueue, temp_s0_2, slot);
     readContBlock(temp_s0_2);
-    osMotorInit(&contMsgQueue, temp_s0_2, slot);
+    osMotorInit(&gContMsgQueue, temp_s0_2, slot);
     readContBlock(temp_s0_2);
     readContBlock(temp_s0_2);
 }

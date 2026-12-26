@@ -1,10 +1,10 @@
-#include "common.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 /* identical to func_801048AC in Frogger2 (matched), with its names changed by decompdecomp */
 /* identical to func_8003E32C in BATTLEZONE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to sendServiceCommand in Asteroids Hyper 64 (local match library) (matched), with its names changed by decompdecomp */
-extern s32 D_80000EF4;
-extern u8 driveRequestQueue[];
+extern s32 ddEndSessionFlag;
+extern u8 driveRequestMesgQueue[];
 extern u8 driveReplyQueue[];
 s32 nameLengthWithNul(void);
 void osSendMesg(void *, void *, s32);
@@ -30,14 +30,14 @@ typedef struct {
     s32 result;
     s32 irqMask;
 
-    if (D_80000EF4 == 2) {
+    if (ddEndSessionFlag == 2) {
         msg.handle = 0;
         msg.command = 0x80000707;
         msg.handle2 = objHandle;
         msg.dst = destId;
         msg.unk18 = param;
         msg.reply = driveReplyQueue;
-        osSendMesg(driveRequestQueue, &msg, 1);
+        osSendMesg(driveRequestMesgQueue, &msg, 1);
         osRecvMesg(driveReplyQueue, &result, 1);
     } else {
         irqMask = disableInterrupts();
@@ -46,3 +46,4 @@ typedef struct {
     }
     return result;
 }
+

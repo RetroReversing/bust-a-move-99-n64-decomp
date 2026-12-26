@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 typedef struct {
     u32 w0;
     u32 w1;
@@ -11,7 +11,7 @@ typedef struct {
     s16 x8, xA, xC, xE;
 } Spr5D;
 
-extern Gfx *gDisplayListPtr;
+extern Gfx *gDisplayListWritePtr;
 void emitTintCombineGfx(void);
 
 s32 framebufferPixelAddr(s32, s32);
@@ -58,22 +58,22 @@ void drawTintedSprite(Spr5D *s) {
         palTexY = (s->palSel & 0x10) << 4;
         tlutAddr = framebufferPixelAddr(s->xC, s->xE);
         texAddr = framebufferPixelAddr(palTexX, palTexY);
-        WORDS(gDisplayListPtr++, 0xFD4803FF, texAddr);
-        WORDS(gDisplayListPtr++, 0xF5482000, 0x07000000);
-        WORDS(gDisplayListPtr++, 0xE6000000, 0);
-        WORDS(gDisplayListPtr++, 0xF4000000, 0x071FE03C);
-        WORDS(gDisplayListPtr++, 0xE7000000, 0);
-        WORDS(gDisplayListPtr++, 0xF5402000, 0);
-        WORDS(gDisplayListPtr++, 0xF2000000, 0x003FC03C);
-        WORDS(gDisplayListPtr++, 0xFD100000, tlutAddr);
-        WORDS(gDisplayListPtr++, 0xE8000000, 0);
-        WORDS(gDisplayListPtr++, 0xF5000100, 0x07000000);
-        WORDS(gDisplayListPtr++, 0xE6000000, 0);
-        WORDS(gDisplayListPtr++, 0xF0000000, 0x0703C000);
-        WORDS(gDisplayListPtr++, 0xE7000000, 0);
+        WORDS(gDisplayListWritePtr++, 0xFD4803FF, texAddr);
+        WORDS(gDisplayListWritePtr++, 0xF5482000, 0x07000000);
+        WORDS(gDisplayListWritePtr++, 0xE6000000, 0);
+        WORDS(gDisplayListWritePtr++, 0xF4000000, 0x071FE03C);
+        WORDS(gDisplayListWritePtr++, 0xE7000000, 0);
+        WORDS(gDisplayListWritePtr++, 0xF5402000, 0);
+        WORDS(gDisplayListWritePtr++, 0xF2000000, 0x003FC03C);
+        WORDS(gDisplayListWritePtr++, 0xFD100000, tlutAddr);
+        WORDS(gDisplayListWritePtr++, 0xE8000000, 0);
+        WORDS(gDisplayListWritePtr++, 0xF5000100, 0x07000000);
+        WORDS(gDisplayListWritePtr++, 0xE6000000, 0);
+        WORDS(gDisplayListWritePtr++, 0xF0000000, 0x0703C000);
+        WORDS(gDisplayListWritePtr++, 0xE7000000, 0);
     }
     setTintCombine(s->x3, s->x4, s->x5);
-    TEXRECT(gDisplayListPtr++, s->x8 << 2, s->xA << 2, (s->x8 + 8) << 2, (s->xA + 8) << 2, 0, s->texS << 5,
+    TEXRECT(gDisplayListWritePtr++, s->x8 << 2, s->xA << 2, (s->x8 + 8) << 2, (s->xA + 8) << 2, 0, s->texS << 5,
             s->texT << 5, 1 << 10, 1 << 10);
     emitTintCombineGfx();
 }

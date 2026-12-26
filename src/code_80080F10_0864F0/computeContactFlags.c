@@ -1,5 +1,5 @@
-#include "common_local_source_197568495718.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 /* Builds the 8-bit contact flag mask for one slot into outFlags. stateA and stateB are the two
  * 32-bit state words; mode selects which bits of each word feed which flag (0-3, default case). */
 void computeContactFlags(u32 *stateA, u32 *stateB, u8 *outFlags, s16 mode) {

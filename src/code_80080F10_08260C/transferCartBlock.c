@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 typedef struct { u32 start; u32 end; s32 flags; } MemRegion;
 u32 readRomWord(s32);
 s32 initTlbMemRegions();

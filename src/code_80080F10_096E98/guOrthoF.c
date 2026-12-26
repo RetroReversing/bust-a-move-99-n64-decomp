@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 void guMtxIdentF(f32 (*)[4]);
 
 /* Builds an orthographic projection matrix in m for the box left..right, bottom..top, near..far, then multiplies every entry by scale. */
@@ -20,3 +20,4 @@ void guOrthoF(f32 m[4][4], f32 left, f32 right, f32 bottom, f32 top, f32 near, f
         }
     }
 }
+

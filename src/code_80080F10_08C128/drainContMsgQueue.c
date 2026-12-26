@@ -1,5 +1,5 @@
-#include "common_local_source_197568495884.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -15,20 +15,21 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK osRecvMesg(M2C_UNK *, M2C_UNK *, M2C_UNK);  /* extern */
-extern M2C_UNK contMsgQueue;
+extern M2C_UNK gContMsgQueue;
 extern M2C_UNK contMsgBuf;
 extern s8 padReadStarted;
 
-void drainContMsgQueue(void) {
-    M2C_UNK * __base_D_800FA0E8;
-    __base_D_800FA0E8 = &contMsgQueue; do { } while (0);
-    if (M2C_FIELD(__base_D_800FA0E8, s32 *, 8) != 0) {
+/* Receives every pending controller message without blocking, then clears padReadStarted. */ void drainContMsgQueue(void) {
+    M2C_UNK * queue;
+    queue = &gContMsgQueue; do { } while (0);
+    if (M2C_FIELD(queue, s32 *, 8) != 0) {
         {
-        M2C_UNK * __base_D_800FA0E8_loop = __base_D_800FA0E8;
+        M2C_UNK * queueCursor = queue;
         do {
-            osRecvMesg(__base_D_800FA0E8_loop, &contMsgBuf, 1);
-        } while (M2C_FIELD(__base_D_800FA0E8_loop, s32 *, 8) != 0);
+            osRecvMesg(queueCursor, &contMsgBuf, 1);
+        } while (M2C_FIELD(queueCursor, s32 *, 8) != 0);
         }
     }
     padReadStarted = 0;
 }
+

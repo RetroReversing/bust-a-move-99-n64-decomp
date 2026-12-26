@@ -1,5 +1,5 @@
-#include "common_local_source_197568495734.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 extern u8 padBitToPlayer[];
 extern s32 (*D_80003628)(void);
 extern s16 gMenuMode;
@@ -9,7 +9,7 @@ extern s16 gMenuReturnMode;
 extern s16 gMenuSelectedPlayer;
 extern s16 gPauseButtonMask;
 extern u8 frameBufferSetFlag;
-extern u32 saveSlotInfo[4];
+extern u32 padPressedBits[4];
 extern u32 padButtons[4];
 extern u32 D_800D1248[4];
 extern s16 movingLayerOffsetY;
@@ -36,17 +36,17 @@ s32 (*getSavedCallback(void))(void);
 void playSlotSound(void);
 void playSoundEffect1A(void);
 void seqFinishIfPending(void);
-void func_800867B4(void);
+void drawGlyphColumn(void);
 void checkPauseButton(void);
 void initControllerPaks(void);
 s32 queueSpriteTables(void);
 
-#define PRESSED(bit) ((saveSlotInfo[gMenuSelectedPlayer - 1] >> (bit)) & 1)
+#define PRESSED(bit) ((padPressedBits[gMenuSelectedPlayer - 1] >> (bit)) & 1)
 #define HELD(bit) ((padButtons[gMenuSelectedPlayer - 1] >> (bit)) & 1)
 #define REPEAT(bit) ((D_800D1248[gMenuSelectedPlayer - 1] >> (bit)) & 1)
 
 /* Runs the pause menu one frame: opening it, its three entries, moving the picture by pad, and the quit question. */
-void func_80086998(void) {
+/* Runs the pause menu one frame: opening it, its entries, moving the picture by pad, and the quit question. */ void func_80086998(void) {
     s16 pressed;
 
     if (D_800DE169 != 0 || D_800DE170 != 0) {
@@ -66,22 +66,22 @@ void func_80086998(void) {
                 }
                 spriteRecordCount = 0;
                 menuRecordCount = 0;
-            } else if ((gPauseButtonMask & 1) && ((saveSlotInfo[0] >> 12) & 1)) {
+            } else if ((gPauseButtonMask & 1) && ((padPressedBits[0] >> 12) & 1)) {
                 D_800DDC6E = 1;
                 spriteRecordCount = 0;
                 menuRecordCount = 0;
                 gMenuMode++;
-            } else if ((gPauseButtonMask & 2) && ((saveSlotInfo[1] >> 12) & 1)) {
+            } else if ((gPauseButtonMask & 2) && ((padPressedBits[1] >> 12) & 1)) {
                 D_800DDC6E = 2;
                 spriteRecordCount = 0;
                 menuRecordCount = 0;
                 gMenuMode++;
-            } else if ((gPauseButtonMask & 4) && ((saveSlotInfo[2] >> 12) & 1)) {
+            } else if ((gPauseButtonMask & 4) && ((padPressedBits[2] >> 12) & 1)) {
                 D_800DDC6E = 3;
                 spriteRecordCount = 0;
                 menuRecordCount = 0;
                 gMenuMode++;
-            } else if ((gPauseButtonMask & 8) && ((saveSlotInfo[3] >> 12) & 1)) {
+            } else if ((gPauseButtonMask & 8) && ((padPressedBits[3] >> 12) & 1)) {
                 D_800DDC6E = 4;
                 spriteRecordCount = 0;
                 menuRecordCount = 0;
@@ -111,7 +111,7 @@ void func_80086998(void) {
             gMenuMode = 4;
         case 4:
             seqFinishIfPending();
-            func_800867B4();
+            drawGlyphColumn();
             pressed = gPadButtonsPressed & gPauseButtonMask;
             if (pressed != 0) {
                 D_800DDC6E = pressed;
@@ -271,3 +271,4 @@ void func_80086998(void) {
         gMenuSelectedPlayer = 0;
     }
 }
+

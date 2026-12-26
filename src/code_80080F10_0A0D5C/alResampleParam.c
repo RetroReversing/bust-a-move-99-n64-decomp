@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 /* identical to alResampleParam in monopoly (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8001ED2C in MORTAL KOMBAT 4 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to alResampleParam in O.D.T (local match library) (matched), with its names changed by decompdecomp */
@@ -138,3 +138,4 @@ s32 alResampleParam(AlResample *resample, s32 param, ParamWord value) {
     }
     return 0;
 }
+

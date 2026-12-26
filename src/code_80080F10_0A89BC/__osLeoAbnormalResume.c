@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 /* identical to __osLeoAbnormalResume in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
 extern s32 leoIntrFlags;
 extern u8 D_800FB64C[];
@@ -37,3 +37,4 @@ extern void __osLeoResume(void);
   *(volatile u32 *)0xA4600010 = 2;
   leoIntrFlags |= 0x100401;
 }
+

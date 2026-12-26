@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 /* identical to pfsBuildInodeCache in A Bug's Life (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8003D07C in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
 /* identical to pfsBuildInodeCache in Asteroids Hyper 64 (local match library) (matched), with its names changed by decompdecomp */
@@ -5424,3 +5424,4 @@ s32 pfsCountInodePageCopies(OSPfs* pfs, __OSInodeUnit fpage, __OSInodeCache* cac
     }
     return 0;
 }
+

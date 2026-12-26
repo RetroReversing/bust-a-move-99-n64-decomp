@@ -1,16 +1,16 @@
-#include "common.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 extern u8 gStatusValueA;
 extern u8 D_800BB46C[];
-extern u8 savePromptCursorSlot0;
-extern u8 savePromptCursorSlot1;
+extern u8 savePromptCursor0;
+extern u8 savePromptCursor1;
 extern u8 D_800E322A;
 extern u8 D_800E322B;
 extern u8 savePromptMode;
 extern u8 gStatusLabelOffset;
 extern u8 gUseAltStatusValue;
 extern u8 slotActive[];
-extern u8 scoreLow;
+extern u8 scoreLowByte;
 extern u8 slotAnimFrame[];
 extern u8 saveSlotState[];
 extern u8 saveSlotOption[];
@@ -25,8 +25,8 @@ void assignPlayerSlotValues(void) {
     s32 freeSlot;
     u16 pick;
 
-    savePromptCursorSlot0 = D_800BB46C[slotAnimFrame[0]];
-    savePromptCursorSlot1 = D_800BB46C[slotAnimFrame[1]];
+    savePromptCursor0 = D_800BB46C[slotAnimFrame[0]];
+    savePromptCursor1 = D_800BB46C[slotAnimFrame[1]];
     D_800E322A = D_800BB46C[slotAnimFrame[2]];
     D_800E322B = D_800BB46C[slotAnimFrame[3]];
     savePromptMode = 0;
@@ -56,10 +56,10 @@ void assignPlayerSlotValues(void) {
         slotAnimFrame[freeSlot] = pick;
         switch (freeSlot) {
         case 0:
-            savePromptCursorSlot0 = D_800BB46C[pick];
+            savePromptCursor0 = D_800BB46C[pick];
             break;
         case 1:
-            savePromptCursorSlot1 = D_800BB46C[pick];
+            savePromptCursor1 = D_800BB46C[pick];
             break;
         case 2:
             D_800E322A = D_800BB46C[pick];
@@ -71,6 +71,6 @@ void assignPlayerSlotValues(void) {
     }
     gStatusLabelOffset &= 1;
     if (gUseAltStatusValue != 0) {
-        scoreLow = gStatusValueA;
+        scoreLowByte = gStatusValueA;
     }
 }

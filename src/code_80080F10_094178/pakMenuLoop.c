@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 void presentMenuFrame(void);
 void drawCursorFrame(void);
 void drawMenuScreenFrames(void);
@@ -16,16 +16,16 @@ void remountPakSlot();
 void updatePakSlotStatus();
 void drawHighScoreTable();
 void pollPakSlot();
-extern s16 pakMenuDefaultCursor;
+extern s16 pakMenuState;
 extern s16 pakMenuMode;
 extern s16 pakMenuScreen;
 extern s16 pakWaitFrames;
 extern s16 pakMenuRestoreState;
-extern s8 pakWaitPending;
+extern s8 pakMountWaitActive;
 extern u8 pakMenuDone;
 
 /* Runs the controller pak menu until the user picks Exit. Each frame it polls the pads and pak slot, handles input and
- * draws the screen. pakMenuDefaultCursor is the menu state: 0 updates the active slot, 3 counts down a wait, 4 draws the
+ * draws the screen. pakMenuState is the menu state: 0 updates the active slot, 3 counts down a wait, 4 draws the
  * highlight. */
 void pakMenuLoop(void) {
     pakMenuScreen = 8;
@@ -41,7 +41,7 @@ void pakMenuLoop(void) {
         handlePakMenuInput();
         pollPakSlot();
         updatePakSlotStatus();
-        switch (pakMenuDefaultCursor) {
+        switch (pakMenuState) {
         case 1:
         case 2:
             break;
@@ -50,9 +50,9 @@ void pakMenuLoop(void) {
             break;
         case 3:
             if (--pakWaitFrames == 0) {
-                pakMenuDefaultCursor = pakMenuRestoreState;
+                pakMenuState = pakMenuRestoreState;
                 pakMenuMode = 0;
-                pakWaitPending = 0;
+                pakMountWaitActive = 0;
             }
             break;
         case 4:
