@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_9dc408744dc63186c500.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to alAuxBusNew in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
 /* identical to alAuxBusNew in BLUES BROTHERS 2000 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800459D0 in BATTLEZONE (local match library) (matched), with its names changed by decompdecomp */
@@ -31,4 +31,3 @@ void alAuxBusNew(void *bus, s32 arg1, s32 arg2) {
     M2C_FIELD(bus, s32 *, 0x18) = arg2;
     M2C_FIELD(bus, s32 *, 0x1C) = arg1;
 }
-

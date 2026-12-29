@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_9dc408744dc63186c500.h"
-#line 1 "func.c"
+#include "common_local_source_197568496554.h"
+
 extern u8 D_800ECFEC;
 extern u32 D_800D1228;
 extern u32 D_800D122C;
@@ -160,4 +160,3 @@ extern u8 D_800DFB04;
         break;
     }
 }
-

@@ -1,7 +1,7 @@
-#include "decompdecomp_sync_9dc408744dc63186c500.h"
-#line 1 "func.c"
+#include "common.h"
+
 extern u8 gStatusRow0Y;
-extern u8 gStatusRow1Y;
+extern u8 statusRow1Y;
 extern u8 gStatusValueA;
 extern s32 gStatusLabels[];
 extern u8 gStatusLabelOffset;
@@ -26,7 +26,7 @@ s32 __repair_phase_temp_s0;
         formatTwoDigits(scoreLowByte, (s8 *)&valueText);
         labelIndex = 12;
     }
-    __repair_phase_temp_s0 = gStatusRow1Y + 0x84;
+    __repair_phase_temp_s0 = statusRow1Y + 0x84;
     drawGlyphText(0x90, __repair_phase_temp_s0, gStatusLabels[labelIndex], 0, 2);
     drawGlyphText(0xB0, __repair_phase_temp_s0, (s32)&valueText, 1, 1);
 }

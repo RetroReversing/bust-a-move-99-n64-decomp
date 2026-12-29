@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_9dc408744dc63186c500.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to alSavePull in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
 /* identical to alSavePull in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
 /* identical to alSavePull in V-RALLY (matched), with its names changed by decompdecomp */
@@ -7502,4 +7502,3 @@ s32 alSaveParam(void *filter, s32 paramID, void *param);
     {	Acmd *_a = (Acmd *) cmd++ ;	_a->words.w0 = ((unsigned int) (((unsigned int)( 6  ) & ((0x01 << (  8 )) - 1)) << (  24 ))) ;	_a->words.w1 = (unsigned int)(  saveFilter->dramout );	} ;
     return cmd;
 }
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_9dc408744dc63186c500.h"
-#line 1 "func.c"
+#include "common_local_source_197568496054.h"
+
 extern u16 huffFreq[];
 extern s16 huffParent[];
 extern s16 huffSon[];
@@ -42,4 +42,3 @@ void huffRebuildTree(void) {
         }
     }
 }
-

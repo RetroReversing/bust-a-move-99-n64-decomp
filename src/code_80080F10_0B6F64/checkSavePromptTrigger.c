@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_9dc408744dc63186c500.h"
-#line 1 "func.c"
+#include "common_local_source_197568496535.h"
+
 extern u32 padPressedBits;
 extern u32 saveSlotInfo2;
 extern s8 savePromptActive;

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_9dc408744dc63186c500.h"
-#line 1 "func.c"
+#include "common.h"
+
 s32 resetFileLoadState();
 s32 noopCallback();
 s32 renderFrameSlots();
@@ -99,4 +99,3 @@ extern u8 func_800B23D4[];
     }
     return 3;
 }
-

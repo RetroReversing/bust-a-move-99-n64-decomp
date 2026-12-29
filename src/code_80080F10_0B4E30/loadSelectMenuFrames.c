@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_9dc408744dc63186c500.h"
-#line 1 "func.c"
+#include "common_local_source_197568496500.h"
+
 typedef struct { s16 a; s16 b; s16 w; s16 h; } SpriteDef;
 s32 loadImageFile();
 s32 heapAlloc();
@@ -22,4 +22,3 @@ void loadSelectMenuFrames(void) {
     }
     heapFree(frameBuf);
 }
-

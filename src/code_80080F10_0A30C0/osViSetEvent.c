@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_9dc408744dc63186c500.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to osViSetEvent in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800BA250 in ALL STAR TENNIS '99 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osViSetEvent in TWINE (local match library) (matched), with its names changed by decompdecomp */
@@ -31,4 +31,3 @@ extern void *viCurrControl;
     M2C_FIELD(viCurrControl, s16 *, 2) = retraceCount;
     restoreSavedInterrupts(saved);
 }
-

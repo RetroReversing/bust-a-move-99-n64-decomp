@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_9dc408744dc63186c500.h"
-#line 1 "func.c"
+#include "common.h"
+
 void playSoundEffect(s32 id);
 void onSaveToggleOn(void);
 void emptySaveToggleOff(void);
@@ -113,4 +113,3 @@ if (saveMenuRow == -1 || saveMenuRow == 0) { updateSavePromptSounds(-1, -1);
     }
     return result;
 }
-

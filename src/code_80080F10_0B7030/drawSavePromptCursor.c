@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_9dc408744dc63186c500.h"
-#line 1 "func.c"
+#include "common.h"
+
 extern u8 savePromptSlot;
 extern u8 savePromptCursor0;
 extern u8 savePromptCursor1;
@@ -8,8 +8,8 @@ extern s16 curPosY;
 extern s16 cursorFacing;
 extern s16 savePromptCellClut[];
 extern s16 savePromptCellFrame[];
-extern s16 savePromptCellFlip[];
-extern s16 savePromptCellX[][2];
+extern s16 savePromptCellFlipFlags[];
+extern s16 savePromptCellOffsetX[][2];
 void queueFrameSprite(s16, s16, s16, s16, s16, s16, s16);
 
 /* Draws the save prompt cursor sprite for the selected cell; cell 11 also draws two companion sprites (13 and 14). */ void drawSavePromptCursor(void) {
@@ -21,9 +21,8 @@ void queueFrameSprite(s16, s16, s16, s16, s16, s16, s16);
         cellIndex = savePromptCursor1;
     }
     if (cellIndex == 11) {
-        queueFrameSprite(savePromptCellFrame[14], curPosX + savePromptCellX[14][cursorFacing], curPosY - 1, 0, savePromptCellFlip[14] ^ cursorFacing, savePromptCellClut[14], curPosY - 1 + 0x1F4);
-        queueFrameSprite(savePromptCellFrame[13], curPosX + savePromptCellX[13][cursorFacing], curPosY - 1, 0, savePromptCellFlip[13] ^ cursorFacing, savePromptCellClut[13], curPosY - 1 + 0x1F4);
+        queueFrameSprite(savePromptCellFrame[14], curPosX + savePromptCellOffsetX[14][cursorFacing], curPosY - 1, 0, savePromptCellFlipFlags[14] ^ cursorFacing, savePromptCellClut[14], curPosY - 1 + 0x1F4);
+        queueFrameSprite(savePromptCellFrame[13], curPosX + savePromptCellOffsetX[13][cursorFacing], curPosY - 1, 0, savePromptCellFlipFlags[13] ^ cursorFacing, savePromptCellClut[13], curPosY - 1 + 0x1F4);
     }
-    queueFrameSprite(savePromptCellFrame[cellIndex], curPosX + savePromptCellX[cellIndex][cursorFacing], curPosY - 1, 0, savePromptCellFlip[cellIndex] ^ cursorFacing, savePromptCellClut[cellIndex], curPosY - 1 + 0x1F4);
+    queueFrameSprite(savePromptCellFrame[cellIndex], curPosX + savePromptCellOffsetX[cellIndex][cursorFacing], curPosY - 1, 0, savePromptCellFlipFlags[cellIndex] ^ cursorFacing, savePromptCellClut[cellIndex], curPosY - 1 + 0x1F4);
 }
-

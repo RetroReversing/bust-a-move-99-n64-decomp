@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_9dc408744dc63186c500.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -29,7 +29,7 @@ M2C_UNK loadSelectMenuSprites();                            /* extern */
 M2C_UNK drawBack4pImages();                            /* extern */
 M2C_UNK copyFrameBufferRegion();                            /* extern */
 extern M2C_UNK D_80003FB4;
-extern M2C_UNK gBack4pBinPath;
+extern M2C_UNK back4pFilePath;
 extern M2C_UNK gWaku02BinPath;
 extern M2C_UNK slotAnimTiles;
 extern s8 D_80136894;
@@ -45,7 +45,7 @@ extern s8 D_80136894;
     loadFileToBuffer(&D_80003FB4, pageBuf);
     
     loadImageFile((s32) pageBuf + 0xC, 0x140, 0x100, 0, 0);
-    loadFileToBuffer(&gBack4pBinPath, pageBuf);
+    loadFileToBuffer(&back4pFilePath, pageBuf);
     loadImageFile((s32) pageBuf + 0xC, 0, 0x100, 0x10, 0x100);
     loadFileToBuffer(&gWaku02BinPath, pageBuf);
     unpackSpriteFrame(pageBuf, workBuf, 0);
@@ -65,4 +65,3 @@ extern s8 D_80136894;
     M2C_FIELD(itemTable, s16 *, 0x15C) = 0x3D0;
     M2C_FIELD(itemTable, s16 *, 0x15E) = 0x8C;
 }
-

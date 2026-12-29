@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_9dc408744dc63186c500.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to alSaveNew in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
 /* identical to alSaveNew in BLUES BROTHERS 2000 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80045A88 in BATTLEZONE (local match library) (matched), with its names changed by decompdecomp */
@@ -27,4 +27,3 @@ extern s32 alSavePull;
     M2C_FIELD(save, s32 *, 0x14) = 0;
     M2C_FIELD(save, s32 *, 0x18) = 1;
 }
-

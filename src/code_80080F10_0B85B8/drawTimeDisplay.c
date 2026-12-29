@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_9dc408744dc63186c500.h"
-#line 1 "func.c"
+#include "common_local_source_197568496557.h"
+
 typedef struct { s16 x; s16 y; } Pos;
 extern Pos savePromptSlotScreenPos[];
 extern u8 D_800ECFEC;
@@ -26,4 +26,3 @@ void drawSmallText(char *, s16, s16, s32, s32);
     tensOfMinutes = time / 60;
     drawTimeDigit(tensOfMinutes % 10, x, y);
 }
-

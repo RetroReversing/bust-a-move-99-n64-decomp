@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_9dc408744dc63186c500.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to _collectPVoices in A Bug's Life (local match library) (matched), with its names changed by decompdecomp */
 /* identical to _collectPVoices in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
 /* identical to _collectPVoices in BLUES BROTHERS 2000 (local match library) (matched), with its names changed by decompdecomp */
@@ -44,4 +44,3 @@ s32 alUnlink();
         } while (voice != 0);
     }
 }
-

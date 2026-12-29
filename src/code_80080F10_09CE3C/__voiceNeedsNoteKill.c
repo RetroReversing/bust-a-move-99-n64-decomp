@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_9dc408744dc63186c500.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to func_8004382C in BATTLEZONE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to __voiceNeedsNoteKill in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
 typedef struct Voice Voice;
@@ -60,5 +60,3 @@ void alLink(Voice *node, Voice **list);
     return result;
   }
 }
-
-

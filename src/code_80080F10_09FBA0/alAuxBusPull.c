@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_9dc408744dc63186c500.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to alAuxBusPull in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
 /* identical to alAuxBusPull in BLUES BROTHERS 2000 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800465E0 in BATTLEZONE (local match library) (matched), with its names changed by decompdecomp */
@@ -4219,4 +4219,3 @@ s32 alAuxBusParam(void *filter, s32 paramID, void *param);
 
     return cmd;
 }
-

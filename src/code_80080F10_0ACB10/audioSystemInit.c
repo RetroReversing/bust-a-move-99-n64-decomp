@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_9dc408744dc63186c500.h"
-#line 1 "func.c"
+#include "common_local_source_197568496379.h"
+
 typedef void *OSMesg;
 typedef struct { u8 data[0x18]; } OSMesgQueue;
 typedef struct { u8 data[0x18]; } OSIoMesg;
@@ -178,4 +178,3 @@ void sndpInitVoices();
     bufferTable[1] = alHeapDBAlloc(audioSourceFileName, 0x1D4, &gAudioHeap, 1, 0xC00);
     bufferTable[2] = alHeapDBAlloc(audioSourceFileName, 0x1D5, &gAudioHeap, 1, 0xC00);
 }
-

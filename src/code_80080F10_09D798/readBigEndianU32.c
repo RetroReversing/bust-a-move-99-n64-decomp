@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_9dc408744dc63186c500.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct SeqCursor { u8 pad[8]; u8 *p; } SeqCursor;
 
 /* Reads the next four bytes at the cursor as a big-endian 32-bit value and advances the cursor. */

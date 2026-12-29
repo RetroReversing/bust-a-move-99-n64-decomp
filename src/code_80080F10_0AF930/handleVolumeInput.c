@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_9dc408744dc63186c500.h"
-#line 1 "func.c"
+#include "common_local_source_197568496422.h"
+
 extern u32 padPressedBits[];
 extern s16 volumeLevel;
 s32 playSoundEffect();

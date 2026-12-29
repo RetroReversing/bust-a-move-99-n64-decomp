@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_9dc408744dc63186c500.h"
-#line 1 "func.c"
+#include "common.h"
+
 s32 callResetSeqPlayback();
 s32 playSoundEffect();
 extern char padPressedBits[];
@@ -32,4 +32,3 @@ void updateSaveSlotPanel(s32 slot) {
         saveMenuScreen = (saveMenuScreen < 9) ? 0 : (u16) saveMenuScreen - 8;
     }
 }
-

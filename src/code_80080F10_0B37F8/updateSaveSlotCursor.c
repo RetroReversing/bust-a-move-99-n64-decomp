@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_9dc408744dc63186c500.h"
-#line 1 "func.c"
+#include "common_local_source_197568496474.h"
+
 s16 stepSaveSlotIndex(s16, s16, s16);                   /* extern */
 extern u16 slotActiveMask;
 extern s16 D_8013684C;

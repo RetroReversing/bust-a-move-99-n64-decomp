@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_9dc408744dc63186c500.h"
-#line 1 "func.c"
+#include "common.h"
+
 extern u32 padPressedBits[];
 extern s16 saveSlotCursor;
 
@@ -23,4 +23,3 @@ s32 moveSaveSlotCursor(s16 slot) {
     }
     return ret;
 }
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_9dc408744dc63186c500.h"
-#line 1 "func.c"
+#include "common.h"
+
 extern u32 padPressedBits[];
 extern u8 selectedSaveSlot;
 extern u8 statusItemPacked;
@@ -158,4 +158,3 @@ void stepBoundedByte(u8 *, s32, s32, s32);
         break;
     }
 }
-

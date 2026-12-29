@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_9dc408744dc63186c500.h"
-#line 1 "func.c"
+#include "common_local_source_197568496506.h"
+
 typedef struct { u32 flags; s16 x; s16 y; u16 w; u16 h; u16 pal; u8 s; u8 t; s16 sheetWidth; s16 sheetHeight; u8 pad[0x10]; } ImageRec;
 s32 _memset(void *, s32, s32);
 s32 blitImageRecord(ImageRec *, s32, s32, s32);
@@ -25,4 +25,3 @@ void drawBack4pImages(void) {
         blitImageRecord(&rec, 0xF0, 0x380, 0x100);
     }
 }
-

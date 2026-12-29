@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_9dc408744dc63186c500.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to alEnvmixerNew in A Bug's Life (local match library) (matched), with its names changed by decompdecomp */
 /* identical to alEnvmixerNew in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800457DC in BATTLEZONE (local match library) (matched), with its names changed by decompdecomp */
@@ -47,4 +47,3 @@ extern s32 alEnvmixerParam;
     M2C_FIELD(envmixer, s32 *, 0x40) = 0;
     M2C_FIELD(envmixer, s32 *, 0x44) = 0;
 }
-

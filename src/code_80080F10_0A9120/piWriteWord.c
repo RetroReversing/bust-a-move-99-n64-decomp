@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_9dc408744dc63186c500.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to func_80041A70 in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80093640 in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
 #define PI_STATUS_REG      (*(volatile u32 *)0xA4600010)
@@ -43,4 +43,3 @@ extern volatile u8 D_A0000000[];
     *(volatile u32 *)((dev->base_addr | offset | 0xA0000000) ) = value;
     return 0;
 }
-

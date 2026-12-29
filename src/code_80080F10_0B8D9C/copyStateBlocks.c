@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_9dc408744dc63186c500.h"
-#line 1 "func.c"
+#include "common_local_source_197568496568.h"
+
 extern char D_800BCF9C[];
 extern char iconAnims[];
 
@@ -16,4 +16,3 @@ typedef struct { s32 w[4]; } Blk16;
         blockIndex = blockIndex + 1;
     } while (blockIndex < 3);
 }
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_9dc408744dc63186c500.h"
-#line 1 "func.c"
+#include "common_local_source_197568496516.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -21,4 +21,3 @@ extern s32 D_800BB434;
 /* Draws one fixed line of status panel text at x=160. */ void drawStatusPanelLabel(void) {
     drawGlyphText(0xA0, D_800AFB8A + 0x84, D_800BB434, 2, 0);
 }
-

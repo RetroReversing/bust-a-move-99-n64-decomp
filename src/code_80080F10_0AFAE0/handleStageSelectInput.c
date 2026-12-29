@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_9dc408744dc63186c500.h"
-#line 1 "func.c"
+#include "common_local_source_197568496424.h"
+
 void playSoundEffect(s32);
 void resetFileLoadState(void);
 void playSoundFromTable(s16);
@@ -46,4 +46,3 @@ extern s16 gSelectedStage;
     }
     return result;
 }
-

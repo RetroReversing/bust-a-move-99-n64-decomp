@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_9dc408744dc63186c500.h"
-#line 1 "func.c"
+#include "common.h"
+
 extern void __setUsptFromTempo(void *player, f32 usecPerQuarter);
 
 /* Handles a MIDI set-tempo meta event (FF 51): passes its 24-bit microseconds-per-quarter-note value to __setUsptFromTempo. */

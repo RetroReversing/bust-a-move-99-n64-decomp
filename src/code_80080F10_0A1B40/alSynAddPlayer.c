@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_9dc408744dc63186c500.h"
-#line 1 "func.c"
+#include "common.h"
+
 s32 osSetIntMask(s32);
 
 /* Pushes player onto the front of the list headed at head (next pointer at +0), copying the head's +0x20 word into the player's +0x10, with interrupts masked around the update. */

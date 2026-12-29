@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_9dc408744dc63186c500.h"
-#line 1 "func.c"
+#include "common.h"
+
 void dmaRomToRam(void *, s32 *, s32);
 void _memset(s8 *, s32, s32);
 void decompressAsset(void *, void *, s32);

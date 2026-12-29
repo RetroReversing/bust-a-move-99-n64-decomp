@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_9dc408744dc63186c500.h"
-#line 1 "func.c"
+#include "common.h"
+
 s32 endFrame();
 s32 drawWipeFrame();
 s32 stepWipe();
@@ -93,4 +93,3 @@ extern char saveSlotOption[];
     D_800ECD00 = 0;
     statusRedrawFlag = 0;
 }
-

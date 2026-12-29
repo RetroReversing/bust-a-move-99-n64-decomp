@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_9dc408744dc63186c500.h"
-#line 1 "func.c"
+#include "common_local_source_197568496543.h"
+
 typedef struct { s16 x; s16 y; } CellPos;
 s32 queueFrameSprite(s32, s16, s16, s32, s32, s32, s32);
 extern s16 cellBoardStateTable[][28];
@@ -26,4 +26,3 @@ void drawCellMarkers(void) {
         }
     }
 }
-

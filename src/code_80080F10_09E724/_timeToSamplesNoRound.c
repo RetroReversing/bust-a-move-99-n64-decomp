@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_9dc408744dc63186c500.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to _timeToSamplesNoRound in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
 /* identical to _timeToSamplesNoRound in BLUES BROTHERS 2000 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800451B4 in BATTLEZONE (local match library) (matched), with its names changed by decompdecomp */
@@ -24,4 +24,3 @@ extern f64 D_8007E788;
 /* Converts a time in microseconds to a sample count at the synth's output rate, without the 16-sample rounding of _timeToSamples. */ s32 _timeToSamplesNoRound(void *synth, s32 microSec) {
     return (s32) (f32) (((f64) ((f32) microSec * (f32) M2C_FIELD(synth, s32 *, 0x44)) / D_8007E780) + D_8007E788);
 }
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_9dc408744dc63186c500.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to func_80040090 in BATTLEZONE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800383D0 in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8002D320 (matched), with its names changed by decompdecomp */
@@ -40,4 +40,3 @@ extern f64 D_8007E578;
     }
     *(f32 *)(arg0 + 8) = (f32)(D_8007E578 / (f64)(f32)tempoValue);
 }
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_9dc408744dc63186c500.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct { s16 x, y; } CellPos;
 typedef struct { u32 flags; s16 x, y; u16 w, h, pal; u8 s, t; s16 x10, x12; u8 r, g, b; s16 x18, x1A; s32 x20; } Sprite;
 extern CellPos cellScreenPosTable[];

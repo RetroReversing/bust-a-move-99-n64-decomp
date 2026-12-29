@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_9dc408744dc63186c500.h"
-#line 1 "func.c"
+#include "common.h"
+
 void drawGlyphText(s32 x, s32 y, u8 *str, s32 color, s32 align);
 extern u8 *gStatusLabels[];
 extern u8 *D_800BB384[];

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_9dc408744dc63186c500.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to func_800378C0 in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8003C8E0 in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
 extern s32 D_8007B160[];
@@ -41,4 +41,3 @@ void *memcpy(void *, const void *, u32);
   postContWakeup();
   return result;
 }
-

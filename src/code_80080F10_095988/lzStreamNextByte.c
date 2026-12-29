@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_9dc408744dc63186c500.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct { u32 src; u32 remain; s32 buf; u32 pos; u32 len; u32 chunk; } Strm;
 extern u8 *assetBufferSlots[];
 extern s32 piDmaPending;
@@ -27,4 +27,3 @@ void startStreamChunkDma(Strm *);
     }
     return assetBufferSlots[stream->buf][stream->pos++];
 }
-

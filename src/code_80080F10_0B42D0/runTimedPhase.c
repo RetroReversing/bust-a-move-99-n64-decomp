@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_9dc408744dc63186c500.h"
-#line 1 "func.c"
+#include "common.h"
+
 extern s32 padPressedBits[];
 extern s16 slotActiveMask;
 extern s16 D_80136846;
@@ -49,4 +49,3 @@ s32 runTimedPhase(void) {
     playSoundEffect(0x14);
     return 0;
 }
-

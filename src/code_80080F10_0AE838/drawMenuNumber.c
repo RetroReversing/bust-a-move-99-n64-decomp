@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_9dc408744dc63186c500.h"
-#line 1 "func.c"
+#include "common_local_source_197568496408.h"
+
 void *_memset(void *p, s32 c, u32 n);
 void queueNumberSprite(s16 x, s16 y, s32 count);
 extern u16 saveMenuScreen;

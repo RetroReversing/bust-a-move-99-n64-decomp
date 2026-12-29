@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_9dc408744dc63186c500.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to func_8003D340 in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8003CF70 in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8008CFF0 in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
@@ -29,4 +29,3 @@ s32 noopAssertHook(void *, void *, s32);
   do { } while (0);
   return 0;
 }
-

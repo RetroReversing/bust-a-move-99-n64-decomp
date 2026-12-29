@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_9dc408744dc63186c500.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to func_80043E90 in BATTLEZONE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to __alSeqNextDelta in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
 s32 readVarLen();
@@ -22,5 +22,3 @@ s32 readVarLen();
     return 0;
   }
 }
-
-

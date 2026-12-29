@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_9dc408744dc63186c500.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to func_8003B880 in CHARLIE BLAST'S (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800916F0 in RALLY CHALLENGE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80043F10 in TARZAN (local match library) (matched), with its names changed by decompdecomp */
@@ -68,5 +68,3 @@ inline static int inline_fn(int arg0)
 {
   return inline_fn(0 - 1);
 }
-
-

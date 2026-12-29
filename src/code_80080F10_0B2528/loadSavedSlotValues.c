@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_9dc408744dc63186c500.h"
-#line 1 "func.c"
+#include "common_local_source_197568496449.h"
+
 extern u8 D_800B9F58[];
 extern u8 savePromptCursor0;
 extern u8 savePromptCursor1;
@@ -21,4 +21,3 @@ extern s16 savedPlayerSlot1;
         savePromptCursor1 = slotTable[savedPlayerSlot1 * 2 + 1];
     }
 }
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_9dc408744dc63186c500.h"
-#line 1 "func.c"
+#include "common.h"
+
 extern void updateSaveSlotCursor(void);
 extern void drawSecondsCounter(s32, s32, s32);
 extern void drawPhaseSprites(s32);
@@ -42,4 +42,3 @@ extern u8 savePromptMode;
     savePromptMode = ((s8)D_80136851 == 2) ? 3 : slotActiveMask;
     return 0;
 }
-

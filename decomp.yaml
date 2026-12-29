@@ -1,0 +1,12 @@
+name: Bust A Move '99
+platform: n64
+versions:
+- name: original
+  fullname: Bust A Move '99
+  sha1: 8d874677cfbfa88c5e52bc13327d518be3b756ba
+  paths:
+    target: baserom.z64
+    build_dir: build
+    asm: asm
+    nonmatchings: asm/nonmatchings
+    compiled_target: build/game.z64

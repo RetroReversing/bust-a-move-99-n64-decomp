@@ -20,12 +20,12 @@ extern f32 m2c_fbits;
 
 M2C_UNK emptySlotPickHook();                            /* extern */
 extern s8 pendingSlotPick;
-extern s16 slotFlags;
+extern s16 slotActiveMask;
 extern s8 D_800ECDD4;
 extern u8 savePromptMode;
 extern u8 D_800ECFF4;
 extern s16 slotPickState;
-extern s16 D_80136806;
+extern s16 slotScreenAnimFrame;
 extern s8 slotPickMode;
 extern s8 slotScreenDone;
 
@@ -34,9 +34,9 @@ extern s8 slotScreenDone;
     do {
     slotScreenDone = 0;
     slotPickState = 0;
-    D_80136806 = 0;
+    slotScreenAnimFrame = 0;
     pendingSlotPick = 0;
-    slotFlags = (s16) savePromptMode;
+    slotActiveMask = (s16) savePromptMode;
     } while (0);
     if (D_800ECDD4 == 2 || savePromptMode != 3 || D_800ECFF4 == 0) {
         slotPickMode = 0;

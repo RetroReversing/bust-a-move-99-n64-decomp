@@ -1,3 +1,3 @@
-#include "decompdecomp_sync_9dc408744dc63186c500.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* Placeholder callback that does nothing; used where a hook is not needed. */ void emptyAudioCallback(void) {}

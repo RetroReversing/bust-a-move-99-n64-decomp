@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_9dc408744dc63186c500.h"
-#line 1 "func.c"
+#include "common.h"
+
 s32 playSoundEffect(s32);
 extern u32 padPressedBits[];
 
@@ -27,4 +27,3 @@ extern u32 padPressedBits[];
     }
     return newIndex;
 }
-

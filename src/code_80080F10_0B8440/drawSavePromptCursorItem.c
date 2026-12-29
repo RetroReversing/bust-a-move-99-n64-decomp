@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_9dc408744dc63186c500.h"
-#line 1 "func.c"
+#include "common_local_source_197568496555.h"
+
 typedef struct { s16 x; s16 y; } Pos;
 extern Pos savePromptSlotScreenPos[];
 extern s16 cursorItemTile[];
@@ -29,4 +29,3 @@ void drawSavePromptCursorItem(void) {
     pal = cursorItemPalette[sel];
     drawFrameTile(item, x, y, 0, 0, pal, 1);
 }
-

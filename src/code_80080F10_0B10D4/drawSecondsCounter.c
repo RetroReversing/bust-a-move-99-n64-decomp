@@ -1,7 +1,7 @@
-#include "decompdecomp_sync_9dc408744dc63186c500.h"
-#line 1 "func.c"
+#include "common_local_source_197568496434.h"
+
 s32 drawSmallMenuText();
-extern s8 timeLabel;
+extern s8 strTimeLabel;
 
 /* Draws the TIME label at (labelX, labelY), then the seconds in timer (timer / 60) as one or two right-aligned digits. */ void drawSecondsCounter(s32 timer, s32 labelX, s32 labelY) {
     s32 digits;
@@ -11,7 +11,7 @@ extern s8 timeLabel;
 
     digits = 0;
     digitPtr = (s8 *)&digits;
-    drawSmallMenuText(&timeLabel, (s16)labelX, (s16)labelY, 0, 0xF);
+    drawSmallMenuText(&strTimeLabel, (s16)labelX, (s16)labelY, 0, 0xF);
     tens = timer / 600;
     digitX = labelX + 0xC;
     if (tens != 0) {
@@ -22,4 +22,3 @@ extern s8 timeLabel;
     *digitPtr = (timer / 60 - tens * 10) + 0x30;
     drawSmallMenuText((s8 *)&digits, (s16)(digitX + 8), (s16)(labelY + 0x10), 0, 0xF);
 }
-

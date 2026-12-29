@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_9dc408744dc63186c500.h"
-#line 1 "func.c"
+#include "common_local_source_197568496562.h"
+
 void drawSavePromptScreen(void);
 void updateSavePromptPos(void);
 void updateIconAnimations(void);

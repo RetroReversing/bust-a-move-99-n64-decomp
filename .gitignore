@@ -50,4 +50,5 @@
 !/progress/data/
 /progress/data/*
 !/progress/data/*.c
-
+!/MATCHING.md
+!/decomp.yaml

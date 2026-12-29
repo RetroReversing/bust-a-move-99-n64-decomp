@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_9dc408744dc63186c500.h"
-#line 1 "func.c"
+#include "common.h"
+
 s32 queueSpriteDraw();
 extern char overlaySprite[];
 
@@ -14,4 +14,3 @@ extern char overlaySprite[];
     sprite[0x16] = value;
     queueSpriteDraw(overlaySprite, 0, 0x100, 0);
 }
-

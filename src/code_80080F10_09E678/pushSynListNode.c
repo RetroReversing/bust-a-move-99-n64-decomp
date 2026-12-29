@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_9dc408744dc63186c500.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to func_8008B808 in RALLY CHALLENGE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800A1174 in MarioGolf64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8007A1F8 in SNOWBOARD KIDS2 (local match library) (matched), with its names changed by decompdecomp */
@@ -54,4 +54,3 @@ extern void *synState;
     *node = M2C_FIELD(__repair_link_base, M2C_UNK **, 0x2C);
     M2C_FIELD(__repair_link_base, M2C_UNK **, 0x2C) = node;
 }
-

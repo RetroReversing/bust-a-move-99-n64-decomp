@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_9dc408744dc63186c500.h"
-#line 1 "func.c"
+#include "common_local_source_197568496442.h"
+
 void drawSlotSpriteRow(s16, s32, s32);
 extern s16 slotActiveMask;
 extern u8 slotScreenMode;
@@ -26,4 +26,3 @@ extern s16 slotPairAlt;
     }
     drawSlotSpriteRow(slotId, slotX, 0x8C);
 }
-

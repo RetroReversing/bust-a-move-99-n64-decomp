@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_9dc408744dc63186c500.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to func_80020964 in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8023DF14 in BATMAN BEYOND RETURN (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800426E0 in ARMYMEN SARGE 2 (local match library) (matched), with its names changed by decompdecomp */
@@ -28,4 +28,3 @@ M2C_UNK loadCursorCellPos();                            /* extern */
     loadCursorCellPos();
     updateSavePromptPos();
 }
-

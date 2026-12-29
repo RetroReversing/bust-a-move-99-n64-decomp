@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_9dc408744dc63186c500.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct { u16 x, y; } Pos;
 extern s32 menuFrameCounter;
 extern u8 D_800D0F6B;
@@ -44,4 +44,3 @@ extern s16 cellBoardPage;
         }
     }
 }
-

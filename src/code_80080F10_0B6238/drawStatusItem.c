@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_9dc408744dc63186c500.h"
-#line 1 "func.c"
+#include "common_local_source_197568496526.h"
+
 extern void queuePulsingFadeRect(s32, s32, s32, s32);
 extern u8 gStatusRow0Y[];
 extern u8 D_800AFB8A;
@@ -39,4 +39,3 @@ extern u8 statusItemPacked;
         break;
     }
 }
-

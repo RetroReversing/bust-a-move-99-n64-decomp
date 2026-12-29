@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_9dc408744dc63186c500.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct { u16 a; u8 b; u8 c; u16 w; u16 h; } SpriteDef;
 typedef struct {
   s32 m0; s16 m4; s16 m6; u16 m8; u16 mA; s16 mC; u8 mE; u8 mF; s16 m10; s16 m12;

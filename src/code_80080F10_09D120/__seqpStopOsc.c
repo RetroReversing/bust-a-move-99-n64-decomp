@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_9dc408744dc63186c500.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to func_80043B10 in BATTLEZONE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to __seqpStopOsc in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
 void alLink(void *a, void *b);
@@ -36,4 +36,3 @@ void alUnlink(void *a);
         osc = nextOsc;
     } while (osc != 0);
 }
-

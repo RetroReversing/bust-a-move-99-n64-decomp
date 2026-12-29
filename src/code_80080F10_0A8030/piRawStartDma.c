@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_9dc408744dc63186c500.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to func_8005FF80 in BRUNSWICKBOWLING (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8003D3E0 in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
 /* identical to pi_raw_start_dma in BLUES BROTHERS 2000 (local match library) (matched), with its names changed by decompdecomp */
@@ -46,4 +46,3 @@ extern s32 osVirtualToPhysical(void *);
     *lengthReg = length - 1;
     return 0;
 }
-

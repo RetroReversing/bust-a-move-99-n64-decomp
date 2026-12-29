@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_9dc408744dc63186c500.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to decayVolume in A Bug's Life (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8003A044 in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
 /* identical to decayVolume in BLUES BROTHERS 2000 (local match library) (matched), with its names changed by decompdecomp */
@@ -53,4 +53,3 @@ loop_3:
     }
     return vol * result;
 }
-

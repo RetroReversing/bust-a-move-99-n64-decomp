@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_9dc408744dc63186c500.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* machine draft (m2c) for sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64, tried by autopilot */
 extern unsigned short D_80136840;
 extern unsigned short D_8013683A;
@@ -50,4 +50,3 @@ extern s32 slideProgress;
         endFrame();
     } while (slideProgress > 0);
 }
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_9dc408744dc63186c500.h"
-#line 1 "func.c"
+#include "common.h"
+
 s32 drawGlyphText(s32, s32, s32, s32, s32);
 extern u8 lastStatusRowIndex;
 extern s32 statusRowTable[];

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_9dc408744dc63186c500.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to func_80043C00 in BATTLEZONE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to __setUsptFromTempo in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
 /* Sets the player's microseconds-per-tick (uspt) from the tempo scale and the sequence's tempo factor at +0x14; uses a default of 0x1E8 when no sequence is attached. */ void __setUsptFromTempo(void *seqp, f32 tempo) {
@@ -12,4 +12,3 @@
         *(s32 *)((s8 *)seqp + 0x24) = 0x1E8;
     }
 }
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_9dc408744dc63186c500.h"
-#line 1 "func.c"
+#include "common_local_source_197568496407.h"
+
 s32 getCurrentRenderSlot(void);
 void queueSpriteDraw(void *a, s32 b, s32 c, s32 d);
 extern s32 numberSpriteEntry;
@@ -15,4 +15,3 @@ extern s32 numberSpriteEntry;
     *(u8 *)(entry + 0xF) = 0xB0;
     queueSpriteDraw(entry, getCurrentRenderSlot(), 0, 0);
 }
-

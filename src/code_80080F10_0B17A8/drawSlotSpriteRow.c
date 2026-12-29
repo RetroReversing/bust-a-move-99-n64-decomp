@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_9dc408744dc63186c500.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct { s32 flags; s16 x; s16 y; u8 pad[0x14]; s16 scaleX; s16 scaleY; } MenuSprite;
 extern MenuSprite slotMarkSprite;
 s32 queueMenuSprite();
@@ -50,4 +50,3 @@ extern s32 menuFrameCounter;
         slotMarkSprite.flags &= ~0x400000;
     }
 }
-

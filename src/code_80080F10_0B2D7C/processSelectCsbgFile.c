@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_9dc408744dc63186c500.h"
-#line 1 "func.c"
+#include "common_local_source_197568496463.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -19,14 +19,13 @@ M2C_UNK loadFileToBuffer(M2C_UNK *, s32);              /* extern */
 M2C_UNK loadImageFile(s32, M2C_UNK, M2C_UNK, M2C_UNK, s32); /* extern */
 s32 heapAlloc(s32);                             /* extern */
 M2C_UNK heapFree(s32);                         /* extern */
-extern M2C_UNK selectCsbgPath;
+extern M2C_UNK strSelectCsbgPath;
 
 /* Loads CSBG.BIN into a heap buffer, passes its contents at offset 0xC to loadImageFile, then frees the buffer. */ void processSelectCsbgFile(void) {
     s32 fileBuf;
 
-    fileBuf = heapAlloc(getFileSizeAligned(&selectCsbgPath));
-    loadFileToBuffer(&selectCsbgPath, fileBuf);
+    fileBuf = heapAlloc(getFileSizeAligned(&strSelectCsbgPath));
+    loadFileToBuffer(&strSelectCsbgPath, fileBuf);
     loadImageFile(fileBuf + 0xC, 0, 0x100, 0, 0);
     heapFree(fileBuf);
 }
-

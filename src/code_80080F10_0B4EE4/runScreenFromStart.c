@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_9dc408744dc63186c500.h"
-#line 1 "func.c"
+#include "common_local_source_197568496502.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -19,4 +19,3 @@ M2C_UNK runScreenStateMachine(M2C_UNK, s32);                /* extern */
 /* Runs the screen state machine from state 1, passing initialArg to the first state handler. */ void runScreenFromStart(s32 initialArg) {
     runScreenStateMachine(1, initialArg);
 }
-

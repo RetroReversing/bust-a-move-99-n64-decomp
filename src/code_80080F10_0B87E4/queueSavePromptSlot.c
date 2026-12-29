@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_9dc408744dc63186c500.h"
-#line 1 "func.c"
+#include "common.h"
+
 extern s16 savePromptCounter;
 extern u8 D_800ECD38;
 extern s16 cellMarkList[];
@@ -26,4 +26,3 @@ void loadSavePromptCount(void);
     D_800ECD38 = 0xFF;
     savePromptStep = -1;
 }
-

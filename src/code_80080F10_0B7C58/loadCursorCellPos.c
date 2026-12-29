@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_9dc408744dc63186c500.h"
-#line 1 "func.c"
+#include "common_local_source_197568496549.h"
+
 typedef struct { s16 x; s16 y; } Pos;
 extern Pos cellScreenPosTable[];
 extern s16 cursorCellIndex;
@@ -15,4 +15,3 @@ void loadCursorCellPos(void) {
     cursorLeftX = curPosStepsX - 0x60;
     cursorRightX = curPosStepsX + 0x60;
 }
-

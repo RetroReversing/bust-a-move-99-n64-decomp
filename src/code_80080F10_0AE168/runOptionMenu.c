@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_9dc408744dc63186c500.h"
-#line 1 "func.c"
+#include "common.h"
+
 void endFrame(void);
 void queueOptionSprite(s32);
 void drawOptionPanel(s32);
@@ -156,4 +156,3 @@ extern u8 saveSlotCursor[];
     }
     return result;
 }
-

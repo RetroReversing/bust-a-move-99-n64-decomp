@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_9dc408744dc63186c500.h"
-#line 1 "func.c"
+#include "common_local_source_197568496461.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -46,4 +46,3 @@ extern M2C_UNK D_800ED030;
     _memset(&D_800E0310, 0, 0x800);
     _memset(&D_800E2948, 0, 0x800);
 }
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_9dc408744dc63186c500.h"
-#line 1 "func.c"
+#include "common.h"
+
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -65,4 +65,3 @@ void drawSmallText(u8 *text, s16 x, s16 y, s16 arg3, s32 spriteParam) {
         } while (ch != 0);
     }
 }
-

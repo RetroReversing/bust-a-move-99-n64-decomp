@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_9dc408744dc63186c500.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct { char pad[12]; s16 glyphX; s8 texU; s8 texV; s16 width; s16 height; } NarrowGlyphSprite;
 s32 queueMenuSprite(s32 *, s16, s16, s16, s32, s32);
 extern u8 gFontGlyphTable[];
@@ -53,4 +53,3 @@ void drawNarrowText(u8 *text, s16 x, s16 y, s16 arg3, s32 spriteParam) {
         } while (ch != 0);
     }
 }
-

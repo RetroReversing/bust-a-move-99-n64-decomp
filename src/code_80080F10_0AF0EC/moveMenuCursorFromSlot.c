@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_9dc408744dc63186c500.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* adapted from similar verified C in moveSaveSlotCursor in Bust A Move '99 (matched), with its names changed by decompdecomp */
 extern u32 padPressedBits[];
 extern s16 menuCursor;
@@ -21,4 +21,3 @@ extern void playSoundEffect(s32, s32);
     }
     return result;
 }
-

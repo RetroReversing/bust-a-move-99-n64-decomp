@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_9dc408744dc63186c500.h"
-#line 1 "func.c"
+#include "common_local_source_197568496536.h"
+
 typedef struct { u8 a; u8 b; } Pair;
 extern Pair savePromptSlotTable[];
 extern u16 savePromptCellTable[];
@@ -13,4 +13,3 @@ void loadSavePromptSlot(void) {
     savePromptSlot = savePromptSlotTable[savePromptMode].b;
     cursorCellIndex = savePromptCellTable[savePromptCounter + 1];
 }
-

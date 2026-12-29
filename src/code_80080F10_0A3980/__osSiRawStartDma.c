@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_9dc408744dc63186c500.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to func_800A7EC0 in CyberTiger (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8008FF80 in CARMAGEDDON64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80075300 in A Bug's Life (local match library) (matched), with its names changed by decompdecomp */
@@ -77,13 +77,3 @@ s32 func_8029D588(void *, void *, s32);
 s32 func_8029DC78(void *, void *, s32);
 
 void func_8029C5A4(void) ;
-             
-
-                          
-                       
-                                                            
-                                         
-     
-                                         
- 
-

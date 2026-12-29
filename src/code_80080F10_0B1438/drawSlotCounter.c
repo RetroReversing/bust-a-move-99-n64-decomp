@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_9dc408744dc63186c500.h"
-#line 1 "func.c"
+#include "common.h"
+
 void drawSecondsCounter(s16, s32, s16);
 extern s16 slotActiveMask;
 extern u8 slotScreenMode;
@@ -24,4 +24,3 @@ extern s32 D_80136828;
     }
     drawSecondsCounter(timer, labelX, labelY);
 }
-

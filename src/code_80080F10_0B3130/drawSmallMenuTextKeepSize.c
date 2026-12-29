@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_9dc408744dc63186c500.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to drawNarrowText (matched), with its names changed by decompdecomp */
 /* Draft from identical target drawSmallText, retargeted and judged independently. */
 /* Draft from identical target drawSmallMenuTextKeepSize, retargeted and judged independently. */
@@ -74,4 +74,3 @@ typedef struct {
         } while (ch != 0);
     }
 }
-

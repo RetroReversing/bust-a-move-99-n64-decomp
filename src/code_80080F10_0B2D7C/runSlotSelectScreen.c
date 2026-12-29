@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_9dc408744dc63186c500.h"
-#line 1 "func.c"
+#include "common.h"
+
 s32 noopCallback();
 s32 renderFrameSlots();
 s32 setSavedCallback(void *);
@@ -71,4 +71,3 @@ extern s32 D_80136818, D_8013681C, D_80136820, D_80136824, D_80136828;
     }
     return 4;
 }
-

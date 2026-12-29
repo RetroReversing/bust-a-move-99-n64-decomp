@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_9dc408744dc63186c500.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct { u32 flags; s16 x, y; u8 pad8[0x1C]; } Sprite;
 void *getCurrentRenderSlot();
 s32 queueSpriteDraw();

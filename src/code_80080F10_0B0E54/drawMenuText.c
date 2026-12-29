@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_ed1670180e8d7bb14238.h"
-#line 1 "func.c"
+#include "common_local_source_197568496432.h"
+
 extern u8 gFontGlyphTable[], fontCharMap[];
 extern s32 menuTextSprite;
 s32 queueMenuSprite(s32 *, s16, s16, s16, s32, s32);
@@ -26,4 +26,3 @@ void drawMenuText(u8 *text, s16 x, s16 y, s16 arg3, s32 spriteParam) {
         penX = penX + 0x10; ch = *cursor; cursor += 1;
     } while (ch != 0);
 }
-

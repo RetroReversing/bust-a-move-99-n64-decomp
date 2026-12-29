@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_9dc408744dc63186c500.h"
-#line 1 "func.c"
+#include "common_local_source_197568496498.h"
+
 extern void heapFree(void *block);
 extern void *selectMenuData;
 extern void *selectMenuState;
@@ -9,4 +9,3 @@ void freeScreenBuffers(void) {
     heapFree(selectMenuData);
     heapFree(selectMenuState);
 }
-

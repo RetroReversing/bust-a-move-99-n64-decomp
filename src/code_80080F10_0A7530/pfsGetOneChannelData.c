@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_9dc408744dc63186c500.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to pfsGetOneChannelData in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
 extern u8 D_800F952E[];
 
@@ -22,4 +22,3 @@ extern u8 D_800F952E[];
         info[2] = entry.b[5];
     }
 }
-

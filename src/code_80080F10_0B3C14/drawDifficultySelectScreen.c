@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_9dc408744dc63186c500.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct { s16 x, y, sprite; } SpritePlace;
 typedef struct { u8 raw[0x24]; } SpriteRec;
 extern SpriteRec D_800BA140[];

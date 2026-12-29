@@ -1,8 +1,8 @@
-#include "decompdecomp_sync_9dc408744dc63186c500.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct { s16 period; s16 timer; s16 count; s16 idx; s16 x8; s16 padA[3]; } Anim;
 extern Anim iconAnims[];
-extern s32 iconFramesA[];
+extern s32 iconAnim0Frames[];
 extern s32 iconFramesB[];
 extern s32 iconFramesC[];
 void func_800861C8(s32, s16);
@@ -21,7 +21,7 @@ void updateIconAnimations(void) {
             frame = iconAnims[i].idx;
             switch (i) {
             case 0:
-                func_800861C8(iconFramesA[frame], iconAnims[0].x8);
+                func_800861C8(iconAnim0Frames[frame], iconAnims[0].x8);
                 break;
             case 1:
                 func_800861C8(iconFramesB[frame], iconAnims[1].x8);

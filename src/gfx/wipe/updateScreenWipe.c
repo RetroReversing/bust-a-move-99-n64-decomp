@@ -1,0 +1,29 @@
+#include "common_local_source_197568495707.h"
+
+#ifndef M2C_DEFINES
+#define M2C_DEFINES
+typedef s32 M2C_UNK;
+typedef s8 M2C_UNK8;
+typedef s16 M2C_UNK16;
+typedef s32 M2C_UNK32;
+#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
+#define M2C_BITWISE(type, expr) ((type)(expr))
+#define M2C_ERROR(desc) (0)
+#define M2C_CARRY 0
+#define M2C_OVERFLOW(a) (0)
+#endif
+
+M2C_UNK queueScreenWipeAlt(s16);                         /* extern */
+extern s16 screenWipeFrames;
+
+/* Re-queues the screen wipe and counts its remaining frames down by elapsed, stopping at 0. */
+void updateScreenWipe(s32 elapsed) {
+    s16 remaining;
+
+    queueScreenWipeAlt(screenWipeFrames);
+    remaining = (u16) screenWipeFrames - elapsed;
+    screenWipeFrames = remaining;
+    if ((s16) remaining < 0) {
+        screenWipeFrames = 0;
+    }
+}

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_9dc408744dc63186c500.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct { u16 m0, m2; } Glyph;
 typedef struct { char pad[12]; s16 mC; s8 mE, mF; s16 m10, m12; } Out;
 extern u8 gFontGlyphTable[], glyphIndexMap[];

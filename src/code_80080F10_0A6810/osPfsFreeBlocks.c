@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_9dc408744dc63186c500.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to osPfsFreeBlocks in A Bug's Life (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osPfsFreeBlocks in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osPfsFreeBlocks in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
@@ -50,4 +50,3 @@ s32 __osPfsRWInode(void *arg0, u16 *arg1, s32 arg2, s32 arg3);
     *arg1 = freeBlocks << 8;
     return 0;
 }
-

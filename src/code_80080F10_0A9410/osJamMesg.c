@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_9dc408744dc63186c500.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to osJamMesg in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osJamMesg in TWINE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osJamMesg in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
@@ -57,4 +57,3 @@ extern void osStartThread(OSThread *);
     restoreSavedInterrupts(savedInterruptMask);
     return 0;
 }
-
