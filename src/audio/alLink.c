@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 typedef struct ALLink {
     struct ALLink *next;
     struct ALLink **prev;

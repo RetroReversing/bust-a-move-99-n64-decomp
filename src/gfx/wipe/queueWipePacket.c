@@ -1,5 +1,5 @@
-#include "common_local_source_197568495704.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((u8 *)(expr) + (offset)))
 
 typedef struct Pkt {
@@ -26,3 +26,4 @@ extern u8 wipePacket;
     pkt->n = (s8) (frames / 60);
     queueRenderPacket((s32) pkt, (s32) (&renderSlotTable + currentRenderSlot * 20), 2);
 }
+

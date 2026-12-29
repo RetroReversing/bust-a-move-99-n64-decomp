@@ -1,5 +1,5 @@
-#include "common_local_source_197568495885.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 typedef struct { u16 button; s8 stick_x; s8 stick_y; u8 errno; } OSContPad;
 void updateControllerSlots(void);
 void osContGetReadData(void *);
@@ -76,3 +76,4 @@ extern OSContPad contPads[];
         }
     }
 }
+

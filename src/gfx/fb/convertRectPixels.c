@@ -1,5 +1,5 @@
-#include "common_local_source_197568495867.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 typedef struct { s16 x; s16 y; s16 w; s16 h; } Rect16;
 s16 *framebufferPixelAddr();
 s16 swapHalfwordBytes(s16);
@@ -26,3 +26,4 @@ s16 swapHalfwordBytes(s16);
         p += 0x200;
     }
 }
+

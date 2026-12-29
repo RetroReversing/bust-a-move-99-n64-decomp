@@ -1,5 +1,5 @@
-#include "common_local_source_197568495965.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 s32 osGetCount();                                /* extern */
 extern s32 tickStartCount;
@@ -8,3 +8,4 @@ extern s32 tickStartCount;
     tickStartCount = osGetCount();
     return 0;
 }
+

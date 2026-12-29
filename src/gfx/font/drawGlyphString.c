@@ -1,5 +1,5 @@
-#include "common_local_source_197568495967.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 typedef struct {
     u32 w0;
     u32 w1;
@@ -69,3 +69,4 @@ void drawGlyphString(u8 *str, s32 x, s32 y) {
         }
     }
 }
+

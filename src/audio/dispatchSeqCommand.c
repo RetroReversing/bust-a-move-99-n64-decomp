@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 extern s32 D_800FA0D8;
 void playSeqRequest(s32 *, s16);
 void seqResetState(void);
@@ -16,3 +16,4 @@ void dispatchSeqCommand(s32 cmd, s32 *arg, u8 *out) {
  default: return;
  }
 }
+

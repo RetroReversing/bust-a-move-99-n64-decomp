@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 s16 blendPixel16(s16, s16, s32);
 void swapFramebufferRedBlue(s16 *);
 void blitRectToFramebuffer(s16 *, s16 *);
@@ -26,3 +26,4 @@ void blendRowToSlot(s16 *from, s16 *to, s32 weight, s16 slot) {
     swapFramebufferRedBlue(rect);
     emptyFlushHook(0);
 }
+

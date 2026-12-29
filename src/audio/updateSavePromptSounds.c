@@ -1,5 +1,5 @@
-#include "common_local_source_197568495750.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 extern u8 savePromptMode;
 void setSoundChannelFlags(s16 track, s16 channel);
 void stopSoundChannel(s16 channel);
@@ -32,3 +32,4 @@ void updateSavePromptSounds(s16 left, s16 right) {
         }
     }
 }
+

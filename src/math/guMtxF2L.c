@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 /* identical to guMtxF2L in A Bug's Life (local match library) (matched), with its names changed by decompdecomp */
 /* identical to guMtxF2L in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
 /* identical to guMtxF2L in BLUES BROTHERS 2000 (local match library) (matched), with its names changed by decompdecomp */
@@ -3430,3 +3430,4 @@ void guMtxIdent(Mtx *m);
 		*(fracPart++) = ((fixed0 << 16) & 0xffff0000) | (fixed1 & 0xffff);
 	}
 }
+

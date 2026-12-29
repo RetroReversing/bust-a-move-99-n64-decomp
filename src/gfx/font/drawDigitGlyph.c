@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 typedef struct { u32 w0; u32 w1; } GfxW;
 typedef union { GfxW words; long long force_structure_alignment; } Gfx;
 #define _SHIFTL(v, s, w) ((u32)(((u32)(v) & ((0x01 << (w)) - 1)) << (s)))
@@ -18,3 +18,4 @@ extern Gfx *gDisplayListWritePtr;
 /* Draws one 8x16 digit from the font texture at pixel position (x, y); digit selects the 16-texel-wide cell. */ void drawDigitGlyph(s32 x, s32 y, s32 digit) {
     gSPScisTextureRectangle(gDisplayListWritePtr++, x << 2, y << 2, (x + 8) << 2, (y + 16) << 2, 0, digit << 9, 0, 1 << 10, 1 << 10);
 }
+

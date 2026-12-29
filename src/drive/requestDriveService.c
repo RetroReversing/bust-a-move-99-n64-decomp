@@ -1,5 +1,5 @@
-#include "common_local_source_197568495644.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 /* identical to func_8003DCA8 in BATTLEZONE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to requestDriveService in Asteroids Hyper 64 (local match library) (matched), with its names changed by decompdecomp */
 #ifndef M2C_DEFINES
@@ -40,3 +40,4 @@ extern M2C_UNK driveReplyQueue;
     osRecvMesg(replyQueue, &reply, 1);
     return reply;
 }
+

@@ -1,5 +1,5 @@
-#include "common_local_source_197568496014.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 extern void resetPakMenuState(void);
 extern void enablePakMenuItems(void);
 extern s32 D_80079B8C;
@@ -16,3 +16,4 @@ void swapPakMenuStrings(void) {
  pakMenuStrings.p = &D_80079B8C;
  savedPakMenuStrings = previousStrings;
 }
+

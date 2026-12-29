@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 /* identical to osYieldThread in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osYieldThread in TWINE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osYieldThread in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
@@ -27,3 +27,4 @@ static inline char *inline_fn()
   __osEnqueueAndYield(&__osRunQueue, 2);
   restoreSavedInterrupts(savedInterrupts);
 }
+

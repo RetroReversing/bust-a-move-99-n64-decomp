@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 typedef union { struct { unsigned int w0, w1; } words; long long align; } Gfx;
 extern Gfx *gDisplayListWritePtr;
 /* Appends a G_FILLRECT command for a vertical line; coordinates are halved before they are packed into the command words. */ void drawVLine(s32 lineX, s32 lineY, s32 lineLength) {

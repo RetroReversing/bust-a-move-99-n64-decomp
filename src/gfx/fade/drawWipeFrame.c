@@ -1,5 +1,5 @@
-#include "common_local_source_197568495701.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 typedef struct { u32 code; s16 x, y, w, h; u8 r, g, b; } RectPacket;
 typedef struct { u8 pad[0x14]; } RenderSlot;
 extern RectPacket wipePacket;
@@ -28,3 +28,4 @@ void drawWipeFrame(s32 frames) {
     wipePacket.r = frames / 60;
     queueRenderPacket(&wipePacket, &renderSlotTable[currentRenderSlot], 0);
 }
+

@@ -1,5 +1,5 @@
-#include "common_local_source_197568495892.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 typedef struct { u8 pad[0x68]; } OSPfsX;
 void refreshPfsFileStates(s32);
 void osPfsFreeBlocks(OSPfsX *, s32 *);
@@ -55,3 +55,4 @@ extern u8 pakScanCount;
     }
     pakStatusCodes[chan] = ret;
 }
+

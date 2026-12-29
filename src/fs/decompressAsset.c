@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 typedef struct { u8 *src; u32 left; s32 idx; u32 pos; u32 end; u32 chunk; } Stream;
 extern Stream *gLzStream;
 extern u8 *assetBufferSlots[];
@@ -172,3 +172,4 @@ static inline s16 DecodePosition(void) {
     }
     drainPiDmaQueue();
 }
+

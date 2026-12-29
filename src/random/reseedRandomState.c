@@ -1,5 +1,5 @@
-#include "common_local_source_197568495766.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 extern u8 D_800ECC68;
 extern s32 menuFrameCounter;
 extern s32 D_800E2068;
@@ -15,3 +15,4 @@ u32 nextRandom(void);
     seed += D_800E2068;
     D_800E2068 = -(seed * 7 + 5);
 }
+

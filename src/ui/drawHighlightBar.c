@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 s32 drawFadeOverlay(s32 *);
 
 /* Draws a fixed translucent highlight bar (82x14, alpha 0xC0) through drawFadeOverlay. */

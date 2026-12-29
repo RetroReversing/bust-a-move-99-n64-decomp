@@ -1,5 +1,5 @@
-#include "common_local_source_197568495976.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 typedef struct {
     u32 w0;
     u32 w1;
@@ -81,3 +81,4 @@ void appendScoreboardDl(void);
         WORDS(D_800F9740++, 0xE7000000, 0);
     }
 }
+

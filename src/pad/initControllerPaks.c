@@ -1,5 +1,5 @@
-#include "common_local_source_197568495903.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 s32 waitForVsync();
 s32 drainContMsgQueue();
 s32 resetSlotState();
@@ -32,3 +32,4 @@ extern s16 counterTable[];
     }
     resetSlotState();
 }
+

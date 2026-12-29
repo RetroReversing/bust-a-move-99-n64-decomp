@@ -1,5 +1,5 @@
-#include "common_local_source_197568496056.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 void startAssetLoad(void *, s32, s32);
 void huffInitTree(void);
 extern s16 gLzBitBuf, lzMatchLen, lzMatchIndex, lzRingPos;

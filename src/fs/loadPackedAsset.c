@@ -1,5 +1,5 @@
-#include "common_local_source_197568496058.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 extern s32 assetPackOffsets[];
 extern void *assetBufferSlots[];
 extern char assetBufferBase[];
@@ -17,3 +17,4 @@ void decompressAsset(void *, s32, s32);
     dmaRomToRam(assetEntry, &assetHeader, 0x10);
     decompressAsset(assetEntry + 4, dest, assetHeader);
 }
+

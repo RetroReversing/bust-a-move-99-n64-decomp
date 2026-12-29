@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 /* Sets the 4x4 float matrix mtx to the identity: 1.0 on the diagonal, 0 elsewhere. */
 void guMtxIdentF(s32 *mtx)
 {

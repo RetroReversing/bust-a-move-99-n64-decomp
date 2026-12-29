@@ -1,5 +1,5 @@
-#include "common_local_source_197568495900.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 extern u8 savePromptMode, D_800F9FCC;
 extern u8 savePromptSourceSlot[];
 
@@ -13,3 +13,4 @@ s32 findSavePromptSource(s32 slot) {
  }
  { s32 partner = slot ^ 1; if ((savePromptMode >> partner) & 1) return partner; return -1; }
 }
+

@@ -1,5 +1,5 @@
-#include "common_local_source_197568495736.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 typedef struct { u32 code; s16 x, y, w, h; u32 color; } RectPacket;
 extern s16 gMenuMode;
 extern s16 menuRecordCount;

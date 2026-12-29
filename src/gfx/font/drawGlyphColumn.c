@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 void drawFontGlyph(s16, s16, s16, s32);
 extern s16 gMenuSelectedPlayer;
 extern s16 D_80003660[];
@@ -20,3 +20,4 @@ extern s16 D_80003660[];
         }
     }
 }
+

@@ -1,5 +1,5 @@
-#include "common_local_source_197568495883.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 void blankScreen(void);
 void initPadSlots(void);
 void clearBufferTable(void);

@@ -1,5 +1,5 @@
-#include "common_local_source_197568495633.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 /* identical to func_80055184 in BRUNSWICKBOWLING (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8003CF74 in BATTLEZONE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to copyToRamDma in Asteroids Hyper 64 (local match library) (matched), with its names changed by decompdecomp */

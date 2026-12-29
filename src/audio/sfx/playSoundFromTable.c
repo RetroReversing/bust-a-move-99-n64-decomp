@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -27,3 +27,4 @@ extern s16 D_80003F44[];
     index = soundId - 0x3E8;
     selectFileEntry(D_80003F44[index * 2], D_80003F44[(index * 2) + 1]);
 }
+

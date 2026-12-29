@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 extern u8 gSaveHeader[];
 extern u8 D_800D1030[];
 extern u16 movingLayerOffsetY;
@@ -72,3 +72,4 @@ u8 *memcpy(u8 *, u8 *, s32);
     D_800DFB04 = *(u8 *)(D_800D1030 + 0x15E);
     return 0;
 }
+

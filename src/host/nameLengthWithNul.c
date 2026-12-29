@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 /* identical to func_80103E64 in Frogger2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8000CBA4 in CARMAGEDDON64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80007390 in A Bug's Life (local match library) (matched), with its names changed by decompdecomp */
@@ -50,3 +50,4 @@
     }
     return p - name;
 }
+

@@ -1,5 +1,5 @@
-#include "common_local_source_197568495988.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 s32 resetPakMenuState();
 s32 enablePakMenuItems();
 extern s16 pakSavedSlot;
@@ -23,3 +23,4 @@ extern s8 pakMenuDone;
         pakSelectedPort = (u16) pakReportSlot;
     }
 }
+

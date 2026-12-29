@@ -1,5 +1,5 @@
-#include "common_local_source_197568495755.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 extern u8 soundQueueParamA[];
 extern u8 soundTableB[];
 extern u8 soundChannelMap[];

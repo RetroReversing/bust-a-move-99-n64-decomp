@@ -1,5 +1,5 @@
-#include "common_local_source_197568495889.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 typedef struct { u16 stat; u16 b[4]; } X;
 extern u16 rawPadButtons[];
 extern u16 connectedPadMask;
@@ -19,3 +19,4 @@ void _memset(void *, s32, s32);
         *buttons++ = rawPadButtons[3];
     }
 }
+

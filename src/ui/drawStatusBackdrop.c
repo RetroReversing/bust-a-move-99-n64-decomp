@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -38,3 +38,4 @@ extern Gfx *gDisplayListWritePtr;
     gSPTextureRectangleF3D(gDisplayListWritePtr++, 0x80, 0x150, 0x980, 0x220, 0, 0x400, 0x280, 0x400, 0x400);
     gSPTextureRectangleF3D(gDisplayListWritePtr++, 0x300, 0x5d0, 0x780, 0x700, 0, 0, 0x680, 0x400, 0x400);
 }
+

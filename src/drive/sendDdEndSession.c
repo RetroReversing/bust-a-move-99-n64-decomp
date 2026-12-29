@@ -1,5 +1,5 @@
-#include "common_local_source_197568496583.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 extern s32 ddEndSessionFlag;
 s32 disableInterrupts(void);
 void restoreInterrupts(s32 mask);
@@ -16,3 +16,4 @@ s32 sendDdCommand(s32 command, void *buffer, s32 size, s32 arg);
     restoreInterrupts(mask);
     return result;
 }
+

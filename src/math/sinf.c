@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 /* identical to func_80031DD0 in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
 /* identical to sinApprox in TWINE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to sinf in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
@@ -3527,3 +3527,4 @@ int	bits, exponent;
 
 	return ( zero.f );
 }
+

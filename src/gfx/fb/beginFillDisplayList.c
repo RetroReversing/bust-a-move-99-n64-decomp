@@ -1,5 +1,5 @@
-#include "common_local_source_197568495844.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 typedef union { struct { unsigned int w0, w1; } words; long long align; } Gfx;
 extern Gfx *gDisplayListWritePtr;
 /* Appends one display-list command: two 32-bit words, written through the packet pointer. */
@@ -11,3 +11,4 @@ void beginFillDisplayList(s32 menuFillColor) {
  GFX_EMIT(gDisplayListWritePtr++, 0xF7000000, menuFillColor);
  GFX_EMIT(gDisplayListWritePtr++, 0xE7000000, 0);
 }
+

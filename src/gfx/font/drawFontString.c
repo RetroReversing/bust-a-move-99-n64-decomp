@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 extern u8 D_8007D720[];
 extern u8 D_8007D740[];
 extern s32 charToGlyphIndex(u8);

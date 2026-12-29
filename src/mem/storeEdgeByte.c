@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 /* Writes one byte at addr by read-modify-writing the aligned word that holds it (big-endian lanes). Used for the unaligned edges of copyToRamDma. */
 void storeEdgeByte(s32 addr, u8 value) {
     s32 shift;

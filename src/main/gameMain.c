@@ -1,5 +1,5 @@
-#include "common_local_source_197568495709.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 typedef struct { s16 x, y, w, h; } Viewport;
 typedef struct { s32 id; s32 (*run)(s32 prev); } ModeEntry;
 extern ModeEntry gModeTable[];
@@ -119,3 +119,4 @@ void gameMain(void) {
     callNoopSceneHook();
     noopSceneExitHook(0);
 }
+

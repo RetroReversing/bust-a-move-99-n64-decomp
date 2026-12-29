@@ -1,5 +1,5 @@
-#include "common_local_source_197568495703.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 typedef struct { s32 a; s16 b; s16 c; s16 d; s16 e; s8 f; } Pkt;
 extern Pkt wipePacket;
 extern s32 currentRenderSlot;
@@ -16,3 +16,4 @@ void queueRenderPacket(void *, void *, s32);
     pkt->f = frames / 60;
     queueRenderPacket(pkt, (void *)((currentRenderSlot * 0x14) + &renderSlotTable), 0);
 }
+

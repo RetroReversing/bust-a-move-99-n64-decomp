@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 s32 drawDigitGlyph(s32, s32, u8);
 
 /* Draws value as hex digits starting at x, after a leading zero glyph, skipping leading zero digits; each glyph advances x by 8. */ void drawHexValue(s32 value, s32 x) {
@@ -33,3 +33,4 @@ s32 drawDigitGlyph(s32, s32, u8);
         }
     }
 }
+

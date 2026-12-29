@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 extern s8 gPakMenuItemEnabled[];
 extern s16 pakMenuState;
 extern s16 pakMenuMode;
@@ -17,3 +17,4 @@ void closePakFileSelect(void) {
     gPakMenuItemEnabled[7] = 1;
     pakMenuScreen = 6;
 }
+

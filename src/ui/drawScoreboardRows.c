@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 s32 drawGlyphString(u8 *, s32, s32);
 s32 drawSixDigitValue(s32, u8 *, s32);
 s32 getSlotScoreHigh(s32);
@@ -41,3 +41,4 @@ void drawScoreboardRows(void) {
     scoreDigits[1] = 0;
     drawGlyphString(scoreDigits, labelX, 0x64);
 }
+

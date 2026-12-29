@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 void waitForVsync(void);
 void drainContMsgQueue(void);
 void pfsMountChannel(s32);
@@ -46,3 +46,4 @@ extern s16 pakSelectedPort;
         }
     }
 }
+

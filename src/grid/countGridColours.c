@@ -1,5 +1,5 @@
-#include "common_local_source_197568495770.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 typedef struct { u8 flags; u8 pad1; u8 kind; u8 pad3[0xD]; } GridCell;
 extern u8 colourCounts[];
 extern GridCell *gridCells;

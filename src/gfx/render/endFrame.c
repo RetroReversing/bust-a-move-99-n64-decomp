@@ -1,5 +1,5 @@
-#include "common_local_source_197568495700.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 typedef struct { u8 data[0x14]; } RenderSlot;
 typedef struct { u8 data[0x7D00]; } SlotDisplayList;
 extern void (*savedCallback)(RenderSlot *);
@@ -70,3 +70,4 @@ void noopResetState(void *, s32) __attribute__((noreturn));
         }
     }
 }
+

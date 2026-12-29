@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 typedef struct {
     u32 w0;
     u32 w1;
@@ -57,3 +57,4 @@ void drawSlotIconPair(s32 texAddr, s32 tlutAddr, s32 x, s32 y) {
         TEXRECT(gDisplayListWritePtr++, x << 2, y << 2, (x + 0x20) << 2, (y + 0x30) << 2, 0, 0, 0, 1 << 10, 1 << 10);
     }
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 extern void func_80146398(s32 *);
 extern void drawHexValue(s32, s32);
 extern s16 menuScrollY;
@@ -29,3 +29,4 @@ void drawScoreboardValues(void) {
         if (slotActive[3]) drawHexValue(scores[3], rowY);
     }
 }
+

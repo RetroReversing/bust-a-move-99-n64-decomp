@@ -1,5 +1,5 @@
-#include "common_local_source_197568495754.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 extern s16 soundChannelVoice[];
 extern s16 soundChannelFlags[];
 void emptySoundStopHook(s16 voice);
@@ -12,3 +12,4 @@ void stopSoundChannel(s16 channel) {
         soundChannelFlags[channel] = -1;
     }
 }
+

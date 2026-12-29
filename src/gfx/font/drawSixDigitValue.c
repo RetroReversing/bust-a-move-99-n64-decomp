@@ -1,5 +1,5 @@
-#include "common_local_source_197568495980.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 extern void drawDigitGlyph(s32, s32, s32);
 
 /* Draws a six-digit number, high (0-999) then the three digits of low (least significant first), right-aligned at x and 8 pixels per digit. Leading zeros are not drawn, but the last digit always is. */

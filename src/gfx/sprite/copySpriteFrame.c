@@ -1,5 +1,5 @@
-#include "common_local_source_197568495681.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 u8 *func_800A8D8C(u8 *, u8 *, s32);
 
 /* Copies frame number index out of a packed sprite block, using the offset table that follows its 4-byte header. */ void copySpriteFrame(s32 packed, u8 *dest, s32 index) {

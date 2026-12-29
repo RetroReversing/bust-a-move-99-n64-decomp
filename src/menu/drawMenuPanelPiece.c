@@ -1,5 +1,5 @@
-#include "common_local_source_197568495739.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 typedef struct { u8 pad0; u8 u; u8 pad2; u8 v; s16 x, y, w, h; } PanelPiece;
 typedef struct { u32 flags; s16 x, y, w, h; u16 tpage; u8 u, v; s16 clutX, clutY; } Sprite;
 extern PanelPiece menuPanelPieces[];
@@ -36,3 +36,4 @@ void queueSpriteDraw(Sprite *sprite, s32 slot, s32 layer, s32 blend);
     menuPanelSprite.clutY = texY + (clutRow + 0xE8);
     queueSpriteDraw(&menuPanelSprite, getCurrentRenderSlot(), 0, 0);
 }
+

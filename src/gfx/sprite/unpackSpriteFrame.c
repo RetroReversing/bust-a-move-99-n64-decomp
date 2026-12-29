@@ -1,5 +1,5 @@
-#include "common_local_source_197568495683.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 u32 readU32LE(void *p);
 u16 readLittleEndianU16(void *p);
 void copySpriteFrame(s32 *file, u8 *dst, s16 index);

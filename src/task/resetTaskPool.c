@@ -1,5 +1,5 @@
-#include "common_local_source_197568495758.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 s32 resetTaskSlot();
 extern char taskPool[];
@@ -17,3 +17,4 @@ extern s32 *currentTaskSlot;
         slot = temp_v0;
     } while (temp_v0 < 0x14);
 }
+

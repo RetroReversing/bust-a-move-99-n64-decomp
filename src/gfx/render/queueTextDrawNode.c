@@ -1,5 +1,5 @@
-#include "common_local_source_197568495927.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 s32 queueDrawCommand(s32, s32, void *);
 extern u16 spriteOffsetX;
 extern u16 spriteOffsetY;
@@ -25,3 +25,4 @@ typedef struct {
     drawNode.s[4] = *(u16 *)(textRecord + 0x12);
     queueDrawCommand(6, drawLayer, &drawNode);
 }
+

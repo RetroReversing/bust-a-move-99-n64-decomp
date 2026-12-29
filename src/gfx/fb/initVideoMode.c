@@ -1,5 +1,5 @@
-#include "common_local_source_197568495836.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 void func_800A2520(void *); /* matched callee */
 void func_800A2570(u32); /* matched callee */
 extern volatile s32 osTvType;
@@ -26,3 +26,4 @@ extern s32 screenHeight;
         frameBufferSetFlag = 1;
     }
 }
+

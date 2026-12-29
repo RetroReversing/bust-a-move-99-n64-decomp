@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 /* identical to func_8005F7C8 in Bust A Move 2 (matched), with its names changed by decompdecomp */
 typedef struct { s16 x, y, z; u16 flag; s16 s, t; u8 r, g, b, a; } Vtx;
 typedef struct { s32 unk0; u16 unk4; u16 unk6; char pad8[6]; u8 unkE; u8 unkF; } Src;
@@ -25,3 +25,4 @@ extern s16 spriteOffsetY;
     vertex->b = 0xFF;
     vertex->a = 0xFF;
 }
+

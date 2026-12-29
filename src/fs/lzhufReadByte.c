@@ -1,5 +1,5 @@
-#include "common_local_source_197568496057.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 typedef struct { u8 p0[8]; s32 idx; u32 pos; u32 end; } Stream;
 extern Stream *gLzStream;
 extern u8 *assetBufferSlots[];

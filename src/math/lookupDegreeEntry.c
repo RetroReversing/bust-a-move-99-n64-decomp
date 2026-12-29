@@ -1,5 +1,5 @@
-#include "common_local_source_197568495785.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 extern s16 degreeTable[];
 
 /* Returns the degreeTable entry for an angle in degrees, mirroring negative angles around -90. */ int lookupDegreeEntry(s32 angle) {
@@ -8,3 +8,4 @@ extern s16 degreeTable[];
     }
     return degreeTable[(0x5A - angle) % 360];
 }
+

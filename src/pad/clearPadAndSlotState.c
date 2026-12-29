@@ -1,5 +1,5 @@
-#include "common_local_source_197568495716.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 extern s32 D_800D11C0;
 extern s32 padPressedBits;
@@ -62,3 +62,4 @@ extern s8 D_800D1267;
     D_800D1263 = 0;
     D_800D1267 = 0;
 }
+

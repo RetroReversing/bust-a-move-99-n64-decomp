@@ -1,5 +1,5 @@
-#include "common_local_source_197568495694.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 void queueRenderPacket(s32, s32, s32);
 extern s32 renderSlotTable;
 extern s32 currentRenderSlot;
@@ -21,3 +21,4 @@ extern s32 wipePacket;
     *(s8 *)(packet + 0xC) = alpha;
     queueRenderPacket((s32)packet, slot, 0);
 }
+

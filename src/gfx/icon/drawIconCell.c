@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 void swapFramebufferRedBlue(s16 *arg0);
 void blitRectToFramebuffer(void *arg0, u16 *arg1);
 void emptyFlushHook();
@@ -25,3 +25,4 @@ void drawIconCell(u16 *pixels, s16 cell) {
     swapFramebufferRedBlue(rect);
     emptyFlushHook(0);
 }
+

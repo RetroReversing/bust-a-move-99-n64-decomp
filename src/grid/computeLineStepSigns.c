@@ -1,5 +1,5 @@
-#include "common_local_source_197568495776.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 typedef struct { s16 x, y; } Point16;
 extern s16 lineStepCount;
 extern s16 lineEndX;

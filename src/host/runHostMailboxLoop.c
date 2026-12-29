@@ -1,5 +1,5 @@
-#include "common_local_source_197568495639.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 void func_80080F70(s32 *, s32);
 s32 func_80080FA4(s32 *);
 void func_80080FDC(s32);
@@ -75,3 +75,4 @@ extern s32 D_800BE608;
     } while (keepLooping || D_800BE7B2 == 0);
     func_80080F70((s32 *)0xB1FFFFF0, 0);
 }
+

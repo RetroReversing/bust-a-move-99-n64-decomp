@@ -1,5 +1,5 @@
-#include "common_local_source_197568495843.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 typedef struct { u32 w0, w1; } Gfx;
 typedef struct {
     u32 type;
@@ -49,3 +49,4 @@ void osSpTaskStartGo(Task *t);
     osSpTaskLoad(audioTask);
     osSpTaskStartGo(audioTask);
 }
+

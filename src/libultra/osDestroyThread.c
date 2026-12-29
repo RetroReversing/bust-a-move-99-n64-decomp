@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 s32 __osDispatchThread();
 s32 saveAndDisableInterrupts();
 s32 restoreSavedInterrupts();
@@ -69,3 +69,4 @@ done:
   }
   restoreSavedInterrupts(savedIntLevel);
 }
+

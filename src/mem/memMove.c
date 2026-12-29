@@ -1,5 +1,5 @@
-#include "common_local_source_197568495917.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 /* Copies size bytes from src to dst, handling overlap: copies forwards when dst is below src, backwards otherwise. */ void memMove(u8 *dst, u8 *src, s32 size) {
     u8 byte;
     s32 index;
@@ -24,3 +24,4 @@
         }
     }
 }
+

@@ -1,5 +1,5 @@
-#include "common_local_source_197568495734.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 extern u8 padBitToPlayer[];
 extern s32 (*D_80003628)(void);
 extern s16 gMenuMode;
@@ -271,3 +271,4 @@ s32 queueSpriteTables(void);
         gMenuSelectedPlayer = 0;
     }
 }
+

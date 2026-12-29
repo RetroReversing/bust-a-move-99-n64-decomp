@@ -1,5 +1,5 @@
-#include "common_local_source_197568495902.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 extern char slotTimers[];
 extern s16 counterTable;
 extern s16 padSlotCounter;
@@ -35,3 +35,4 @@ void resetSlotState(void) {
         *timerPtr = 0;
     } while (slot < 4);
 }
+

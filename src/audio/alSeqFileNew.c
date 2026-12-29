@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 /* identical to alSeqFileNew in BATTLEZONE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to alSeqFileNew in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
@@ -35,3 +35,4 @@ __repair_literal = 0;
 if (i < M2C_FIELD(file, s16 *, 2)) goto __repair_rows;
     }
 }
+

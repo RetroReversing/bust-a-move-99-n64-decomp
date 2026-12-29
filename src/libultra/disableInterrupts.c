@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 /* identical to func_8003C740 in BATTLEZONE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_802A6BB0 in Armorines Project S. (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800B5E90 in AIDYN_CHRONICLES (local match library) (matched), with its names changed by decompdecomp */
@@ -28,3 +28,4 @@ M2C_UNK __osSetSR(s32);                         /* extern */
     __osSetSR(status & ~1);
     return status & 1;
 }
+

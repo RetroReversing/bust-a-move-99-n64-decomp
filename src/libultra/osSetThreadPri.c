@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 s32 __osEnqueueAndYield();
 s32 __osEnqueueThread();
 s32 saveAndDisableInterrupts();
@@ -42,3 +42,4 @@ void osSetThreadPri(void *thread, s32 priority)
   }
   restoreSavedInterrupts(savedIntLevel);
 }
+

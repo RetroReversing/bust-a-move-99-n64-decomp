@@ -1,5 +1,5 @@
-#include "common_local_source_197568495772.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 typedef struct {
     u8 pad[8];
     u8 vx;
@@ -21,3 +21,4 @@ void moveSpriteByVelocity(MoveRec *sprite) {
     frac = sprite->fracY;
     if (!(sprite->vy & 0x80)) { sprite->fracY = ((sprite->vy & 0x7F) + frac) & 0xF; sprite->y += ((sprite->vy & 0x7F) + frac) >> 4; } else { sprite->fracY = ((sprite->vy & 0x7F) + frac) & 0xF; sprite->y -= ((sprite->vy & 0x7F) + frac) >> 4; }
 }
+

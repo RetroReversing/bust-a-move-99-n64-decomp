@@ -1,5 +1,5 @@
-#include "common_local_source_197568495971.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 s32 framebufferPixelAddr(s32 arg0, s32 arg1);
 void drawSlotTexStrips6(s32 a, s32 b, s32 c, s32 d);
 void drawSlotTexStrips3(s32 a, s32 b, s32 c, s32 d);
@@ -30,3 +30,4 @@ extern s16 menuScrollY[];
         }
     }
 }
+

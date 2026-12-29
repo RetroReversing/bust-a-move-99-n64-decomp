@@ -1,5 +1,5 @@
-#include "common_local_source_197568495923.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 typedef struct DrawNode { s32 kind; s16 x4; u16 x6; void *data; struct DrawNode *next; } DrawNode;
 extern DrawNode *D_800FBBC8;
 extern s16 D_800FA7D4;
@@ -73,3 +73,4 @@ void processPadReadResults(void);
     spriteStateFlag = 0;
     processPadReadResults();
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 /* Partial candidate from function #184683594920 in project #43; rechecked locally. */
 /* identical to initDriveThread in Asteroids Hyper 64 (local match library) (matched), with its names changed by decompdecomp */
 typedef struct { s32 pad[6]; } Mq;
@@ -33,3 +33,4 @@ void driveThreadMain(void *);
         osStartThread(driveThread);
     }
 }
+

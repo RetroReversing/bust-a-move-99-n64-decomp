@@ -1,5 +1,5 @@
-#include "common_local_source_197568495632.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 void storeWord(s32 *, s32);
 void storeByte(s32, u8);
 /* Copies count bytes from bytes to addr, storing single bytes up to a word boundary and then whole words. */

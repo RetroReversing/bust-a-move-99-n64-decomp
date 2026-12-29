@@ -1,5 +1,5 @@
-#include "common_local_source_197568495663.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 s32 noopDeviceIdleCheck(s32, s8 *, s32);
 s32 getAssetInfo(void *, s32);
 void updateElapsedTicks(s32);

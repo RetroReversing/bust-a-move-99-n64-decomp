@@ -1,5 +1,5 @@
-#include "common_local_source_197568495940.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 typedef struct {
     u32 w0;
     u32 w1;
@@ -262,3 +262,4 @@ void func_8008FA04(Img5D *, s32, s32);
     }
     emitTintCombineGfx();
 }
+

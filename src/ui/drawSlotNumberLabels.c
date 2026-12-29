@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 void drawDigitGlyph(s32, s32, s32);
 extern s16 menuScrollY;
 extern u8 slotActive[];
@@ -19,3 +19,4 @@ void drawSlotNumberLabels(void) {
         drawDigitGlyph(labelX + offsetX, labelY, slot);
     }
 }
+

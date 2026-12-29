@@ -1,5 +1,5 @@
-#include "common_local_source_197568495888.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 extern s16 stickSpeedX[];
 
 /* Sets every stickSpeedX entry to the maximum speed, 0x7FFF. */
@@ -11,3 +11,4 @@ void resetStickSpeedX(void) {
         stickSpeedX[i] = maxSpeed;
     }
 }
+

@@ -1,5 +1,5 @@
-#include "common_local_source_197568495874.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 s32 framebufferPixelAddr(s16, s16);
 extern u8 nibbleSwapTable[];
 
@@ -22,3 +22,4 @@ extern u8 nibbleSwapTable[];
         srcRow += rect[2] * 2;
     }
 }
+

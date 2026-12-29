@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 typedef struct {
     u32 w0;
     u32 w1;
@@ -84,3 +84,4 @@ void drawFadeOverlay(Fade *fade) {
         WORDS(gDisplayListWritePtr++, 0xE7000000, 0);
     }
 }
+

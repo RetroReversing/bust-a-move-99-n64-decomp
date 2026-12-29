@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 typedef struct { u8 pad[0x68]; } OSPfsX;
 s32 osPfsFindFile();
 s32 osPfsInitPak();

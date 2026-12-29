@@ -1,5 +1,5 @@
-#include "common_local_source_197568495627.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 /* identical to func_8003CAE0 in BATTLEZONE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to copyFromRomDma in Asteroids Hyper 64 (local match library) (matched), with its names changed by decompdecomp */
 u8 readRomByteAlias(u32);
@@ -42,3 +42,4 @@ extern u8 gRomDmaQueue[], romDmaIoMesg[];
         len--;
     }
 }
+

@@ -1,5 +1,5 @@
-#include "common_local_source_197568495994.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 void scanPakSlots(void);
 extern void *pakMenuItemLabels[];
 extern u8 D_80079A80[];
@@ -38,3 +38,4 @@ extern u8 pakScanFound;
     }
     enabled[2] = 1;
 }
+

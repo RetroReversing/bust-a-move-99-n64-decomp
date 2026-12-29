@@ -1,5 +1,5 @@
-#include "common_local_source_197568495748.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 void setSeqVolumeTarget(s32, s32, s32);
 s32 setSoundChannelFlags(s32, s32);
 void noopSoundInitHook(void);

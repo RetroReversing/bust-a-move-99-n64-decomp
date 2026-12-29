@@ -1,5 +1,5 @@
-#include "common_local_source_197568495847.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 typedef struct { u32 w0, w1; } Gfx;
 extern u8 frameBufferSetFlag;
 extern u8 D_800F9FCC;

@@ -1,5 +1,5 @@
-#include "common_local_source_197568495711.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 typedef struct { u8 data[0x19FC]; u32 crc; } SaveExt;
 typedef struct { u8 slot; u8 used; u8 data[0x7A]; u32 crc; } SaveHeader;
 extern SaveExt *saveExtBuffer;

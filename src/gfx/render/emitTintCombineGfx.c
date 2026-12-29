@@ -1,5 +1,5 @@
-#include "common_local_source_197568495935.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 typedef union { struct { unsigned int w0,w1; } words; long long align; } Gfx;
 extern Gfx *gDisplayListWritePtr;
 extern s8 tintPending;
@@ -15,3 +15,4 @@ void emitTintCombineGfx(void) {
   RAW(gDisplayListWritePtr++,0xE7000000,0);
  }
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 void emptyFileInitHook(void);
 void noopFileCallbackHook(void *);
 s16 initFileEntryTable(s32 *);
@@ -33,3 +33,4 @@ extern void emptyFileCallback(void);
     } while (entryCount < 0);
     noopFileCallbackHook(emptyFileCallback);
 }
+

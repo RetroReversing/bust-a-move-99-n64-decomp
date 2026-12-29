@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 s32 readRomByte(s32);
 void storeByte(s32, s32);
 /* Copies length bytes from ROM at romAddr to dstAddr, one byte at a time through storeByte. */
@@ -13,3 +13,4 @@ void copyRomBytes(s32 dstAddr, s32 romAddr, s32 length) {
         } while (remaining != -1);
     }
 }
+

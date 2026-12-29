@@ -1,5 +1,5 @@
-#include "common_local_source_197568495775.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 extern u8 D_800ECDCE;
 typedef struct { u8 pad[0xC]; s16 x; s16 y; } PosRec;
 
@@ -42,3 +42,4 @@ typedef struct { u8 pad[0xC]; s16 x; s16 y; } PosRec;
     }
     *col = colNum;
 }
+

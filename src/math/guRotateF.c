@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_9dc408744dc63186c500.h"
+#line 1 "func.c"
 f32 __cosf(f32);
 extern void guNormalize(float *x, float *y, float *z);
 extern void guMtxIdentF(float mf[4][4]);
