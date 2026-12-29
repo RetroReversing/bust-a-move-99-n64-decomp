@@ -1,1 +1,0 @@
-/* Empty hook; does nothing. Called during main init with an argument that is ignored. */ void noopSetupHook(void) {}

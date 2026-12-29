@@ -95,7 +95,7 @@
 <g><title>driveThreadMain: {&#x27;matched&#x27;: 1}</title>
 <rect x="270.000" y="160" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80082424: {&#x27;matched&#x27;: 1}</title>
+<g><title>sendDdEndSession: {&#x27;matched&#x27;: 1}</title>
 <rect x="280.000" y="160" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>requestDriveService: {&#x27;matched&#x27;: 1}</title>
@@ -371,7 +371,7 @@
 <g><title>queueSpriteTables: {&#x27;matched&#x27;: 1}</title>
 <rect x="390.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80086998: {&#x27;matched&#x27;: 1}</title>
+<g><title>runPauseMenuFrame: {&#x27;matched&#x27;: 1}</title>
 <rect x="400.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>checkPauseButton: {&#x27;matched&#x27;: 1}</title>
@@ -476,7 +476,7 @@
 <g><title>altRandNext: {&#x27;matched&#x27;: 1}</title>
 <rect x="740.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80089054: {&#x27;matched&#x27;: 1}</title>
+<g><title>countUsedColours: {&#x27;matched&#x27;: 1}</title>
 <rect x="750.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>countGridColours: {&#x27;matched&#x27;: 1}</title>
@@ -833,7 +833,7 @@
 <g><title>noopIndirectHook: {&#x27;matched&#x27;: 1}</title>
 <rect x="330.000" y="190" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8008B7B4: {&#x27;matched&#x27;: 1}</title>
+<g><title>resetStickSpeedX: {&#x27;matched&#x27;: 1}</title>
 <rect x="340.000" y="190" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>copyPadButtons: {&#x27;matched&#x27;: 1}</title>
@@ -869,7 +869,7 @@
 <g><title>addToCounter: {&#x27;matched&#x27;: 1}</title>
 <rect x="450.000" y="190" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8008C15C: {&#x27;matched&#x27;: 1}</title>
+<g><title>findSavePromptSource: {&#x27;matched&#x27;: 1}</title>
 <rect x="460.000" y="190" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>updateSlotTimers: {&#x27;matched&#x27;: 1}</title>
@@ -884,7 +884,7 @@
 <g><title>updateControllerSlots: {&#x27;matched&#x27;: 1}</title>
 <rect x="500.000" y="190" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8008C72C: {&#x27;matched&#x27;: 1}</title>
+<g><title>isBustAMoveSaveEntry: {&#x27;matched&#x27;: 1}</title>
 <rect x="510.000" y="190" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>isNB3ETag: {&#x27;matched&#x27;: 1}</title>
@@ -893,10 +893,10 @@
 <g><title>initHeap: {&#x27;matched&#x27;: 1}</title>
 <rect x="530.000" y="190" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8008C7C4: {&#x27;matched&#x27;: 1}</title>
+<g><title>clearAndInitHeapArena: {&#x27;matched&#x27;: 1}</title>
 <rect x="540.000" y="190" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8008C824: {&#x27;matched&#x27;: 1}</title>
+<g><title>clearAndInitLargeHeapArena: {&#x27;matched&#x27;: 1}</title>
 <rect x="550.000" y="190" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>heapAllocBlock: {&#x27;matched&#x27;: 1}</title>
@@ -914,7 +914,7 @@
 <g><title>copyStringBounded: {&#x27;matched&#x27;: 1}</title>
 <rect x="600.000" y="190" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8008CBB4: {&#x27;matched&#x27;: 1}</title>
+<g><title>namesDiffer: {&#x27;matched&#x27;: 1}</title>
 <rect x="610.000" y="190" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>_memset: {&#x27;matched&#x27;: 1}</title>
@@ -986,10 +986,10 @@
 <g><title>drawTintedSprite: {&#x27;matched&#x27;: 1}</title>
 <rect x="40.000" y="200" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8008DB94: {&#x27;matched&#x27;: 1}</title>
+<g><title>drawSpriteImage: {&#x27;matched&#x27;: 1}</title>
 <rect x="50.000" y="200" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8008E558: {&#x27;matched&#x27;: 1}</title>
+<g><title>emitSpriteImageGfx: {&#x27;matched&#x27;: 1}</title>
 <rect x="60.000" y="200" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>drawClutSprite: {&#x27;matched&#x27;: 1}</title>
@@ -1052,7 +1052,7 @@
 <g><title>startGameThread: {&#x27;matched&#x27;: 1}</title>
 <rect x="260.000" y="200" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8008FD78: {&#x27;matched&#x27;: 1}</title>
+<g><title>setSpriteStateFlag: {&#x27;matched&#x27;: 1}</title>
 <rect x="270.000" y="200" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>insertSpriteEntry: {&#x27;matched&#x27;: 1}</title>
@@ -1091,7 +1091,7 @@
 <g><title>appendCursorLoadDl: {&#x27;matched&#x27;: 1}</title>
 <rect x="390.000" y="200" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800911EC: {&#x27;matched&#x27;: 1}</title>
+<g><title>appendCursorSetupDl: {&#x27;matched&#x27;: 1}</title>
 <rect x="400.000" y="200" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>drawStatusBackdrop: {&#x27;matched&#x27;: 1}</title>
@@ -1193,7 +1193,7 @@
 <g><title>pakProbeWithMessage: {&#x27;matched&#x27;: 1}</title>
 <rect x="730.000" y="200" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80092C1C: {&#x27;matched&#x27;: 1}</title>
+<g><title>selectFirstFreePakSlot: {&#x27;matched&#x27;: 1}</title>
 <rect x="740.000" y="200" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>closePakFileSelect: {&#x27;matched&#x27;: 1}</title>
@@ -1211,7 +1211,7 @@
 <g><title>resetPakMenuScreen: {&#x27;matched&#x27;: 1}</title>
 <rect x="790.000" y="200" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800930E8: {&#x27;matched&#x27;: 1}</title>
+<g><title>swapPakMenuStrings: {&#x27;matched&#x27;: 1}</title>
 <rect x="800.000" y="200" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>resetPakMenu: {&#x27;matched&#x27;: 1}</title>
@@ -2309,7 +2309,7 @@
 <g><title>playSndpRequest: {&#x27;matched&#x27;: 1}</title>
 <rect x="450.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800ABED8: {&#x27;matched&#x27;: 1}</title>
+<g><title>sndpInitVoices: {&#x27;matched&#x27;: 1}</title>
 <rect x="460.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>audioSystemInit: {&#x27;matched&#x27;: 1}</title>
@@ -2375,7 +2375,7 @@
 <g><title>clearBufferTable: {&#x27;matched&#x27;: 1}</title>
 <rect x="670.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800ACC38: {&#x27;matched&#x27;: 1}</title>
+<g><title>requestVideoModeReapply: {&#x27;matched&#x27;: 1}</title>
 <rect x="680.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>loadMenuAssets: {&#x27;matched&#x27;: 1}</title>
@@ -2465,7 +2465,7 @@
 <g><title>applyVolumeLevels: {&#x27;matched&#x27;: 1}</title>
 <rect x="170.000" y="260" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800AFE80: {&#x27;matched&#x27;: 1}</title>
+<g><title>tickAndDrawTaskPool: {&#x27;matched&#x27;: 1}</title>
 <rect x="180.000" y="260" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>queueMenuSprite: {&#x27;matched&#x27;: 1}</title>
@@ -2558,7 +2558,7 @@
 <g><title>loadSlotPickSaves: {&#x27;matched&#x27;: 1}</title>
 <rect x="480.000" y="260" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800B1C1C: {&#x27;matched&#x27;: 1}</title>
+<g><title>tickSlotPickState: {&#x27;matched&#x27;: 1}</title>
 <rect x="490.000" y="260" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>clearStageBuffers: {&#x27;matched&#x27;: 1}</title>
@@ -2852,7 +2852,7 @@
 <g><title>drawSavePromptCursorItem: {&#x27;matched&#x27;: 1}</title>
 <rect x="660.000" y="270" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800B794C: {&#x27;matched&#x27;: 1}</title>
+<g><title>drawTimeDigit: {&#x27;matched&#x27;: 1}</title>
 <rect x="670.000" y="270" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>drawTimeDisplay: {&#x27;matched&#x27;: 1}</title>
@@ -2885,7 +2885,7 @@
 <g><title>uploadPromptPixels: {&#x27;matched&#x27;: 1}</title>
 <rect x="770.000" y="270" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800B8130: {&#x27;matched&#x27;: 1}</title>
+<g><title>addCellMark: {&#x27;matched&#x27;: 1}</title>
 <rect x="780.000" y="270" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>copyStateBlocks: {&#x27;matched&#x27;: 1}</title>

@@ -2389,7 +2389,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:57ac852a1cfc92103c65fce8e30f523ebb5db06e334aa950144baacd0c5efe2c:897d5fc76f6f6f2b32391b8b5a46c92fdb968bec2bbcbc5062877e47fc2d6cac"
  },
  {
-  "function": "func_8008C72C",
+  "function": "isBustAMoveSaveEntry",
   "text": "Target (40 bytes, leaf): addiu v0,v0,%lo(D_800FA378); sll a0,a0,5; addu a0,a0,v0; lw v0,4(a0); lui v1,0x4e42; ori v1,v1,0x4345; xor v0,v0,v1; jr ra; sltiu v0,v0,1. Source: return *(s32*)(D + (arg0<<5) + 4) == 0x4E423345. Tried 3 forms, all 665 with the same instructions: (1) s32 *p = D + (arg0<<5); p[1] == 0x4E423345; (2) char *b = D; *(s32*)(b + (arg0<<5) + 4) == ...; (3) off = arg0<<5; p = (s32*)(off + (s32)D); p[1] == .... In every case gcc folds the +4 into %lo(D_800FA37C) and emits lui/lw from it, so the target's base register (addiu from %lo(D_800FA378)) and the sll/addu ordering are never reproduced. Next step: the target keeps the symbol address as an unfolded base, so try an expression gcc cannot fold to a symbol+constant, e.g. a function-local pointer copied through an int cast with an intervening xor or a cast to an unsigned type, or a struct type whose field is not at offset 0 relative to D. Don't repeat the forms above.",
   "by": "claude-haiku-64",
   "created_at": 1797179791.84865,
@@ -2398,7 +2398,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:57ac852a1cfc92103c65fce8e30f523ebb5db06e334aa950144baacd0c5efe2c:8c274a08db6c4d968d9b7fa5585170bf269679de4184f8630428fde4a3c0eca1"
  },
  {
-  "function": "func_8008B7B4",
+  "function": "resetStickSpeedX",
   "text": "Target (44 bytes, 11 insns): li a0,0x7FFF is issued first, then addiu v1,zero,3; lui v0,%hi(D_800FA368); addiu v0,v0,%lo(D_800FA368); addiu v0,v0,6 (the +6 is NOT folded into the %lo); loop: sh a0,0(v0); addiu v1,v1,-1; bgez v1; addiu v0,v0,-2; jr ra; nop. Every C spelling I tried folds +6 into the address (D_800FA36E) and so scores 550: `char *p = D_800FA368 + 6`, `p = D_800FA368; p += 6`, `s16 *p = D_800FA368; p = p + i`. Next step: untested \u2014 make the offset non-foldable, e.g. the 6 comes from a separate variable or the loop index is loaded from memory, or the symbol is declared as a different object type; and hoist the 0x7FFF constant into a local declared before the pointer.",
   "by": "claude-haiku-65",
   "created_at": 1797179793.4889889,
@@ -2407,7 +2407,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:57ac852a1cfc92103c65fce8e30f523ebb5db06e334aa950144baacd0c5efe2c:552426c279e0f55636c77b5e07c288b7c5fc75accf12d7060d69c65733429534"
  },
  {
-  "function": "func_80089054",
+  "function": "countUsedColours",
   "text": "Target (14 insns): loop over 8 bytes of D_800DE178 counting nonzero, body is `bnel v0,zero` with `addiu a0,a0,1` in the delay slot (if-count as branch-likely), index in v1, base built as lui v0 + addiu a1 = D_800DE178 kept in a1, and `addu v0,v1,a1; lbu v0,0(v0)`. The count starts from a move of the same zero that initialises the index (move v1,zero; move a0,v1). Best this claim: 880 (plain for-loop with if/count++, revision de7edd4adfc94ba4db9c); pointer/do-while variants were worse (1190). Next step: untested \u2014 make the base a separate local (u8 *a1 = D_800DE178) and write the count as the if-branch with count++ as the only statement, keeping i as the index, to get the bnel form.",
   "by": "claude-haiku-65",
   "created_at": 1797179865.211186,
@@ -2416,7 +2416,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:57ac852a1cfc92103c65fce8e30f523ebb5db06e334aa950144baacd0c5efe2c:35e260982415273eaed10d283c425c0f4ddd5a9f8fa21e79b68ffee125a0880a"
  },
  {
-  "function": "func_800ABED8",
+  "function": "sndpInitVoices",
   "text": "Target (56 bytes, leaf): a1=7; v0=&D_80136050 (lui/addiu, the address not the value); v1=*(u16*)(*(arg0+0xC)+0xE); lui v0,%hi(D_801360D0); sh v1,%lo(D_801360D0)(v0); a0=v0+a1 (the pointer is computed from the runtime counter a1, after the sh); loop: sb zero,0(a0); a1-=1; bgez a1; a0-=1 (delay slot). Tried 3 forms at 835 (40%): (1) p = D+7 with p-- and i counter; (2) base=D; v=loaded value; p=base+i, then sh; (3) base[i]=0 with i-- indexing. Every form makes gcc fold D+7 into a constant address (raw 0x80136057 in the diff) and computes the store pointer and the loaded value in a different order; the target instead keeps the counter in a1 and forms a0 = &D + a1 only after the lw/lhu/sh sequence. Next step: keep i in a register and make the pointer from base+i after the sh, with the sh's value loaded into a temporary before the base is re-materialised (an explicit reload of D_80136050 address after the store); avoid spelling the 7 as a constant in the pointer. Saved best under this profile is 380 (sn-n64-281), so try_compiler on that C first.",
   "by": "claude-haiku-64",
   "created_at": 1797179987.18482,
@@ -2461,7 +2461,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:57ac852a1cfc92103c65fce8e30f523ebb5db06e334aa950144baacd0c5efe2c:ebabf49979e320f7dd4e0774b5b549a44c7245495e1cf75a21fc2bf865e98024"
  },
  {
-  "function": "func_8008CBB4",
+  "function": "namesDiffer",
   "text": "goto-loop form with if (c1 != c2) return 1 and final return arg1 != NULL\nscore 805, branch orientation differs (bne vs beq) and final return compiled as sltu",
   "by": "claude-haiku-64",
   "created_at": 1797180418.881997,
@@ -2479,7 +2479,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:57ac852a1cfc92103c65fce8e30f523ebb5db06e334aa950144baacd0c5efe2c:e60210ca47dc33c39edfdd2603662c6b69c20c39976a80bd4e745f7c36845d90"
  },
  {
-  "function": "func_80092C1C",
+  "function": "selectFirstFreePakSlot",
   "text": "Target (24 insns): i=0 in a0; a2=hi(D_800FBC05); a1=&D_800FA168 (lui v0 + addiu a1,v0,lo); D_800FBBD2=1 (sh via v1); D_80079D9C=4 (sh via v1); loop: lw v0,0(a1); bnel v0,0 -> L58 with delay i++; else jr ra with delay sb a0 to D_800FBC05. L58: slti v0,a0,16; bnez v0 loop with delay addiu a1,4. Best 860 (saved). Tried: for(;;) with i/p locals (875); reordered i++/check/p++ (1865, compiler emitted beqz forms). Unmatched part is register allocation (a0 counter, a1 pointer) and store placement in the delay slot of jr ra; the loop uses bnel with delay-slot increment, which plain C did not reproduce. Next step: try a while loop with the p++ in the bottom and i++ before the bottom test, keeping a0 as the counter.\ndo-while with *p==0 early store/return; for(;;) variants with i>=16 check\n875 (ordering of p++/i++ moved the bnel form wrong: 1865)",
   "by": "claude-haiku-65",
   "created_at": 1797180531.13056,
@@ -2540,7 +2540,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:57ac852a1cfc92103c65fce8e30f523ebb5db06e334aa950144baacd0c5efe2c:0518b635d75aabfc475873142cbc2e25daf95b04d7128407f2ec087c45743125"
  },
  {
-  "function": "func_800B1C1C",
+  "function": "tickSlotPickState",
   "text": "Under sn-n64-281 (-G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64) the saved C scores 795. Target starts `lui $a1,%hi(D_80136806)`, with `lhu $a0,%lo(D_80136806)($a1)`, `addiu`, `andi $a0,$a0,3`, `sh $a0,%lo(...)($a1)`, so the counter is read and written through the lui base with %lo folded into the access. Tried under sn profile: `temp=(D+1)&3; D=temp; fn(temp,&D)` 895; `u16 *p=&D` 895. Under the function's own profile: array-deref fn-pointer version 2480 (worse than saved 1030). Next step: under sn-n64-281 get the counter update to use a lui-based address with %lo on lhu/sh, then check the target's call-argument setup after jalr (the diff was truncated there) before changing other spellings.",
   "by": "claude-haiku-65",
   "created_at": 1797181291.143988,
@@ -2576,7 +2576,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:57ac852a1cfc92103c65fce8e30f523ebb5db06e334aa950144baacd0c5efe2c:ecd982030a0f74bc2970b5c406389c4f525bdeda08c905b1ba471b5533d0bbfa"
  },
  {
-  "function": "func_8008C7C4",
+  "function": "clearAndInitHeapArena",
   "text": "Under sn-n64-281 (-G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64) the best is 40 (98.3%): a do-while clearing loop `i=0; p=&D_80159000; do { *(i+p)=0; i++; } while (i < D_800FA740);` after `D_800FA740 = 0x37000`, then `*(s32*)&D_80159000 = D_800FA740; D_800FA748=&D_80159000; D_800FA744=D_800FA740;`. Only 8 register differences remain: the target keeps the loop counter in $v1 and the global's base in $a0 (`lui $a0,%hi(D_800FA740)` reused for the store and the loop-bound load), with the pointer in $a1. Tried: `for` loop with p[i] 70; swapping declaration order of p and i 235. Under the function's own profile (KMC 2.7.2) the same source scores 875 (saved 670), so use sn-n64-281 for this function. Next step: under sn-n64-281 run try_local_repairs on the 40 source to fix register assignment (counter in v1, global base in a0), keeping statement order.",
   "by": "claude-haiku-65",
   "created_at": 1797181675.340323,
@@ -2585,7 +2585,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:57ac852a1cfc92103c65fce8e30f523ebb5db06e334aa950144baacd0c5efe2c:44aaff2c78623ae8c09f908403ffce4709e122e894468a8313c475056d08d779"
  },
  {
-  "function": "func_8008C824",
+  "function": "clearAndInitLargeHeapArena",
   "text": "Loop body with D_800FA740 re-read in the loop condition. Tried 3 plain-C forms: indexed array loop (1020), do-while with pointer p=&D_80198000[i] (770), base-pointer variant (770). The 770 forms match the store and loop skeleton but the compiler keeps an extra register copy of the base (move/addu into $a2/$a0) and does not reuse the hi-half of D_800FA740 ($a0) for the later lw. Target keeps $a0=%hi(D_800FA740) live from the first store through the loop; try a local for the address of D_800FA740 or reorder the first store. Also an sn-n64-281 profile hit 350 (see brief). Next step: try_compiler with the sn-n64-281 flags on the 770 C.",
   "by": "claude-haiku-64",
   "created_at": 1797181756.056793,
@@ -2639,7 +2639,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:57ac852a1cfc92103c65fce8e30f523ebb5db06e334aa950144baacd0c5efe2c:9b8a77448ed5391d5954b146b5f6a3dba9f30eccdce3faae032c3dafcdbf06f1"
  },
  {
-  "function": "func_8008C15C",
+  "function": "findSavePromptSource",
   "text": "Not matched. Best saved score 2120 (merged form: if D_800F9FCC==0xC {v=D_80158B84[arg0]; if v==arg0 return 4;} else {v=arg0^1;} if !((D_800ECEC4>>v)&1) return -1; return v; with s32 return). Tried and judged: u8 return (2955-3235), separate returns per path (2850), swapped if arms (2120, same diff), per-path -1 with shared return (3370), unsigned char temp for the lookup (2120, same diff). Remaining diff: target lays out the != block out of line with lui ECEC4 hoisted into the bnel delay slot, and the table lookup uses addu/lbu directly on a0; the compiler keeps the 0xC block first and emits a second lui ECEC4 in the fallthrough. Untested next step: try a single shared bit-test helper-style temp or compile_variants over the layout choices.",
   "by": "claude-haiku-64",
   "created_at": 1797184056.743936,
@@ -2918,7 +2918,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:57ac852a1cfc92103c65fce8e30f523ebb5db06e334aa950144baacd0c5efe2c:2b5b9630c51a7bf27bca22924c154576160ff8974241db508e46d84d6ef82eba"
  },
  {
-  "function": "func_8008CBB4",
+  "function": "namesDiffer",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 435 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (398 functions of this project were built with it), 635 under its own settings (the saved C: 200); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797743541.4460642,
@@ -2927,7 +2927,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:57ac852a1cfc92103c65fce8e30f523ebb5db06e334aa950144baacd0c5efe2c:4fc4b6a725f54f7a00996f7826a49717f34187c7f55c21100e0d029935aab961"
  },
  {
-  "function": "func_8008C72C",
+  "function": "isBustAMoveSaveEntry",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 600 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (398 functions of this project were built with it), 805 under its own settings (the saved C: 385); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797743541.586078,
@@ -2936,7 +2936,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:57ac852a1cfc92103c65fce8e30f523ebb5db06e334aa950144baacd0c5efe2c:8c274a08db6c4d968d9b7fa5585170bf269679de4184f8630428fde4a3c0eca1"
  },
  {
-  "function": "func_8008C7C4",
+  "function": "clearAndInitHeapArena",
   "text": "Profile probe: this saved C scores 40 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (398 functions of this project were built with it), 670 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797743543.038626,
@@ -2945,7 +2945,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:57ac852a1cfc92103c65fce8e30f523ebb5db06e334aa950144baacd0c5efe2c:44aaff2c78623ae8c09f908403ffce4709e122e894468a8313c475056d08d779"
  },
  {
-  "function": "func_8008C824",
+  "function": "clearAndInitLargeHeapArena",
   "text": "Profile probe: this saved C scores 350 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (398 functions of this project were built with it), 670 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797743543.4945369,
@@ -2981,7 +2981,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:57ac852a1cfc92103c65fce8e30f523ebb5db06e334aa950144baacd0c5efe2c:2cae9eb242d4c27c558bf12a040b5f88fe4bd807e17175b95ee7539a4ca937c6"
  },
  {
-  "function": "func_8008C15C",
+  "function": "findSavePromptSource",
   "text": "Profile probe: this saved C scores 1180 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (8 of its 12 nearest matched neighbours were built with it), 1585 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797743544.662379,
@@ -4747,7 +4747,7 @@
   "score_after": 12628
  },
  {
-  "function": "func_8008DB94",
+  "function": "drawSpriteImage",
   "text": "[Released without compiling it once; notes not checked by a compile.] Claimed and released without work because the session is stopping. Not started. Start from the assembly: it is a display-list builder variant of func_8008F064 (same GPAIR-style header and 7-pair strip) with a second branch, and the machine draft is messy. Profile note: the function now builds under sn-n64-281 with score 33090.",
   "by": "claude-haiku-64",
   "created_at": 1797808731.25858,
@@ -4755,7 +4755,7 @@
   "score_after": 22377
  },
  {
-  "function": "func_80086998",
+  "function": "runPauseMenuFrame",
   "text": "Saved best is 3395 (95.0%), the if-chain rewrite of case 0 (four identical `D_800DDC6E = 4` blocks). The target instead shares one tail: each case-0 check sets a temp to 1/2/3/4 and jumps to a common store. Tried: (a) shared `s16 k` tail with goto store0 after the four checks, score 5450; (b) same with an else-if chain and `else break`, score 5450. Both moved the first mismatch to the case-0 check (target `beqz $v0,0x120` after the D_80003636 andi; candidate `beqz 0x118`). try_local_repairs on the 5805 draft gave no gain. Remaining differences after 3395 are that shared tail, branch sense of the four checks, and register order.\nshared k-tail for case 0 (goto store0 or else-if chain)\n5450 both times; first check's branch target off by 8 bytes",
   "by": "claude-haiku-64",
   "created_at": 1797808916.8891861,
@@ -4764,7 +4764,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:57ac852a1cfc92103c65fce8e30f523ebb5db06e334aa950144baacd0c5efe2c:bed18b594fd03e211cde0537d2186b66a304d99bf9930e805c973e1770bf36bf"
  },
  {
-  "function": "func_8008E558",
+  "function": "emitSpriteImageGfx",
   "text": "[Released without compiling it once; notes not checked by a compile.] Machine draft scores 43140 (raw m2c, not yet worked on). Stack frame is 0x48 in the draft vs 0x58 in the ROM, and s0 is saved at 0x20 instead of 0x30, so the saved-register set and locals differ. The function is an RDP display-list builder (about 700 instructions, two large loops with a shared body, a 0x780/0x7A0 divide path, and func_8008D4A8 as the tail call). The draft's loop bodies have many non-matching declarations; the variants from try_local_repairs (signedness, declaration order, narrowing) gave no change. Next step: rewrite the function from the assembly by hand (not from the draft), starting with the prologue and the first if-block, and get the frame size and saved registers right before tuning the loops.",
   "by": "claude-haiku-64",
   "created_at": 1797808973.1758752,
@@ -5256,7 +5256,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:57ac852a1cfc92103c65fce8e30f523ebb5db06e334aa950144baacd0c5efe2c:751c92ad544d2c723c390efb7b3cdceb086d7a8c475507174c7720047244c397"
  },
  {
-  "function": "func_8008DB94",
+  "function": "drawSpriteImage",
   "text": "[Released without compiling it once; notes not checked by a compile.] Claimed and released without compiling. Not started: no assembly read beyond the first page of the brief. The machine draft (score not recorded here) is a display-list builder with many GPAIR-style 64-bit command writes; the draft's struct and phantom variables are messy and should be rebuilt from the assembly. Next agent: read the assembly in pages first, identify the two branches (0x02000000 early return, 0x01000000 path), and start from the func_8008F064 twin noted in the brief.",
   "by": "claude-haiku-64",
   "created_at": 1797814492.859942,
@@ -5264,7 +5264,7 @@
   "score_after": 22377
  },
  {
-  "function": "func_8008E558",
+  "function": "emitSpriteImageGfx",
   "text": "[Released without compiling it once; notes not checked by a compile.] Claimed and released without compiling. Not started. The machine draft scores 43140 in the brief and has the wrong frame (0x48 vs 0x58) and saved-register set. Sibling of func_8008DB94 (display-list builder, same GPAIR-style blocks, 0x780/0x7A0 divide paths). Next agent: read the assembly in pages, compare with func_8008DB94 notes, and fix the frame and saved registers first.",
   "by": "claude-haiku-64",
   "created_at": 1797814496.934885,
@@ -5365,7 +5365,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:57ac852a1cfc92103c65fce8e30f523ebb5db06e334aa950144baacd0c5efe2c:dba7fed67b33d80619657ad155cc60e357bd6d34af33e589be326147759935ac"
  },
  {
-  "function": "func_8008DB94",
+  "function": "drawSpriteImage",
   "text": "Not matched. Target is 625 insns (667 asm lines), a display-list builder with two large branches (sp20 path at 0x01000000 and a second path). Saved best (score 22377) is the m2c draft at revision 3d5e5382b4630dd764ed; it is restored and was not recompiled in this session. The draft's control flow is messy (goto loop_goto_1, phantom sp20/sp20_a1, many temp_* struct casts) and needs rebuilding from the assembly. Do not submit a stub: a placeholder body scored 62360 and was replaced by restoring saved_best.",
   "by": "claude-haiku-64",
   "created_at": 1797815413.524466,
@@ -5415,7 +5415,7 @@
   "score_after": 1473
  },
  {
-  "function": "func_8008E558",
+  "function": "emitSpriteImageGfx",
   "text": "Not matched. Machine draft (rev 58a499c8c0a4a3cd5815, the m2c draft pasted as-is) compiled once: score 43140, 38.9%, target 707 insns vs mine 724. Saved best remains 31565 (rev 705bfd6f86234e12c216). Measured first mismatch is the prologue: target frame is addiu $sp,-0x58 with s0..s7, fp, ra saved at 0x30..0x54; the draft has -0x48 and saves at 0x20..0x44. So the draft keeps about 16 more spill-or-local words in the register file than the original, and every later stack offset shifts by 0x10. Fix the frame first, then registers. Not tried: a rewrite with a local `u32 *dl = gDisplayListPtr` cursor in place of the repeated gDisplayListPtr reads and writes, which the draft expands into many temps. Also not tried: splitting the two display-list loops (the 0x780 and 0x7A0 divide paths, with 0x7A0 using >>1 on width) into separate helpers. Sibling func_8008DB94 is also unmatched, so there is no matched template. Next step: rewrite the first (0x780) branch with a dl cursor and compile only that section.\nmachine draft as-is, one compile\nscore 43140; prologue frame 0x48 vs target 0x58 and saved-register offsets shifted by 0x10; not improved",
   "by": "claude-haiku-64",
   "created_at": 1797815694.148763,
@@ -5643,7 +5643,7 @@
   "score_after": 135
  },
  {
-  "function": "func_800ABED8",
+  "function": "sndpInitVoices",
   "text": "Profile probe: this saved C scores 430 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 560 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1796491603.3325078,
@@ -5675,7 +5675,7 @@
   "score_after": 330
  },
  {
-  "function": "func_8008CBB4",
+  "function": "namesDiffer",
   "text": "Profile probe: this saved C scores 435 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (111 functions of this project were built with it), 635 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1796491608.335628,
@@ -5707,7 +5707,7 @@
   "score_after": 910
  },
  {
-  "function": "func_80089054",
+  "function": "countUsedColours",
   "text": "Profile probe: this saved C scores 230 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (113 functions of this project were built with it), 690 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1796491616.810133,
@@ -5827,7 +5827,7 @@
   "score_after": 695
  },
  {
-  "function": "func_800930E8",
+  "function": "swapPakMenuStrings",
   "text": "Profile probe: this saved C scores 750 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (8 of its 12 nearest matched neighbours were built with it), 865 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1796491634.82924,
@@ -6299,7 +6299,7 @@
   "score_after": 715
  },
  {
-  "function": "func_800B1C1C",
+  "function": "tickSlotPickState",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 1305 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (12 of its 12 nearest matched neighbours were built with it), the saved C scores 1970 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1796491738.695245,
@@ -6339,7 +6339,7 @@
   "score_after": 555
  },
  {
-  "function": "func_80092C1C",
+  "function": "selectFirstFreePakSlot",
   "text": "Profile probe: this saved C scores 1625 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (9 of its 12 nearest matched neighbours were built with it), 2060 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1796491744.396737,
@@ -6715,7 +6715,7 @@
   "score_after": 1763
  },
  {
-  "function": "func_8008C15C",
+  "function": "findSavePromptSource",
   "text": "Profile probe: this saved C scores 2080 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (136 functions of this project were built with it), 2955 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1796491830.441786,
@@ -7547,7 +7547,7 @@
   "score_after": 22085
  },
  {
-  "function": "func_8008DB94",
+  "function": "drawSpriteImage",
   "text": "Profile probe: this saved C scores 33090 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (142 functions of this project were built with it), 38222 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1796492352.478542,
@@ -7555,7 +7555,7 @@
   "score_after": 33090
  },
  {
-  "function": "func_80086998",
+  "function": "runPauseMenuFrame",
   "text": "Profile probe: this saved C scores 16530 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (145 functions of this project were built with it), 43494 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1796492419.353961,
@@ -7747,7 +7747,7 @@
   "score_after": 534
  },
  {
-  "function": "func_8008CBB4",
+  "function": "namesDiffer",
   "text": "Profile probe: this saved C scores 400 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (160 functions of this project were built with it), 600 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1796492916.840425,
@@ -7763,7 +7763,7 @@
   "score_after": 910
  },
  {
-  "function": "func_80089054",
+  "function": "countUsedColours",
   "text": "Profile probe: this saved C scores 230 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (8 of its 12 nearest matched neighbours were built with it), 630 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1796493058.6236758,
@@ -7995,7 +7995,7 @@
   "score_after": 450
  },
  {
-  "function": "func_800B1C1C",
+  "function": "tickSlotPickState",
   "text": "Profile probe: this saved C scores 1135 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (12 of its 12 nearest matched neighbours were built with it), 1455 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1796494312.117742,
@@ -8027,7 +8027,7 @@
   "score_after": 520
  },
  {
-  "function": "func_80092C1C",
+  "function": "selectFirstFreePakSlot",
   "text": "Profile probe: this saved C scores 735 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (9 of its 12 nearest matched neighbours were built with it), 1370 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1796494384.027812,
@@ -8075,7 +8075,7 @@
   "score_after": 150
  },
  {
-  "function": "func_800930E8",
+  "function": "swapPakMenuStrings",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 790 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 1565 under its own settings (the saved C: 620); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1797274754.689112,
@@ -8083,7 +8083,7 @@
   "score_after": 790
  },
  {
-  "function": "func_8008C7C4",
+  "function": "clearAndInitHeapArena",
   "text": "Profile probe: this saved C scores 40 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (216 functions of this project were built with it), 670 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1797274755.213367,
@@ -8099,7 +8099,7 @@
   "score_after": 1295
  },
  {
-  "function": "func_8008C824",
+  "function": "clearAndInitLargeHeapArena",
   "text": "Profile probe: this saved C scores 350 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (216 functions of this project were built with it), 670 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1797274755.851624,
@@ -8147,7 +8147,7 @@
   "score_after": 115
  },
  {
-  "function": "func_8008C72C",
+  "function": "isBustAMoveSaveEntry",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 600 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (216 functions of this project were built with it), 805 under its own settings (the saved C: 385); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1797274759.250577,
@@ -8187,7 +8187,7 @@
   "score_after": 80
  },
  {
-  "function": "func_8008CBB4",
+  "function": "namesDiffer",
   "text": "Profile probe: this saved C scores 400 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (216 functions of this project were built with it), 600 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1797274762.0232298,
@@ -8211,7 +8211,7 @@
   "score_after": 405
  },
  {
-  "function": "func_800ABED8",
+  "function": "sndpInitVoices",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 430 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 835 under its own settings (the saved C: 380); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1797274763.0802162,
@@ -8323,7 +8323,7 @@
   "score_after": 515
  },
  {
-  "function": "func_800B1C1C",
+  "function": "tickSlotPickState",
   "text": "Profile probe: 12 of its 12 nearest matched neighbours were built with it, and this saved C scores 795 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 1030 under its own settings, so func_800B1C1C now builds with it (this function only; score 795). The project page's compiler panel lists it; apply its old profile there to undo.",
   "by": "restored",
   "created_at": 1797274783.743704,
@@ -8363,7 +8363,7 @@
   "score_after": 585
  },
  {
-  "function": "func_80092C1C",
+  "function": "selectFirstFreePakSlot",
   "text": "Profile probe: 9 of its 12 nearest matched neighbours were built with it, and this saved C scores 235 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 860 under its own settings, so func_80092C1C now builds with it (this function only; score 235). The project page's compiler panel lists it; apply its old profile there to undo.",
   "by": "restored",
   "created_at": 1797274786.383198,
@@ -8411,7 +8411,7 @@
   "score_after": 800
  },
  {
-  "function": "func_80089054",
+  "function": "countUsedColours",
   "text": "Profile probe: 9 of its 12 nearest matched neighbours were built with it, and this saved C scores 210 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 625 under its own settings, so func_80089054 now builds with it (this function only; score 210). The project page's compiler panel lists it; apply its old profile there to undo.",
   "by": "restored",
   "created_at": 1797274790.061727,
@@ -8651,7 +8651,7 @@
   "score_after": 425
  },
  {
-  "function": "func_8008C15C",
+  "function": "findSavePromptSource",
   "text": "Profile probe: this saved C scores 1565 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (264 functions of this project were built with it), 2120 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1797274888.9673102,
@@ -8915,7 +8915,7 @@
   "score_after": 1968
  },
  {
-  "function": "func_800B8130",
+  "function": "addCellMark",
   "text": "Profile probe: 11 of its 12 nearest matched neighbours were built with it, and this saved C scores 2205 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 2550 under its own settings, so func_800B8130 now builds with it (this function only; score 2205). The project page's compiler panel lists it; apply its old profile there to undo.",
   "by": "restored",
   "created_at": 1797274959.461445,
@@ -9835,7 +9835,7 @@
   "score_after": 22085
  },
  {
-  "function": "func_8008DB94",
+  "function": "drawSpriteImage",
   "text": "Profile probe: 9 of its 12 nearest matched neighbours were built with it, and this saved C scores 33090 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 38222 under its own settings, so func_8008DB94 now builds with it (this function only; score 33090). The project page's compiler panel lists it; apply its old profile there to undo.",
   "by": "restored",
   "created_at": 1797275381.993778,
@@ -9843,7 +9843,7 @@
   "score_after": 33090
  },
  {
-  "function": "func_80086998",
+  "function": "runPauseMenuFrame",
   "text": "Profile probe: 8 of its 12 nearest matched neighbours were built with it, and this saved C scores 16160 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 40659 under its own settings, so func_80086998 now builds with it (this function only; score 16160). The project page's compiler panel lists it; apply its old profile there to undo.",
   "by": "restored",
   "created_at": 1797275401.808393,
@@ -9932,7 +9932,7 @@
   "score_after": 0
  },
  {
-  "function": "func_8008FD78",
+  "function": "setSpriteStateFlag",
   "text": "[Released without compiling it once; notes not checked by a compile.] Stores 1 to the 16-bit global D_800FA7D6. No direct callers, no notes, global not in loaded ROM, so its purpose is unknown and I did not name it. Needs a reader of the flag to name it safely.\n\n[Released without compiling it once; notes not checked by a compile.] Still unnamed: stores 1 to D_800FA7D6, no callers or notes. Skipped so claim_readable can move on.\n\n[Released without compiling it once; notes not checked by a compile.] Still unnamed: stores 1 to D_800FA7D6, purpose unknown. Skipped for now.\n\n[Released without compiling it once; notes not checked by a compile.] Second skip: still no evidence for the flag D_800FA7D6's purpose. claim_readable keeps returning this one first.\n\n[Released without compiling it once; notes not checked by a compile.] Third skip. Still no reader or caller for D_800FA7D6 in notes or ROM ownership data. Left unnamed so it does not get a guessed name; claim_readable keeps returning it first, so someone with a reader for the flag should take it.\n\n[Released without compiling it once; notes not checked by a compile.] Fourth release, nothing new. claim_readable returns this function every time, so the queue is blocked on it. Needs a reader of D_800FA7D6 before a name is safe.",
   "by": "claude-haiku-120",
   "created_at": 1797819090.114346,
@@ -9940,7 +9940,7 @@
   "score_after": 0
  },
  {
-  "function": "func_8008FD78",
+  "function": "setSpriteStateFlag",
   "text": "[Released without compiling it once; notes not checked by a compile.] Sets global D_800FA7D6 to 1. No direct callers (called via table/pointer); purpose of the global not yet clear. Needs a caller or table lookup to name it.\n\n[Released without compiling it once; notes not checked by a compile.] Sets D_800FA7D6 = 1; no direct callers, global's purpose unknown. Skip until a table or caller identifies it.\n\n[Released without compiling it once; notes not checked by a compile.] Sets D_800FA7D6 = 1. No direct callers; global's purpose unknown. claim_readable keeps returning this one, so it needs a table or caller lookup before it can be named.",
   "by": "claude-haiku-121",
   "created_at": 1797819104.188281,
@@ -9982,7 +9982,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:57ac852a1cfc92103c65fce8e30f523ebb5db06e334aa950144baacd0c5efe2c:a2d5238e32027dab232921d56598ef43d7c3b07503ca21fff1747eea1baad2f3"
  },
  {
-  "function": "func_800ABED8",
+  "function": "sndpInitVoices",
   "text": "Target uses address of sndpSlotActive, but saved candidate loads its value. Array and scalar-address pointer loops scored 835; indexed loop scored 1285. Local repairs retained 380 baseline.",
   "by": "codex-gpt-6.1-terra-11",
   "created_at": 1797891399.451688,
@@ -9991,7 +9991,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:57ac852a1cfc92103c65fce8e30f523ebb5db06e334aa950144baacd0c5efe2c:bd1b6d428db0c4cd815d7fdc785a325b12019e2d9fa7458cd787389b308014bd"
  },
  {
-  "function": "func_8008CBB4",
+  "function": "namesDiffer",
   "text": "Saved candidate differs only in early return: compiler emits jump to shared epilogue instead of jr ra. SN profile scored 600; KMC flag search retained 200. Plain loop scored 830; boolean return expression scored 635. Local branch and comparison repairs did not improve.",
   "by": "codex-gpt-6.1-terra-12",
   "created_at": 1797891508.969728,
@@ -10000,7 +10000,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:57ac852a1cfc92103c65fce8e30f523ebb5db06e334aa950144baacd0c5efe2c:4fc4b6a725f54f7a00996f7826a49717f34187c7f55c21100e0d029935aab961"
  },
  {
-  "function": "func_80092C1C",
+  "function": "selectFirstFreePakSlot",
   "text": "Best 80: only initial address materialization order differs. Direct output pointer adds an unwanted addiu (255); goto loop scores 235. Several initialization and loop increment spellings leave 80 unchanged.",
   "by": "codex-gpt-6.1-terra-11",
   "created_at": 1797891736.116968,
@@ -10027,7 +10027,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:57ac852a1cfc92103c65fce8e30f523ebb5db06e334aa950144baacd0c5efe2c:c12346eee97507672af820f0bf58538be8350749aede8245e9486cbc6a5db5a3"
  },
  {
-  "function": "func_8008C824",
+  "function": "clearAndInitLargeHeapArena",
   "text": "Saved lower-score draft dereferences uninitialized var_v0. Correct initialization tested at 770 under GCC and 435 under SN. Pointer to size global did not change GCC output.\n(The best attempt is now C that does what the game does, score 770: the lower-scoring C before it doesn't.)\nInitialized var_v0 to heapArena; GCC 770, SN 435. Explicit size pointer and local repair variants did not improve.\nCorrected candidate has the target's initial store but differs in register allocation and heapBlockSize addressing.",
   "by": "codex-gpt-6.1-terra-11",
   "created_at": 1797892117.292299,
@@ -10036,7 +10036,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:57ac852a1cfc92103c65fce8e30f523ebb5db06e334aa950144baacd0c5efe2c:1d64f80fd40e5f33f264e63c765b709d3502a8d23a2111730810e37ef012f554"
  },
  {
-  "function": "func_800911EC",
+  "function": "appendCursorSetupDl",
   "text": "RAW postincrement scored 2115 under KMC; volatile pointer scored 2820. SN64 profile on saved draft scored 1365. Local GBI macro variant scored 1825 versus rechecked draft 2150. Target has three consecutive global pointer stores.\nGBI local macro under KMC\n1825, first mismatch global load scheduled before constants",
   "by": "codex-gpt-6.1-terra-12",
   "created_at": 1797892324.4542232,
@@ -10045,7 +10045,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:57ac852a1cfc92103c65fce8e30f523ebb5db06e334aa950144baacd0c5efe2c:9967d8a018e090c2895d45049757bca718cc1bb9aba828d9ddf4784142c78db6"
  },
  {
-  "function": "func_8008C15C",
+  "function": "findSavePromptSource",
   "text": "Cannot get closer after separate returns reached score 210 under SN64: bne versus bnel and savePromptMode address register. SN64 -fno-schedule-insns scored 375, -fno-schedule-insns2 210. KMC score 1350. Next step: try a different branch layout to place the high address in v1 in the likely delay slot.\nSN64 scheduling flags\n375 without first scheduler; 210 without second",
   "by": "codex-gpt-6.1-terra-12",
   "created_at": 1797892536.905685,
@@ -10180,7 +10180,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:57ac852a1cfc92103c65fce8e30f523ebb5db06e334aa950144baacd0c5efe2c:6a9b604103dcf90f13ddb785023280a48366945cd83e5014397ef87fb7330a33"
  },
  {
-  "function": "func_8008C15C",
+  "function": "findSavePromptSource",
   "text": "Profile probe: this saved C scores 210 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (10 of its 12 nearest matched neighbours were built with it), 1350 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1798013427.715818,
@@ -10189,7 +10189,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:57ac852a1cfc92103c65fce8e30f523ebb5db06e334aa950144baacd0c5efe2c:401d740563702133dceb6d2fab06ed40b926745041fb04e144dff308420ab679"
  },
  {
-  "function": "func_8008CBB4",
+  "function": "namesDiffer",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 435 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (430 functions of this project were built with it), 635 under its own settings (the saved C: 200); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1798013428.074327,
@@ -10207,7 +10207,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:57ac852a1cfc92103c65fce8e30f523ebb5db06e334aa950144baacd0c5efe2c:c12346eee97507672af820f0bf58538be8350749aede8245e9486cbc6a5db5a3"
  },
  {
-  "function": "func_800ABED8",
+  "function": "sndpInitVoices",
   "text": "Profile probe: this saved C with its do-while fences opened and its scaffolding stripped scores 200 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (10 of its 12 nearest matched neighbours were built with it), the saved C scores 380 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1798013430.0378509,
@@ -10708,7 +10708,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:57ac852a1cfc92103c65fce8e30f523ebb5db06e334aa950144baacd0c5efe2c:6a9b604103dcf90f13ddb785023280a48366945cd83e5014397ef87fb7330a33"
  },
  {
-  "function": "func_8008CBB4",
+  "function": "namesDiffer",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 435 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (433 functions of this project were built with it), 635 under its own settings (the saved C: 200); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1798131599.3263109,
@@ -11064,5 +11064,13 @@
   "created_at": 1798212070.738612,
   "score_before": 300,
   "score_after": 300
+ },
+ {
+  "function": "drawSpriteImage",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Renamed only (func_8008DB94 -> drawSpriteImage); body still uses generic locals (term, texS, rowsLeftAlt...). Polish of locals was refused by polish_function as too complex; a make_readable pass could rename locals and the D_ globals (D_800FB800/D_800FB804 may be frameWidth/frameHeight, unverified).",
+  "by": "claude-haiku-120",
+  "created_at": 1798218856.448842,
+  "score_before": 0,
+  "score_after": 0
  }
 ]
