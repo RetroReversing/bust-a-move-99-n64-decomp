@@ -13,7 +13,7 @@ Code that came with the console's SDK or another library, not written for this g
 | LIB 2.0H / LIBGULTR.A / sha256:a208d80b8f279749e2aa2b155bbd9ccbb101e9f5175787dbaf10b0d372fd7413 |  | 6: `guNormalize`, `alEvtqNextEvent`, `alEvtqFlushType`, `alSynSetPitch`, `__osTimerServicesInit`, … | 856 bytes |
 | libultra 2.0D |  | 4: `__osEnqueueAndYield`, `osSetIntMask`, `osInitialize`, `func_800A2730` | 1,700 bytes |
 | libultra C library | libultra 2.0J–2.0L | 4: `__initChanState`, `alSndpDeallocate`, `alSndpGetState`, `ldiv` | 412 bytes |
-| naudio |  | 3: [alResamplePull](../src/code_80080F10_0A0B70/alResamplePull.c "[[alResamplePull]]"), [alFxParamHdl](../src/code_80080F10_0A11E4/alFxParamHdl.c "[[alFxParamHdl]]"), [\_loadOutputBuffer](../src/code_80080F10_0A13D4/_loadOutputBuffer.c "[[_loadOutputBuffer]]") | 1,524 bytes |
+| naudio |  | 3: [alResamplePull](../src/audio/alResamplePull.c "[[alResamplePull]]"), [alFxParamHdl](../src/code_80080F10_0A11E4/alFxParamHdl.c "[[alFxParamHdl]]"), [\_loadOutputBuffer](../src/audio/_loadOutputBuffer.c "[[_loadOutputBuffer]]") | 1,524 bytes |
 | libgcc C runtime | libgcc build A | 3: `func_800AA710`, `func_800AAD00`, `func_800AB290` | 4,196 bytes |
 | libultra |  | 2: `__osDispatchThread`, [\_\_osDevMgrMain](../src/code_80080F10_0A8B40/__osDevMgrMain.c "[[__osDevMgrMain]]") | 1,344 bytes |
 | libultra handwritten assembly | scheduled data cache invalidation | 1: `osInvalDCache` | 176 bytes |
@@ -85,9 +85,9 @@ None recognised.
 | `0x8009D580` | `alSndpSetVol` | `alSndpSetVol` | decompals/ultralib e24c836796df | Sets the volume of the sound player's current target sound. | Exact bytes |
 | `0x8009DD04` | `alFxNew` | `alFxNew` | decompals/ultralib e24c836796df | Initialises an effects unit (reverb, chorus, flange, echo) from a configuration. | Exact bytes |
 | `0x8009F0B0` | `alEnvmixerPull` | `alEnvmixerPull` | decompals/ultralib e24c836796df | Envelope mixer pull: emits commands to apply a voice's volume ramp and pan and mix it into the output. | Exact bytes |
-| `0x8009FF70` | [alResamplePull](../src/code_80080F10_0A0B70/alResamplePull.c "[[alResamplePull]]") | `alResamplePull` | naudio | Resampler pull: emits commands to resample a voice to its pitch. | Its name |
+| `0x8009FF70` | [alResamplePull](../src/audio/alResamplePull.c "[[alResamplePull]]") | `alResamplePull` | naudio | Resampler pull: emits commands to resample a voice to its pitch. | Its name |
 | `0x800A05E4` | [alFxParamHdl](../src/code_80080F10_0A11E4/alFxParamHdl.c "[[alFxParamHdl]]") | `alFxParamHdl` | naudio | Sets a parameter of one section of an effects unit, such as a delay or gain. | Its name |
-| `0x800A07D4` | [\_loadOutputBuffer](../src/code_80080F10_0A13D4/_loadOutputBuffer.c "[[_loadOutputBuffer]]") | `_loadOutputBuffer` | naudio | Effect helper: emits commands that load a delay tap into DMEM, resampling it when the tap is modulated. | Its name |
+| `0x800A07D4` | [\_loadOutputBuffer](../src/audio/_loadOutputBuffer.c "[[_loadOutputBuffer]]") | `_loadOutputBuffer` | naudio | Effect helper: emits commands that load a delay tap into DMEM, resampling it when the tap is modulated. | Its name |
 | `0x800A0F90` | `alSynFreeVoice` | `alSynFreeVoice` | decompals/ultralib e24c836796df | Releases a physical voice back to the synthesizer's free pool. | Exact bytes |
 | `0x800A1330` | `alSynStartVoiceParams` | `alSynStartVoiceParams` | decompals/ultralib e24c836796df | Starts a synthesizer voice playing a wavetable with its pitch, volume, pan and FX mix set in one call. | Exact bytes |
 | `0x800A1430` | `alSynSetPitch` | `alSynSetPitch` | LIB 2.0H / LIBGULTR.A / sha256:a208d80b8f279749e2aa2b155bbd9ccbb101e9f5175787dbaf10b0d372fd7413 | Sets the pitch ratio of a synthesizer voice. | Exact bytes |

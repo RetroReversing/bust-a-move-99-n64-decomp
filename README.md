@@ -1,21 +1,36 @@
-# Bust A Move '99 (decompilation)
+# Bust-A-Move '99 (decompilation)
+
+<!-- decompdecomp:about:start -->
+A matching decompilation of **Bust-A-Move '99** (Nintendo 64, North America): C code that the game's original
+compiler turns back into exactly the original bytes. Made with [decompdecomp](https://github.com/RetroReversing/decompdecomp).
+
+> [!IMPORTANT]
+> **Bring your own copy of the game.** This repository holds no ROM, graphics, sound or other game data. The build
+> reads what it needs from your copy, and checks its result against it byte for byte.
+<!-- decompdecomp:about:end -->
 
 <!-- decompdecomp:details:start -->
-- **Game:** Bust A Move '99
+- **Game:** Bust-A-Move '99
 - **Platform:** n64
 - **Compiler:** gcc-2.7.2-kmc
 <!-- decompdecomp:details:end -->
+
 <!-- decompdecomp:progress:start -->
-- **Progress:** 854 matching function(s), 29 best attempt(s)
-- **Completion:** 854 / 854 functions (100.0%). 106 set aside, excluded from completion.
+- **Completion:** 854 / 854 functions (100.0%) match byte for byte.
+- **Left:** none.
+- **Set aside:** 106 that aren't counted, such as hand-written assembly and SDK code.
 <!-- decompdecomp:progress:end -->
+
 <!-- decompdecomp:visuals:start -->
 ![Decompilation completion treemap](progress/decompdecomp-progress.svg)
 
 ![Decompilation completion and function map](progress/decompdecomp-function-map.svg)
 
+![Map of the game's ROM by type of data](progress/decompdecomp-rom-map.svg)
+
 Green: matched. Gold: attempted. Grey: open. Red: set aside.
 <!-- decompdecomp:visuals:end -->
+
 <!-- decompdecomp:port:start -->
 ## Porting progress
 
@@ -23,21 +38,26 @@ A native build of the game (Windows, Linux, macOS) needs these steps. The game's
 
 | Step | Status | Detail |
 | :-- | :-- | :-- |
-| The game's code in C | ⬜ in progress | 854 of 960 functions in C |
-| Compiles for a PC | ⬜ in progress | not checked yet |
-| Links for a PC | ⬜ in progress | not checked yet |
+| The game's code in C | ⬜ in progress | 854 in C, 106 not in C (open or set aside) |
+| Compiles for a PC | ⬜ not checked |  |
+| Links for a PC | ⬜ not checked |  |
 | Assets extracted | ⬜ in progress | 304 resources mapped |
 
 **Runtimes:** WebAssembly: ready to play; libultraship: needs the game's code in c, compiles for a pc, links for a pc; N64ModernRuntime: needs the game's code in c, compiles for a pc, links for a pc
 <!-- decompdecomp:port:end -->
 
-A matching decompilation of Bust A Move '99 for the Nintendo 64, started with [decompdecomp](https://github.com/RetroReversing/decompdecomp).
-854 of 988 functions are C that compiles to exactly the original code; the rest are still assembly.
-`build.py` rebuilds the game from this tree and checks it against your original, byte for byte.
-
-Want to start your own decompilation? Follow [RetroReversing's AI-assisted N64 decompilation guide](https://www.retroreversing.com/ai-assisted-n64-decompilation).
-
+<!-- decompdecomp:guide:start -->
 ## Build
+
+You need this exact version of the game:
+
+| File name | `baserom.z64` |
+| :-- | :-- |
+| Region | North America |
+| Game code | `NB3E` |
+| Revision | 1.0 |
+| Size | 8,388,608 bytes |
+| SHA-1 | `8d874677cfbfa88c5e52bc13327d518be3b756ba` |
 
 1. Put your own copy of the game here as `baserom.z64` (it is in `.gitignore`; never commit it).
 2. `python3 -m pip install -r requirements.txt` (Python 3.9 or later), unless decompdecomp is installed.
@@ -48,25 +68,59 @@ Want to start your own decompilation? Follow [RetroReversing's AI-assisted N64 d
    programs run under Rosetta. Before it downloads proprietary software the build asks; `DECOMP_ACCEPT_LICENSES=1`
    answers yes. Only `python3 build.py check NAME`, which uses its matcher, needs decompdecomp.
 
-## Layout
+A good build ends with a line that starts `identical: build/game.z64 matches`. Anything else is not a match.
+
+| Command | What it does |
+| :-- | :-- |
+| `python3 build.py` | Rebuilds the game and compares it with your copy. |
+| `python3 build.py status` | Counts the functions built from C. |
+| `python3 build.py check NAME` | Checks one function (needs decompdecomp). |
+| `python3 build.py targets` | Makes the targets for [objdiff](https://github.com/encounter/objdiff), to compare instructions. |
+
+## What's in here
 
 | Path | What it is |
 | :-- | :-- |
-| `src/<segment>/<function>.c` | Decompiled functions, one per file, each matching the original. |
-| `asm/nonmatchings/` | Assembly of every function (the target for the decompiled ones). |
-| `asm/data/`, `asm/*.s`, `assets/` | Data, start-up code and binary parts, still as assembly or binary. |
-| `include/common.h` | Types, structs and prototypes worked out so far. |
-| `game.ld` | Places every function and data block at its original address. |
-| `build.json`, `build.py` | How each file is built, and the build. |
-| `objdiff.json` | Per-function units for [objdiff](https://github.com/encounter/objdiff) (`python3 build.py targets` makes their targets). |
+| `src/` | The C, one file per function. |
+| `include/` | Types, structs and prototypes worked out so far. `common.h` is shared by every file. |
+| `docs/` | How the game works, written from the decompiled code. |
+| `asm/` | Assembly of what isn't C yet. Made from your copy, never committed. |
+| `progress/` | The project as decompdecomp saves it: closest attempts, names, notes and compiler settings. |
+| `build.json` | How each file is built, with its compiler. `build.py` reads it. |
+| `objdiff.json` | The list of functions for objdiff. |
 
-Keep going with any tool: write a function in C under `src/`, add it to `build.json` (see the existing entries),
-run `build.py`. When it says *identical*, the function matches. This is the base for ports and mods: once
-everything is C, the game can be rebuilt, changed and moved to other platforms.
+## Documentation
 
-The game's code and data belong to their rights holder: keep this tree to yourself unless you have the right to
-share it.
+- [How the game works](docs/README.md): its parts, data and formats.
+- [Matching notes](MATCHING.md): how this game's compilers behave, and what worked here.
+- [Working on it](AGENTS.md): the steps and rules for people and AI agents.
+- [Notices](NOTICE.md): who owns what, and the tools' licences.
 
-## Open in decompdecomp
+## How to help
 
-Open this repository with **New project → Open a saved project** and supply your own game copy. The `progress/` folder retains matches, drafts, names, notes, headers and compiler settings. Build files and sources live at the repository root; ROMs and extracted files are excluded by `.gitignore`.
+- **Match a function**, if any are left (the counts are at the top).
+  `progress/best/` holds the closest C so far, so start there.
+  Write C that compiles to the same bytes; a near match doesn't count.
+- **Make the C easier to read.** Replace `func_...` and `D_...` with real names, and offsets with structs. The build
+  must stay identical.
+- **Explain it.** Write down what a function, a structure or a file format is for.
+
+The easiest way is [decompdecomp](https://github.com/RetroReversing/decompdecomp): choose **New project → Open a saved
+project**, give it this repository's address or folder, and pick your own copy of the game. Any other editor works too.
+
+## How it was made
+
+AI agents running in decompdecomp helped write this code. Every function counted as matched was compiled and compared
+with the original, byte for byte. Names, types and comments are not checked that way: they are a best reading, and some
+will be wrong.
+
+Want to start your own decompilation? Follow [RetroReversing's AI-assisted N64 decompilation guide](https://www.retroreversing.com/ai-assisted-n64-decompilation).
+
+## Legal
+
+This is an unofficial project, not affiliated with or endorsed by the game's publisher or developers. The game's code,
+data and trademarks belong to their rights holders, and nothing here grants rights to them. Never commit a ROM, `asm/`
+or extracted assets.
+
+<!-- decompdecomp rewrites what is between its start and end comments. Write your own text outside them. -->
+<!-- decompdecomp:guide:end -->
